@@ -1,0 +1,148 @@
+/*
+ * Niniworks design tokens  ·  v0.1.0
+ *
+ * Ganti aksen per klien cukup dengan SATU variabel, misalnya di :root app klien:
+ *   --nw-accent: #2563eb;
+ * Warna tombol (--nw-accent-strong) otomatis diturunkan lebih gelap agar teks putih tetap terbaca.
+ */
+
+:root {
+  /* Aksen (default oranye Niniworks) */
+  --nw-accent: #ff6a00;
+  --nw-accent-strong: color-mix(in oklab, var(--nw-accent) 70%, black);
+  --nw-on-accent: #ffffff;
+
+  /* Netral */
+  --nw-canvas: #f6f7f9;
+  --nw-surface: #ffffff;
+  --nw-line: #e2e8f0;
+  --nw-line-strong: #cbd5e1;
+  --nw-ink: #0f172a;
+  --nw-ink-muted: #475569;
+  --nw-ink-subtle: #64748b;
+}
+
+@theme inline {
+  --font-sans:
+    var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, sans-serif;
+
+  --color-accent: var(--nw-accent);
+  --color-accent-strong: var(--nw-accent-strong);
+  --color-accent-strong-hover: color-mix(in oklab, var(--nw-accent-strong) 86%, black);
+  --color-accent-soft: color-mix(in oklab, var(--nw-accent) 12%, white);
+  --color-accent-line: color-mix(in oklab, var(--nw-accent) 30%, white);
+  --color-on-accent: var(--nw-on-accent);
+
+  --color-canvas: var(--nw-canvas);
+  --color-surface: var(--nw-surface);
+  --color-line: var(--nw-line);
+  --color-line-strong: var(--nw-line-strong);
+  --color-ink: var(--nw-ink);
+  --color-ink-muted: var(--nw-ink-muted);
+  --color-ink-subtle: var(--nw-ink-subtle);
+
+  --color-success: #15803d;
+  --color-success-soft: #dcfce7;
+  --color-warning: #b45309;
+  --color-warning-soft: #fef3c7;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fee2e2;
+  --color-info: #1d4ed8;
+  --color-info-soft: #dbeafe;
+
+  --radius-control: 0.75rem;
+  --radius-card: 1.25rem;
+  --radius-modal: 1.5rem;
+
+  --shadow-card:
+    0 1px 2px rgb(15 23 42 / 0.04), 0 6px 20px -6px rgb(15 23 42 / 0.07);
+  --shadow-pop: 0 16px 48px -8px rgb(15 23 42 / 0.28);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  [role="button"],
+  select,
+  summary {
+    cursor: pointer;
+  }
+
+  /* Halaman di belakang modal tidak ikut bergulir. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+@keyframes nw-sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes nw-sheet-right {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+}
+@keyframes nw-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.nw-anim-up {
+  animation: nw-sheet-up 0.2s ease-out;
+}
+.nw-anim-right {
+  animation: nw-sheet-right 0.2s ease-out;
+}
+.nw-anim-fade {
+  animation: nw-fade 0.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nw-anim-up,
+  .nw-anim-right,
+  .nw-anim-fade {
+    animation: none;
+  }
+}
+
+/* Cetak: sembunyikan navigasi, tombol, dan watermark. */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+  .no-print,
+  aside,
+  nav {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}
