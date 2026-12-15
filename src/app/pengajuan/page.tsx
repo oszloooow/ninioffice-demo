@@ -394,7 +394,7 @@ export default function PengajuanPage() {
                 <button
                   type="button"
                   onClick={() => setQuickCatOpen((v) => !v)}
-                  className="mt-1 text-xs font-semibold text-accent-strong hover:underline"
+                  className="mt-1 inline-flex min-h-11 items-center text-xs font-semibold text-accent-strong hover:underline"
                 >
                   + Tambah kategori baru
                 </button>
