@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import {
   Badge,
+  ActionGroup,
   Button,
   Card,
   DataTable,
@@ -246,7 +247,7 @@ export default function TagihanPage() {
       cell: (i) => (
         <div className="min-w-0">
           <p className="font-bold text-ink">{i.number}</p>
-          <p className="truncate text-xs text-ink-muted">{i.title}</p>
+          <p className="break-words text-xs text-ink-muted">{i.title}</p>
         </div>
       ),
     },
@@ -260,8 +261,8 @@ export default function TagihanPage() {
         const p = state.projects.find((x) => x.id === i.projectId);
         return (
           <div className="min-w-0">
-            <p className="truncate font-medium text-ink">{c?.name ?? "-"}</p>
-            <p className="truncate text-xs text-ink-subtle">{p?.code ?? "-"}</p>
+            <p className="break-words font-medium text-ink">{c?.name ?? "-"}</p>
+            <p className="break-words text-xs text-ink-subtle">{p?.code ?? "-"}</p>
           </div>
         );
       },
@@ -282,7 +283,7 @@ export default function TagihanPage() {
       align: "right",
       accessor: (i) => i.amount,
       cell: (i) => (
-        <span className="font-bold tabular-nums text-ink">
+        <span className="whitespace-nowrap font-bold tabular-nums text-ink">
           {formatRupiah(i.amount)}
         </span>
       ),
@@ -306,7 +307,7 @@ export default function TagihanPage() {
       searchable: false,
       align: "right",
       cell: (i) => (
-        <div className="flex flex-wrap justify-end gap-1.5">
+        <ActionGroup>
           <Button size="sm" variant="secondary" onClick={() => setPrintInvoice(i)}>
             <Printer className="h-3.5 w-3.5" aria-hidden />
             <span>Cetak A4</span>
@@ -323,7 +324,7 @@ export default function TagihanPage() {
               <span>Lunas</span>
             </Button>
           )}
-        </div>
+        </ActionGroup>
       ),
     },
   ];

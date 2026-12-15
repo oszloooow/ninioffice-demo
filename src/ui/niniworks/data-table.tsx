@@ -27,7 +27,7 @@ import {
 export interface ColumnDef<T> {
   key: string;
   header: string;
-  /** Prioritas tampilan: 1 selalu tampil (utama di kartu HP), 2 mulai tablet (md), 3 hanya desktop (lg). */
+  /** Prioritas tampilan: 1 selalu tampil (utama di kartu HP), 2 mulai tablet (md), 3 hanya layar lebar (xl, karena sidebar memakan ruang di lg). */
   priority?: 1 | 2 | 3;
   align?: "left" | "right" | "center";
   /** Nilai mentah untuk sort dan pencarian multi-kolom. */
@@ -45,7 +45,7 @@ export type TableDensity = "nyaman" | "rapat";
 const priorityHeaderCls: Record<1 | 2 | 3, string> = {
   1: "",
   2: "hidden md:table-cell",
-  3: "hidden lg:table-cell",
+  3: "hidden xl:table-cell",
 };
 
 const alignCls = {
@@ -57,8 +57,8 @@ const alignCls = {
 /**
  * Tabel standar Niniworks:
  * - Multi-field search, sorting (asc/desc), pagination di semua ukuran layar.
- * - Desktop/Tablet (>=768px): tabel rapi tanpa scroll horizontal, opsi kepadatan nyaman/rapat.
- * - HP (<768px): tiap baris otomatis jadi kartu; kolom prioritas 1 di atas, sisanya di accordion Detail.
+ * - Wadah >=672px: tabel rapi tanpa scroll horizontal, opsi kepadatan nyaman/rapat.
+ * - Wadah <672px (HP, tablet tegak): tiap baris otomatis jadi kartu; kolom prioritas 1 di atas, sisanya di accordion Detail.
  */
 export function DataTable<T>({
   rows,
@@ -146,7 +146,7 @@ export function DataTable<T>({
   }
 
   return (
-    <div className="min-w-0 space-y-4">
+    <div className="@container min-w-0 space-y-4">
       {/* Toolbar: Cari, Sort HP, Kepadatan Desktop, Ekstra */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <SearchInput
@@ -159,7 +159,7 @@ export function DataTable<T>({
         <div className="flex flex-wrap items-center gap-2">
           {/* Urutkan di HP */}
           {sortableCols.length > 0 && (
-            <div className="flex flex-1 items-center gap-1.5 sm:flex-none md:hidden">
+            <div className="flex min-w-0 max-w-full flex-1 items-center gap-1.5 sm:w-64 sm:flex-none @2xl:hidden">
               <label htmlFor="nw-mobile-sort" className="sr-only">
                 Urutkan
               </label>
@@ -176,7 +176,7 @@ export function DataTable<T>({
                   }
                   setPage(1);
                 }}
-                className="min-h-11 w-full rounded-control border border-line-strong bg-surface px-3 text-sm font-medium text-ink"
+                className="min-h-11 w-full min-w-0 rounded-control border border-line-strong bg-surface px-3 text-sm font-medium text-ink"
               >
                 <option value="">Urutkan: Bawaan</option>
                 {sortableCols.map((c) => (
@@ -197,7 +197,7 @@ export function DataTable<T>({
                 setDensity((d) => (d === "nyaman" ? "rapat" : "nyaman"))
               }
               title="Ubah kepadatan baris tabel"
-              className="hidden min-h-11 items-center gap-1.5 rounded-control border border-line-strong bg-surface px-3 text-xs font-semibold text-ink-muted hover:bg-canvas hover:text-ink md:inline-flex md:min-h-9"
+              className="hidden min-h-11 items-center gap-1.5 rounded-control border border-line-strong bg-surface px-3 text-xs font-semibold text-ink-muted hover:bg-canvas hover:text-ink @2xl:inline-flex"
             >
               <Rows3 className="h-3.5 w-3.5" aria-hidden />
               <span>{density === "nyaman" ? "Nyaman" : "Rapat"}</span>
@@ -223,15 +223,19 @@ export function DataTable<T>({
         </div>
       ) : (
         <>
-          {/* Tampilan Kartu di HP (<768px) */}
-          <div className="space-y-3 md:hidden">
+          {/* Tampilan kartu (wadah <672px) */}
+          <div className="space-y-3 @2xl:hidden">
             {processed.rows.map((row) => (
               <article
                 key={rowKey(row)}
                 className="min-w-0 rounded-card border border-line bg-surface p-4 shadow-card"
               >
                 <div className="space-y-2">
-                  {primaryCols.map((col, idx) => (
+                  {primaryCols.map((col, idx) => col.key === "aksi" ? (
+                    <div key={col.key} className="border-t border-line pt-3">
+                      {renderCell(col, row)}
+                    </div>
+                  ) : (
                     <div
                       key={col.key}
                       className={cn(
@@ -285,8 +289,8 @@ export function DataTable<T>({
             ))}
           </div>
 
-          {/* Tampilan Tabel di Tablet & Desktop (>=768px), tanpa scroll horizontal */}
-          <div className="hidden overflow-hidden rounded-card border border-line bg-surface shadow-card md:block">
+          {/* Tampilan tabel (wadah >=672px); scroll hanya cadangan kalau data ekstrem */}
+          <div className="hidden overflow-x-auto rounded-card border border-line bg-surface shadow-card @2xl:block">
             <table className="w-full table-auto border-collapse">
               <thead>
                 <tr className="border-b border-line bg-canvas/70">
@@ -376,7 +380,7 @@ export function DataTable<T>({
                   setPageSize(Number(e.target.value));
                   setPage(1);
                 }}
-                className="min-h-9 rounded-control border border-line-strong bg-surface px-2 text-xs font-semibold text-ink"
+                className="min-h-11 rounded-control border border-line-strong bg-surface px-2 text-xs font-semibold text-ink"
               >
                 {pageSizeOptions.map((n) => (
                   <option key={n} value={n}>
@@ -396,7 +400,7 @@ export function DataTable<T>({
                   disabled={processed.page <= 1}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
                   aria-label="Halaman sebelumnya"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-control border border-line-strong bg-surface text-ink hover:bg-canvas disabled:opacity-40 md:h-9 md:w-9"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-control border border-line-strong bg-surface text-ink hover:bg-canvas disabled:opacity-40"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -416,7 +420,7 @@ export function DataTable<T>({
                       onClick={() => setPage(p)}
                       aria-current={p === processed.page ? "page" : undefined}
                       className={cn(
-                        "inline-flex h-10 min-w-10 items-center justify-center rounded-control px-2.5 text-xs font-semibold tabular-nums md:h-9 md:min-w-9",
+                        "inline-flex h-11 min-w-11 items-center justify-center rounded-control px-2.5 text-xs font-semibold tabular-nums",
                         p === processed.page
                           ? "bg-accent-strong text-on-accent"
                           : "border border-line-strong bg-surface text-ink hover:bg-canvas",
@@ -434,7 +438,7 @@ export function DataTable<T>({
                     setPage((p) => Math.min(processed.pageCount, p + 1))
                   }
                   aria-label="Halaman berikutnya"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-control border border-line-strong bg-surface text-ink hover:bg-canvas disabled:opacity-40 md:h-9 md:w-9"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-control border border-line-strong bg-surface text-ink hover:bg-canvas disabled:opacity-40"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>

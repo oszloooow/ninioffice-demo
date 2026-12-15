@@ -139,7 +139,7 @@ export function OfficeShell({ children }: { children: ReactNode }) {
           id="nw-role-switcher"
           value={state.role}
           onChange={(e) => handleRoleChange(e.target.value as OfficeRole)}
-          className="max-w-[130px] truncate bg-transparent py-1 text-xs font-semibold text-ink focus:outline-none sm:max-w-[165px] sm:text-sm"
+          className="w-full min-w-0 max-w-[130px] truncate bg-transparent min-h-11 text-xs font-semibold text-ink focus:outline-none sm:max-w-[165px] sm:text-sm"
         >
           {ROLE_OPTIONS.map((r) => (
             <option key={r.value} value={r.value}>
@@ -156,7 +156,7 @@ export function OfficeShell({ children }: { children: ReactNode }) {
         onClick={handleReset}
         title="Reset semua data demo ke kondisi awal"
         aria-label="Reset Demo"
-        className="px-2.5 sm:px-3"
+        className="min-w-11 px-2.5 sm:px-3"
       >
         <RotateCcw className="h-4 w-4" aria-hidden />
         <span className="hidden sm:inline">Reset Demo</span>

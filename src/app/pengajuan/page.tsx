@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { Banknote, Check, Plus, XCircle } from "lucide-react";
 import {
   Badge,
+  ActionGroup,
   Button,
   DataTable,
   FormGrid,
@@ -195,8 +196,8 @@ export default function PengajuanPage() {
         const c = state.categories.find((x) => x.id === r.categoryId);
         return (
           <div className="min-w-0">
-            <p className="truncate font-medium text-ink">{p?.name ?? "-"}</p>
-            <p className="truncate text-xs text-ink-subtle">{c?.name ?? "-"}</p>
+            <p className="break-words font-medium text-ink">{p?.name ?? "-"}</p>
+            <p className="break-words text-xs text-ink-subtle">{c?.name ?? "-"}</p>
           </div>
         );
       },
@@ -219,7 +220,7 @@ export default function PengajuanPage() {
       align: "right",
       accessor: (r) => r.amount,
       cell: (r) => (
-        <span className="font-bold tabular-nums text-ink">
+        <span className="whitespace-nowrap font-bold tabular-nums text-ink">
           {formatRupiah(r.amount)}
         </span>
       ),
@@ -230,7 +231,7 @@ export default function PengajuanPage() {
       priority: 1,
       accessor: (r) => STATUS_META[r.status].label,
       cell: (r) => (
-        <div className="flex flex-col items-end gap-1 md:items-start">
+        <div className="flex flex-col items-end gap-1 @2xl:items-start">
           <Badge tone={STATUS_META[r.status].tone} dot>
             {STATUS_META[r.status].label}
           </Badge>
@@ -253,7 +254,7 @@ export default function PengajuanPage() {
       searchable: false,
       align: "right",
       cell: (r) => (
-        <div className="flex flex-wrap justify-end gap-1.5">
+        <ActionGroup>
           {r.status === "menunggu" && canApprove && (
             <Button size="sm" variant="secondary" onClick={() => handleApprove(r)}>
               <Check className="h-3.5 w-3.5" aria-hidden />
@@ -288,7 +289,7 @@ export default function PengajuanPage() {
           {!canApprove && !canDisburse && r.status !== "dicairkan" && r.status !== "ditolak" && (
             <span className="text-xs text-ink-subtle">Menunggu pemeriksa</span>
           )}
-        </div>
+        </ActionGroup>
       ),
     },
   ];
@@ -322,8 +323,8 @@ export default function PengajuanPage() {
                 onClick={() => setStatusFilter(st)}
                 className={
                   active
-                    ? "min-h-9 rounded-full bg-accent-strong px-3.5 text-xs font-bold text-on-accent"
-                    : "min-h-9 rounded-full border border-line-strong bg-surface px-3.5 text-xs font-semibold text-ink-muted hover:bg-canvas"
+                    ? "min-h-11 rounded-full bg-accent-strong px-3.5 text-xs font-bold text-on-accent"
+                    : "min-h-11 rounded-full border border-line-strong bg-surface px-3.5 text-xs font-semibold text-ink-muted hover:bg-canvas"
                 }
               >
                 {st === "semua" ? "Semua" : STATUS_META[st].label} ({count})

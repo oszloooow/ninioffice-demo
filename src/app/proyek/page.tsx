@@ -178,7 +178,7 @@ export default function ProyekPage() {
             onChange={(e) =>
               handleStatusChange(p, e.target.value as ProjectStatus)
             }
-            className="min-h-9 rounded-control border border-line-strong bg-surface px-2.5 text-xs font-semibold text-ink"
+            className="min-h-11 rounded-control border border-line-strong bg-surface px-2.5 text-xs font-semibold text-ink"
           >
             <option value="aktif">Aktif</option>
             <option value="ditunda">Ditunda</option>

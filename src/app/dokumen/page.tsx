@@ -94,8 +94,8 @@ export default function DokumenPage() {
                 onClick={() => switchType(tab.id)}
                 className={
                   docType === tab.id
-                    ? "min-h-9 flex-1 rounded-[10px] bg-surface px-3 text-xs font-bold text-accent-strong shadow-sm"
-                    : "min-h-9 flex-1 rounded-[10px] px-3 text-xs font-semibold text-ink-muted hover:text-ink"
+                    ? "min-h-11 flex-1 rounded-[10px] bg-surface px-3 text-xs font-bold text-accent-strong shadow-sm"
+                    : "min-h-11 flex-1 rounded-[10px] px-3 text-xs font-semibold text-ink-muted hover:text-ink"
                 }
               >
                 {tab.label}

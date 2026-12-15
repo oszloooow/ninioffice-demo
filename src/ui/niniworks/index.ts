@@ -20,7 +20,7 @@ export {
 } from "./table-logic";
 export {
   Button,
-  buttonClass,
+  buttonClass, ActionGroup,
   type ButtonProps,
   type ButtonVariant,
   type ButtonSize,

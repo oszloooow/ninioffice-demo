@@ -133,7 +133,7 @@ export function AppShell({
             onClick={toggleCollapse}
             aria-label={collapsed ? "Perlebar sidebar" : "Ciutkan sidebar"}
             title={collapsed ? "Perlebar sidebar" : "Ciutkan sidebar"}
-            className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-control text-ink-subtle hover:bg-canvas hover:text-ink lg:inline-flex"
+            className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-control text-ink-subtle hover:bg-canvas hover:text-ink lg:inline-flex"
           >
             {collapsed ? (
               <ChevronRight className="h-4 w-4" />
@@ -148,7 +148,7 @@ export function AppShell({
             onClick={() => setTabletMenuOpen(true)}
             aria-label="Buka menu lengkap"
             title="Buka menu lengkap"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-control text-ink-subtle hover:bg-canvas hover:text-ink lg:hidden"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-control text-ink-subtle hover:bg-canvas hover:text-ink lg:hidden"
           >
             <PanelLeft className="h-4 w-4" />
           </button>
