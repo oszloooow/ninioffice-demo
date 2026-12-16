@@ -1,6 +1,6 @@
 import { can, getRoleLabel, type OfficeRole } from "./rbac";
 
-export const DEMO_STORAGE_KEY = "ninioffice_demo_state_v1";
+export const DEMO_STORAGE_KEY = "ninioffice_demo_state_v2";
 
 export interface CompanyProfile {
   name: string;
@@ -16,6 +16,8 @@ export interface CashAccount {
   type: "bank" | "kas_kecil";
   accountNumber: string;
   balance: number;
+  openingBalance: number;
+  openingDate: string;
   isActive: boolean;
 }
 
@@ -23,6 +25,7 @@ export interface CostCategory {
   id: string;
   name: string;
   group: "proyek" | "operasional" | "umum";
+  section: "operasi" | "pendanaan";
   isActive: boolean;
 }
 
@@ -91,6 +94,23 @@ export interface Invoice {
   items: InvoiceItem[];
   amount: number;
   status: InvoiceStatus;
+  kind: "pekerjaan" | "uang_muka";
+  recognitions: { date: string; amount: number }[];
+  paidAccountId?: string;
+  paidAt?: string;
+}
+
+export interface VendorBill {
+  id: string;
+  number: string;
+  date: string;
+  dueDate: string;
+  vendorName: string;
+  categoryId: string;
+  projectId?: string;
+  description: string;
+  amount: number;
+  status: InvoiceStatus;
   paidAccountId?: string;
   paidAt?: string;
 }
@@ -107,7 +127,8 @@ export interface CashEntry {
   projectId?: string;
   description: string;
   amount: number;
-  refType?: "pengajuan" | "tagihan" | "manual" | "transfer";
+  refType?: "pengajuan" | "tagihan" | "utang" | "manual" | "transfer";
+  incomeKind?: "usaha_lain" | "investasi";
   refCode?: string;
   actorRole: OfficeRole;
 }
@@ -130,6 +151,7 @@ export interface DemoState {
   projects: Project[];
   requests: FundRequest[];
   invoices: Invoice[];
+  vendorBills: VendorBill[];
   cashEntries: CashEntry[];
   activities: ActivityItem[];
 }
@@ -139,7 +161,7 @@ export interface MutationResult {
   error?: string;
 }
 
-function todayIso(): string {
+export function todayIso(): string {
   const now = new Date();
   const y = now.getFullYear();
   const m = String(now.getMonth() + 1).padStart(2, "0");
@@ -184,6 +206,8 @@ export function createInitialState(): DemoState {
         type: "bank",
         accountNumber: "Mandiri · 124-00-8812345-0",
         balance: 185_000_000,
+        openingBalance: 151_750_000,
+        openingDate: "2026-10-31",
         isActive: true,
       },
       {
@@ -192,6 +216,8 @@ export function createInitialState(): DemoState {
         type: "bank",
         accountNumber: "BCA · 521-098-4410",
         balance: 92_500_000,
+        openingBalance: 66_000_000,
+        openingDate: "2026-10-31",
         isActive: true,
       },
       {
@@ -200,6 +226,8 @@ export function createInitialState(): DemoState {
         type: "kas_kecil",
         accountNumber: "Brankas Kasir Kantor",
         balance: 12_750_000,
+        openingBalance: 8_150_000,
+        openingDate: "2026-10-31",
         isActive: true,
       },
       {
@@ -208,6 +236,8 @@ export function createInitialState(): DemoState {
         type: "bank",
         accountNumber: "BNI · 009-112-8871",
         balance: 0,
+        openingBalance: 0,
+        openingDate: "2026-10-31",
         isActive: false,
       },
     ],
@@ -216,36 +246,42 @@ export function createInitialState(): DemoState {
         id: "cat-material",
         name: "Material & Perlengkapan Proyek",
         group: "proyek",
+        section: "operasi",
         isActive: true,
       },
       {
         id: "cat-subkon",
         name: "Jasa Subkontraktor & Teknisi",
         group: "proyek",
+        section: "operasi",
         isActive: true,
       },
       {
         id: "cat-transport",
         name: "Transportasi, BBM & Kirim Barang",
         group: "operasional",
+        section: "operasi",
         isActive: true,
       },
       {
         id: "cat-konsumsi",
         name: "Akomodasi & Konsumsi Tim Lapangan",
         group: "operasional",
+        section: "operasi",
         isActive: true,
       },
       {
         id: "cat-kantor",
         name: "Operasional Kantor & Utilitas",
         group: "umum",
+        section: "operasi",
         isActive: true,
       },
       {
         id: "cat-legacy",
         name: "Biaya Promosi Cetak (Nonaktif)",
         group: "umum",
+        section: "operasi",
         isActive: false,
       },
     ],
@@ -429,6 +465,8 @@ export function createInitialState(): DemoState {
         ],
         amount: 60_000_000,
         status: "belum_lunas",
+        kind: "pekerjaan",
+        recognitions: [],
       },
       {
         id: "inv-002",
@@ -452,6 +490,8 @@ export function createInitialState(): DemoState {
         ],
         amount: 54_000_000,
         status: "belum_lunas",
+        kind: "uang_muka",
+        recognitions: [],
       },
       {
         id: "inv-003",
@@ -470,6 +510,8 @@ export function createInitialState(): DemoState {
         ],
         amount: 24_000_000,
         status: "belum_lunas",
+        kind: "pekerjaan",
+        recognitions: [],
       },
       {
         id: "inv-004",
@@ -488,6 +530,8 @@ export function createInitialState(): DemoState {
         ],
         amount: 84_000_000,
         status: "lunas",
+        kind: "uang_muka",
+        recognitions: [{ date: "2026-11-30", amount: 33_600_000 }],
         paidAccountId: "acc-ops",
         paidAt: "2026-11-21",
       },
@@ -513,8 +557,24 @@ export function createInitialState(): DemoState {
         ],
         amount: 48_000_000,
         status: "lunas",
+        kind: "pekerjaan",
+        recognitions: [],
         paidAccountId: "acc-proj",
         paidAt: "2026-11-29",
+      },
+    ],
+    vendorBills: [
+      {
+        id: "vb-001",
+        number: "TGH-2612-001",
+        date: "2026-12-11",
+        dueDate: "2026-12-25",
+        vendorName: "Pemasok Material",
+        categoryId: "cat-material",
+        projectId: "prj-001",
+        description: "Material kabel dan conduit proyek Cikarang",
+        amount: 18_000_000,
+        status: "belum_lunas",
       },
     ],
     cashEntries: [
@@ -899,6 +959,7 @@ export function createInvoice(
     title: string;
     dueDate: string;
     items: InvoiceItem[];
+    kind?: Invoice["kind"];
   },
 ): MutationResult {
   if (!can(state.role, "tagihan:create")) {
@@ -938,6 +999,8 @@ export function createInvoice(
     })),
     amount,
     status: "belum_lunas",
+    kind: input.kind ?? "pekerjaan",
+    recognitions: [],
   };
 
   return {
@@ -1216,7 +1279,11 @@ export function updateProjectStatus(
 
 export function addCategory(
   state: DemoState,
-  input: { name: string; group: CostCategory["group"] },
+  input: {
+    name: string;
+    group: CostCategory["group"];
+    section?: CostCategory["section"];
+  },
 ): MutationResult {
   if (!can(state.role, "master:manage")) {
     return {
@@ -1230,6 +1297,7 @@ export function addCategory(
     id: makeId("cat"),
     name,
     group: input.group,
+    section: input.section ?? "operasi",
     isActive: true,
   };
   return {
@@ -1275,6 +1343,8 @@ export function addAccount(
     type: input.type,
     accountNumber: input.accountNumber.trim() || "-",
     balance: Math.max(0, Math.round(input.balance)),
+    openingBalance: Math.max(0, Math.round(input.balance)),
+    openingDate: todayIso(),
     isActive: true,
   };
   return {
