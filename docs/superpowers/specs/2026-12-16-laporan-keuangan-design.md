@@ -1,6 +1,6 @@
 # Desain: Laporan Keuangan NiniOffice (Laba Rugi, Neraca, Piutang dan Utang)
 
-Status: menunggu persetujuan pemilik. Belum ada kode yang diubah.
+Status: disetujui pemilik dan sudah dikerjakan di branch `laporan-keuangan` (belum di-deploy).
 
 ## Kenapa
 
