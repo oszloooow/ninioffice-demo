@@ -18,9 +18,12 @@ import {
   createInitialState,
   createInvoice,
   createProject,
+  createVendorBill,
   disburseFundRequest,
   loadDemoState,
   markInvoicePaid,
+  payVendorBill,
+  recognizeRevenue,
   recordCashEntry,
   rejectFundRequest,
   saveDemoState,
@@ -33,6 +36,8 @@ import {
   type CashAccount,
   type CostCategory,
   type DemoState,
+  type Invoice,
+  type CashEntry,
   type InvoiceItem,
   type MutationResult,
   type ProjectStatus,
@@ -73,7 +78,22 @@ interface DemoContextValue {
     title: string;
     dueDate: string;
     items: InvoiceItem[];
+    kind?: Invoice["kind"];
   }) => ActionOutcome;
+  createVendorBill: (input: {
+    vendorName: string;
+    categoryId: string;
+    projectId?: string;
+    description: string;
+    date: string;
+    dueDate: string;
+    amount: number;
+  }) => ActionOutcome;
+  payVendorBill: (id: string, accountId: string) => ActionOutcome;
+  recognizeRevenue: (
+    invoiceId: string,
+    input: { date: string; amount: number },
+  ) => ActionOutcome;
   markInvoicePaid: (id: string, accountId: string) => ActionOutcome;
   recordCashEntry: (input: {
     type: "masuk" | "keluar";
@@ -82,6 +102,7 @@ interface DemoContextValue {
     projectId?: string;
     description: string;
     amount: number;
+    incomeKind?: CashEntry["incomeKind"];
   }) => ActionOutcome;
   transferCash: (input: {
     fromAccountId: string;
@@ -100,6 +121,7 @@ interface DemoContextValue {
   addCategory: (input: {
     name: string;
     group: CostCategory["group"];
+    section?: CostCategory["section"];
   }) => ActionOutcome;
   toggleCategoryActive: (id: string) => ActionOutcome;
   addAccount: (input: {
@@ -184,6 +206,10 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
       disburseFundRequest: (id, accountId) =>
         apply((s) => disburseFundRequest(s, id, accountId)),
       createInvoice: (input) => apply((s) => createInvoice(s, input)),
+      createVendorBill: (input) => apply((s) => createVendorBill(s, input)),
+      payVendorBill: (id, accountId) => apply((s) => payVendorBill(s, id, accountId)),
+      recognizeRevenue: (invoiceId, input) =>
+        apply((s) => recognizeRevenue(s, invoiceId, input)),
       markInvoicePaid: (id, accountId) =>
         apply((s) => markInvoicePaid(s, id, accountId)),
       recordCashEntry: (input) => apply((s) => recordCashEntry(s, input)),

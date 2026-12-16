@@ -15,6 +15,7 @@ export type OfficeAction =
   | "proyek:manage"
   | "dokumen:generate"
   | "laporan:view"
+  | "keuangan:view"
   | "master:manage";
 
 export interface RoleOption {
@@ -62,6 +63,7 @@ const PERMISSIONS: Record<OfficeRole, ReadonlySet<OfficeAction>> = {
     "proyek:manage",
     "dokumen:generate",
     "laporan:view",
+    "keuangan:view",
     "master:manage",
   ]),
   admin_keuangan: new Set<OfficeAction>([
@@ -75,6 +77,7 @@ const PERMISSIONS: Record<OfficeRole, ReadonlySet<OfficeAction>> = {
     "proyek:manage",
     "dokumen:generate",
     "laporan:view",
+    "keuangan:view",
     "master:manage",
   ]),
   project_manager: new Set<OfficeAction>([

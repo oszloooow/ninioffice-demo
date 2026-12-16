@@ -1081,6 +1081,7 @@ export function recordCashEntry(
     projectId?: string;
     description: string;
     amount: number;
+    incomeKind?: CashEntry["incomeKind"];
   },
 ): MutationResult {
   if (!can(state.role, "kas:mutate")) {
@@ -1112,6 +1113,7 @@ export function recordCashEntry(
     description,
     amount,
     refType: "manual",
+    incomeKind: input.type === "masuk" ? (input.incomeKind ?? "usaha_lain") : undefined,
     actorRole: state.role,
   };
 
@@ -1413,6 +1415,140 @@ export function toggleClientActive(state: DemoState, id: string): MutationResult
       clients: state.clients.map((c) =>
         c.id === id ? { ...c, isActive: !c.isActive } : c,
       ),
+    },
+  };
+}
+
+// ---------- Utang pemasok dan uang muka ----------
+
+export function createVendorBill(
+  state: DemoState,
+  input: {
+    vendorName: string;
+    categoryId: string;
+    projectId?: string;
+    description: string;
+    date: string;
+    dueDate: string;
+    amount: number;
+  },
+): MutationResult {
+  if (!can(state.role, "kas:mutate")) {
+    return { state, error: `Peran ${getRoleLabel(state.role)} tidak diizinkan mencatat utang.` };
+  }
+  const vendorName = input.vendorName.trim();
+  const description = input.description.trim();
+  const amount = Math.round(input.amount);
+  if (!vendorName) return { state, error: "Nama pemasok wajib diisi." };
+  if (!description) return { state, error: "Keterangan wajib diisi." };
+  if (!(amount > 0)) return { state, error: "Nominal harus lebih dari Rp 0." };
+  if (!state.categories.some((c) => c.id === input.categoryId && c.isActive)) {
+    return { state, error: "Pilih kategori biaya." };
+  }
+  if (!input.date || input.date > todayIso()) {
+    return { state, error: "Tanggal tagihan tidak boleh di masa depan." };
+  }
+  if (!input.dueDate || input.dueDate < input.date) {
+    return { state, error: "Jatuh tempo tidak boleh sebelum tanggal tagihan." };
+  }
+  const number = `TGH-2612-${String(state.vendorBills.length + 1).padStart(3, "0")}`;
+  const bill: VendorBill = {
+    id: makeId("vb"),
+    number,
+    date: input.date,
+    dueDate: input.dueDate,
+    vendorName,
+    categoryId: input.categoryId,
+    projectId: input.projectId || undefined,
+    description,
+    amount,
+    status: "belum_lunas",
+  };
+  return {
+    state: {
+      ...state,
+      vendorBills: [bill, ...state.vendorBills],
+      activities: addActivity(state, "tagihan", `Mencatat utang ${number} ke ${vendorName}`),
+    },
+  };
+}
+
+export function payVendorBill(
+  state: DemoState,
+  id: string,
+  accountId: string,
+): MutationResult {
+  if (!can(state.role, "kas:mutate")) {
+    return { state, error: `Peran ${getRoleLabel(state.role)} tidak diizinkan membayar utang.` };
+  }
+  const bill = state.vendorBills.find((b) => b.id === id);
+  if (!bill) return { state, error: "Tagihan pemasok tidak ditemukan." };
+  if (bill.status === "lunas") return { state, error: "Tagihan sudah lunas." };
+  const account = state.accounts.find((a) => a.id === accountId && a.isActive);
+  if (!account) return { state, error: "Rekening tidak ditemukan atau nonaktif." };
+  if (account.balance < bill.amount) {
+    return { state, error: `Saldo ${account.name} tidak mencukupi.` };
+  }
+  const today = todayIso();
+  const entry: CashEntry = {
+    id: makeId("csh"),
+    date: today,
+    type: "keluar",
+    accountId: account.id,
+    categoryId: bill.categoryId,
+    projectId: bill.projectId,
+    description: `Bayar utang ${bill.number} (${bill.vendorName})`,
+    amount: bill.amount,
+    refType: "utang",
+    refCode: bill.number,
+    actorRole: state.role,
+  };
+  return {
+    state: {
+      ...state,
+      vendorBills: state.vendorBills.map((b) =>
+        b.id === id ? { ...b, status: "lunas", paidAccountId: account.id, paidAt: today } : b,
+      ),
+      accounts: state.accounts.map((a) =>
+        a.id === account.id ? { ...a, balance: a.balance - bill.amount } : a,
+      ),
+      cashEntries: [entry, ...state.cashEntries],
+      activities: addActivity(state, "kas", `Membayar utang ${bill.number} dari ${account.name}`),
+    },
+  };
+}
+
+export function recognizeRevenue(
+  state: DemoState,
+  invoiceId: string,
+  input: { date: string; amount: number },
+): MutationResult {
+  if (!can(state.role, "tagihan:create")) {
+    return { state, error: `Peran ${getRoleLabel(state.role)} tidak diizinkan mengakui pendapatan.` };
+  }
+  const inv = state.invoices.find((i) => i.id === invoiceId);
+  if (!inv || inv.kind !== "uang_muka") {
+    return { state, error: "Hanya invoice uang muka yang bisa diakui bertahap." };
+  }
+  const amount = Math.round(input.amount);
+  const remaining = inv.amount - inv.recognitions.reduce((n, r) => n + r.amount, 0);
+  if (!(amount > 0)) return { state, error: "Nominal harus lebih dari Rp 0." };
+  if (amount > remaining) return { state, error: "Nominal melebihi sisa uang muka." };
+  if (!input.date || input.date < inv.date) {
+    return { state, error: "Tanggal tidak boleh sebelum tanggal invoice." };
+  }
+  if (input.date > todayIso()) {
+    return { state, error: "Tanggal tidak boleh di masa depan." };
+  }
+  return {
+    state: {
+      ...state,
+      invoices: state.invoices.map((i) =>
+        i.id === invoiceId
+          ? { ...i, recognitions: [...i.recognitions, { date: input.date, amount }] }
+          : i,
+      ),
+      activities: addActivity(state, "tagihan", `Mengakui pendapatan dari ${inv.number}`),
     },
   };
 }

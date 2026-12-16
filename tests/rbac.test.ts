@@ -53,4 +53,11 @@ describe("RBAC engine (can)", () => {
     expect(can("staf_operasional", "proyek:manage")).toBe(false);
     expect(can("staf_operasional", "master:manage")).toBe(false);
   });
+
+  it("membatasi laporan keuangan untuk Owner dan Admin Keuangan", () => {
+    expect(can("owner", "keuangan:view")).toBe(true);
+    expect(can("admin_keuangan", "keuangan:view")).toBe(true);
+    expect(can("project_manager", "keuangan:view")).toBe(false);
+    expect(can("staf_operasional", "keuangan:view")).toBe(false);
+  });
 });
