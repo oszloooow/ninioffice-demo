@@ -5,6 +5,8 @@ const PORT = 4320;
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
+  // Lebih dari ini WebKit sering kehabisan waktu saat Mac sedang sibuk.
+  workers: 3,
   timeout: 120_000,
   reporter: "list",
   use: { baseURL: `http://127.0.0.1:${PORT}`, locale: "id-ID", timezoneId: "Asia/Jakarta" },

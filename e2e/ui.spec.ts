@@ -113,7 +113,8 @@ for (const path of ["/laporan/", "/tagihan/"]) {
       await page.setViewportSize({ width, height });
       await page.goto(path);
       for (const tab of await page.getByRole("tab").all()) {
-        expect(await tab.evaluate((el: HTMLElement) => el.offsetHeight), `${await tab.innerText()} ${width}`).toBe(44);
+        // poll: tunggu halaman selesai digambar (di WebKit sempat terbaca 0).
+        await expect.poll(() => tab.evaluate((el: HTMLElement) => el.offsetHeight), `lebar ${width}`).toBe(44);
       }
     }
   });
@@ -124,6 +125,9 @@ test("tombol kartu DP lunas sama lebar di HP", async ({ page }) => {
   await page.goto("/tagihan/");
   // Di lebar HP tabel tampil sebagai kartu.
   const row = page.getByRole("article").filter({ hasText: "INV/NKM/2026/11-014" });
-  const width = async (name: string) => (await row.getByRole("button", { name }).boundingBox())!.width;
-  expect(await width("Cetak A4")).toBeCloseTo(await width("Akui Pendapatan"), 0);
+  const width = async (name: string) =>
+    Math.round((await row.getByRole("button", { name }).boundingBox())?.width ?? 0);
+  // poll: di WebKit ukuran sempat terbaca sebelum halaman selesai digambar.
+  await expect.poll(async () => (await width("Akui Pendapatan")) > 200).toBe(true);
+  await expect.poll(async () => (await width("Cetak A4")) - (await width("Akui Pendapatan"))).toBe(0);
 });
