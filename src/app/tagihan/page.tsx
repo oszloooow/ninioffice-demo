@@ -314,9 +314,14 @@ export default function TagihanPage() {
       sortable: false,
       searchable: false,
       align: "right",
-      cell: (i) => (
+      cell: (i) => {
+        const canRecognize = canCreate && remainingAdvance(i) > 0;
+        // Tinggal dua tombol (tanpa Lunas): tumpuk penuh, "Akui Pendapatan" tidak muat setengah lebar.
+        const stacked = canRecognize && !(i.status === "belum_lunas" && canMarkPaid);
+        const full = stacked ? "@max-2xl:col-span-2" : undefined;
+        return (
         <ActionGroup>
-          <Button size="sm" variant="secondary" onClick={() => setPrintInvoice(i)}>
+          <Button size="sm" variant="secondary" className={full} onClick={() => setPrintInvoice(i)}>
             <Printer className="h-3.5 w-3.5" aria-hidden />
             <span>Cetak A4</span>
           </Button>
@@ -332,13 +337,14 @@ export default function TagihanPage() {
               <span>Lunas</span>
             </Button>
           )}
-          {canCreate && remainingAdvance(i) > 0 && (
-            <Button size="sm" variant="soft" className="@max-2xl:col-span-2" onClick={() => setRecognizeTarget(i)}>
+          {canRecognize && (
+            <Button size="sm" variant="soft" className={full} onClick={() => setRecognizeTarget(i)}>
               <span>Akui Pendapatan</span>
             </Button>
           )}
         </ActionGroup>
-      ),
+        );
+      },
     },
   ];
 
@@ -403,8 +409,8 @@ export default function TagihanPage() {
           <Tabs
             key={state.role}
             tabs={[
-              { id: "klien", label: "Tagihan Klien", content: invoiceView },
-              { id: "utang", label: "Utang Pemasok", content: <UtangPemasok /> },
+              { id: "klien", label: <span className="whitespace-nowrap">Tagihan Klien</span>, content: invoiceView },
+              { id: "utang", label: <span className="whitespace-nowrap">Utang Pemasok</span>, content: <UtangPemasok /> },
             ]}
           />
         );

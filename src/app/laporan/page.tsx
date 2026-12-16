@@ -1,7 +1,7 @@
 "use client";
 
 import { Lock, Printer } from "lucide-react";
-import { Button, Card, EmptyState, PageHeader, Tabs } from "@/ui/niniworks";
+import { Button, Card, EmptyState, PageHeader, Tabs, type TabItem } from "@/ui/niniworks";
 import { ArusKas } from "@/components/laporan/arus-kas";
 import { LabaRugi } from "@/components/laporan/laba-rugi";
 import { Neraca } from "@/components/laporan/neraca";
@@ -24,12 +24,12 @@ export default function LaporanPage() {
     );
   }
 
-  const tabs = [{ id: "kas", label: "Arus Kas", content: <ArusKas /> }];
+  const tabs: TabItem[] = [{ id: "kas", label: <span className="whitespace-nowrap">Arus Kas</span>, content: <ArusKas /> }];
   if (can(state.role, "keuangan:view")) {
     tabs.push(
-      { id: "laba-rugi", label: "Laba Rugi", content: <LabaRugi /> },
-      { id: "neraca", label: "Neraca", content: <Neraca /> },
-      { id: "piutang-utang", label: "Piutang & Utang", content: <PiutangUtang /> },
+      { id: "laba-rugi", label: <span className="whitespace-nowrap">Laba Rugi</span>, content: <LabaRugi /> },
+      { id: "neraca", label: <span className="whitespace-nowrap">Neraca</span>, content: <Neraca /> },
+      { id: "piutang-utang", label: <span className="whitespace-nowrap">Piutang & Utang</span>, content: <PiutangUtang /> },
     );
   }
 

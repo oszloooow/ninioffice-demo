@@ -106,3 +106,23 @@ test("alur Akui pendapatan dari DP", async ({ page }) => {
   await page.getByRole("dialog").getByRole("button", { name: "Simpan" }).click();
   await expect(row.getByRole("button", { name: "Akui Pendapatan" })).toHaveCount(0);
 });
+
+for (const path of ["/laporan/", "/tagihan/"]) {
+  test(`label tab ${path} tetap satu baris di HP`, async ({ page }) => {
+    for (const [width, height] of [[320, 568], [390, 844]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto(path);
+      for (const tab of await page.getByRole("tab").all()) {
+        expect(await tab.evaluate((el: HTMLElement) => el.offsetHeight), `${await tab.innerText()} ${width}`).toBe(44);
+      }
+    }
+  });
+}
+
+test("tombol kartu DP lunas sama lebar di HP", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/tagihan/");
+  const row = page.getByRole("row").filter({ hasText: "INV/NKM/2026/11-014" });
+  const width = async (name: string) => (await row.getByRole("button", { name }).boundingBox())!.width;
+  expect(await width("Cetak A4")).toBeCloseTo(await width("Akui Pendapatan"), 0);
+});
