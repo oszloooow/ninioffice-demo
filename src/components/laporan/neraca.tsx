@@ -64,7 +64,8 @@ export function Neraca() {
 
       <StatementSection title="Modal" />
       <StatementRow label="Modal awal" {...row("modalAwal")} />
-      <StatementRow label="Laba berjalan" {...row("labaBerjalan")} />
+      <StatementRow label="Laba tahun-tahun sebelumnya" {...row("labaDitahan")} />
+      <StatementRow label="Laba tahun berjalan" {...row("labaBerjalan")} />
       <StatementRow level="subtotal" label="Total Modal" {...row("totalModal")} />
       <StatementRow level="total" label="Total Kewajiban dan Modal" {...row("totalKewajibanModal")} />
 

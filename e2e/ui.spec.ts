@@ -82,6 +82,7 @@ test("laporan dibatasi per peran", async ({ page }) => {
   await expect(page.getByText("Total Uang Masuk")).toBeVisible();
   await page.locator("#nw-role-switcher").selectOption("staf_operasional");
   await expect(page.getByText("Peran ini tidak bisa melihat laporan")).toBeVisible();
+  await expect(page.getByText(/Project Manager untuk melihat laporan/)).toBeVisible();
 });
 
 test("alur Utang: catat lalu bayar", async ({ page }) => {

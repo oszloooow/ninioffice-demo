@@ -18,7 +18,7 @@ export default function LaporanPage() {
         <EmptyState
           icon={<Lock />}
           title="Peran ini tidak bisa melihat laporan"
-          description="Ganti peran demo ke Owner atau Admin Keuangan untuk melihat laporan."
+          description="Ganti peran demo ke Owner, Admin Keuangan, atau Project Manager untuk melihat laporan."
         />
       </Card>
     );

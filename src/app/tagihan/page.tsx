@@ -353,6 +353,39 @@ export default function TagihanPage() {
     0,
   );
 
+  const invoiceView = (
+    <div className="space-y-6">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <StatCard
+          label="Belum Lunas"
+          value={formatRupiah(totals.unpaid)}
+          icon={<FileText />}
+          tone="warning"
+        />
+        <StatCard
+          label="Sudah Lunas"
+          value={formatRupiah(totals.paid)}
+          icon={<CheckCircle2 />}
+          tone="success"
+        />
+        <StatCard
+          label="Total Nilai Invoice"
+          value={formatRupiah(totals.all)}
+          icon={<FileText />}
+          tone="info"
+        />
+      </div>
+
+      <DataTable
+        rows={state.invoices}
+        columns={columns}
+        rowKey={(i) => i.id}
+        searchPlaceholder="Cari nomor invoice, klien, proyek..."
+        emptyTitle="Belum ada invoice"
+      />
+    </div>
+  );
+
   return (
     <div className="space-y-6">
       <PageHeader
@@ -370,51 +403,18 @@ export default function TagihanPage() {
         }
       />
 
-      {(() => {
-        const invoiceView = (
-          <div className="space-y-6">
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                  <StatCard
-                    label="Belum Lunas"
-                    value={formatRupiah(totals.unpaid)}
-                    icon={<FileText />}
-                    tone="warning"
-                  />
-                  <StatCard
-                    label="Sudah Lunas"
-                    value={formatRupiah(totals.paid)}
-                    icon={<CheckCircle2 />}
-                    tone="success"
-                  />
-                  <StatCard
-                    label="Total Nilai Invoice"
-                    value={formatRupiah(totals.all)}
-                    icon={<FileText />}
-                    tone="info"
-                  />
-                </div>
-
-                <DataTable
-                  rows={state.invoices}
-                  columns={columns}
-                  rowKey={(i) => i.id}
-                  searchPlaceholder="Cari nomor invoice, klien, proyek..."
-                  emptyTitle="Belum ada invoice"
-                />
-          </div>
-        );
-        // Daftar utang ke pemasok hanya untuk yang boleh melihat keuangan.
-        if (!can(state.role, "keuangan:view")) return invoiceView;
-        return (
-          <Tabs
-            key={state.role}
-            tabs={[
-              { id: "klien", label: <span className="whitespace-nowrap">Tagihan Klien</span>, content: invoiceView },
-              { id: "utang", label: <span className="whitespace-nowrap">Utang Pemasok</span>, content: <UtangPemasok /> },
-            ]}
-          />
-        );
-      })()}
+      {/* Daftar utang ke pemasok hanya untuk yang boleh melihat keuangan. */}
+      {can(state.role, "keuangan:view") ? (
+        <Tabs
+          key={state.role}
+          tabs={[
+            { id: "klien", label: <span className="whitespace-nowrap">Tagihan Klien</span>, content: invoiceView },
+            { id: "utang", label: <span className="whitespace-nowrap">Utang Pemasok</span>, content: <UtangPemasok /> },
+          ]}
+        />
+      ) : (
+        invoiceView
+      )}
 
       {recognizeTarget && (
         <AkuiPendapatanModal invoice={recognizeTarget} onClose={() => setRecognizeTarget(null)} />

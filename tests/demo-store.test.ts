@@ -19,13 +19,14 @@ import {
 } from "@/lib/demo-store";
 
 describe("NiniOffice demo store — connected flows & math", () => {
-  it("computes total cash from active accounts only and excludes inactive categories from active selectors", () => {
+  it("computes total cash from all accounts and excludes inactive categories from active selectors", () => {
     const state = createInitialState();
-    const expectedCash = state.accounts
-      .filter((a) => a.isActive)
-      .reduce((sum, a) => sum + a.balance, 0);
+    const expectedCash = state.accounts.reduce((sum, a) => sum + a.balance, 0);
     expect(getTotalCash(state)).toBe(expectedCash);
     expect(getTotalCash(state)).toBeGreaterThan(0);
+    // Rekening yang dinonaktifkan uangnya tidak hilang (sama dengan Neraca).
+    const off = { ...state, accounts: state.accounts.map((a) => ({ ...a, isActive: false })) };
+    expect(getTotalCash(off)).toBe(expectedCash);
 
     const activeCats = getActiveCategories(state);
     expect(activeCats.every((c) => c.isActive)).toBe(true);

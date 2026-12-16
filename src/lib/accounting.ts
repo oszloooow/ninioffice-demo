@@ -88,6 +88,8 @@ export interface BalanceSheet {
   uangMuka: number;
   totalKewajiban: number;
   modalAwal: number;
+  /** Laba tahun-tahun sebelum tahun `asOf`. */
+  labaDitahan: number;
   labaBerjalan: number;
   totalModal: number;
   totalKewajibanModal: number;
@@ -172,7 +174,10 @@ export function balanceSheet(state: DemoState, asOf: string): BalanceSheet {
   const utangUsaha = creditBalance(lines, "utang_usaha");
   const uangMuka = creditBalance(lines, "uang_muka");
   const modalAwal = creditBalance(lines, "modal_awal");
-  const labaBerjalan = incomeStatement(state, "0000-01-01", asOf).labaBersih;
+  const yearStart = `${asOf.slice(0, 4)}-01-01`;
+  const labaBerjalan = incomeStatement(state, yearStart, asOf).labaBersih;
+  const labaDitahan = incomeStatement(state, "0000-01-01", asOf).labaBersih - labaBerjalan;
+  const totalModal = modalAwal + labaDitahan + labaBerjalan;
 
   return {
     asOf,
@@ -184,9 +189,10 @@ export function balanceSheet(state: DemoState, asOf: string): BalanceSheet {
     uangMuka,
     totalKewajiban: utangUsaha + uangMuka,
     modalAwal,
+    labaDitahan,
     labaBerjalan,
-    totalModal: modalAwal + labaBerjalan,
-    totalKewajibanModal: utangUsaha + uangMuka + modalAwal + labaBerjalan,
+    totalModal,
+    totalKewajibanModal: utangUsaha + uangMuka + totalModal,
     komitmen: state.requests
       .filter((r) => r.status === "disetujui")
       .reduce((n, r) => n + r.amount, 0),

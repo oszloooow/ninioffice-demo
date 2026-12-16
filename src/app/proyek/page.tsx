@@ -22,7 +22,7 @@ import {
 import { useDemoStore } from "@/lib/demo-context";
 import {
   getActiveClients,
-  getProjectRealization,
+  getProjectCost,
   type Project,
   type ProjectStatus,
 } from "@/lib/demo-store";
@@ -52,7 +52,7 @@ export default function ProyekPage() {
     const activeCount = state.projects.filter((p) => p.status === "aktif").length;
     const totalContract = state.projects.reduce((s, p) => s + p.contractValue, 0);
     const totalOut = state.projects.reduce(
-      (s, p) => s + getProjectRealization(state, p.id),
+      (s, p) => s + getProjectCost(state, p.id),
       0,
     );
     return { activeCount, totalContract, totalOut };
@@ -149,14 +149,14 @@ export default function ProyekPage() {
       header: "Realisasi & Sisa",
       priority: 2,
       align: "right",
-      accessor: (p) => getProjectRealization(state, p.id),
+      accessor: (p) => getProjectCost(state, p.id),
       cell: (p) => {
-        const used = getProjectRealization(state, p.id);
+        const used = getProjectCost(state, p.id);
         const remaining = p.contractValue - used;
         return (
           <div className="text-right">
             <p className="text-xs font-semibold tabular-nums text-danger">
-              Keluar: {formatRupiah(used)}
+              Biaya: {formatRupiah(used)}
             </p>
             <p className="text-xs tabular-nums text-ink-subtle">
               Sisa: {formatRupiah(remaining)}
@@ -224,7 +224,7 @@ export default function ProyekPage() {
           tone="info"
         />
         <StatCard
-          label="Total Realisasi Keluar"
+          label="Total Biaya Proyek"
           value={formatRupiah(summary.totalOut)}
           icon={<TrendingDown />}
           tone="warning"

@@ -4,6 +4,8 @@ import {
   createInvoice,
   createVendorBill,
   DEMO_STORAGE_KEY,
+  getProjectCost,
+  getProjectRealization,
   payVendorBill,
   recognizeRevenue,
   todayIso,
@@ -90,7 +92,7 @@ describe("aksi utang dan uang muka", () => {
     expect(res.error).toBeUndefined();
     expect(res.state.accounts[0].balance).toBe(167_000_000);
     const b = balanceSheet(res.state, FAR);
-    expect([b.utangUsaha, b.labaBerjalan]).toEqual([0, 79_950_000]);
+    expect([b.utangUsaha, b.labaDitahan + b.labaBerjalan]).toEqual([0, 79_950_000]);
     expect(b.totalHarta).toBe(b.totalKewajibanModal);
   });
 
@@ -150,5 +152,29 @@ describe("aksi utang dan uang muka", () => {
 
   it("data v1 diabaikan", () => {
     expect(DEMO_STORAGE_KEY).toBe("ninioffice_demo_state_v2");
+  });
+});
+
+describe("temuan kecil", () => {
+  const bill = { vendorName: "Pemasok Material", categoryId: "cat-material", description: "Baut", amount: 1_000_000 };
+
+  it("nomor tagihan pemasok mengikuti bulan tagihan", () => {
+    const res = createVendorBill(createInitialState(), { ...bill, date: "2026-11-05", dueDate: "2026-11-20" });
+    expect(res.state.vendorBills[0].number).toBe("TGH-2611-002");
+  });
+
+  it("biaya proyek memuat utang yang belum dibayar, tanpa dobel setelah dibayar", () => {
+    const x = createInitialState();
+    expect(getProjectCost(x, "prj-001")).toBe(getProjectRealization(x, "prj-001") + 18_000_000);
+    const paid = payVendorBill(x, "vb-001", "acc-ops").state;
+    expect(getProjectCost(paid, "prj-001")).toBe(getProjectCost(x, "prj-001"));
+  });
+
+  it("laba tahun lalu dipisah dari laba tahun berjalan", () => {
+    const b = balanceSheet(createInitialState(), "2027-03-01");
+    expect([b.labaDitahan, b.labaBerjalan]).toEqual([79_950_000, 0]);
+    expect(b.totalHarta).toBe(b.totalKewajibanModal);
+    const a = balanceSheet(createInitialState(), "2026-12-16");
+    expect([a.labaDitahan, a.labaBerjalan]).toEqual([0, 79_950_000]);
   });
 });

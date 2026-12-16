@@ -716,8 +716,9 @@ export function getActiveClients(state: DemoState): Client[] {
   return state.clients.filter((c) => c.isActive);
 }
 
+/** Termasuk rekening nonaktif: menonaktifkan tidak menghilangkan uangnya (sama dengan Neraca). */
 export function getTotalCash(state: DemoState): number {
-  return getActiveAccounts(state).reduce((sum, a) => sum + a.balance, 0);
+  return state.accounts.reduce((sum, a) => sum + a.balance, 0);
 }
 
 export function getUnpaidInvoicesTotal(state: DemoState): number {
@@ -746,6 +747,13 @@ export function getProjectRealization(state: DemoState, projectId: string): numb
   return state.cashEntries
     .filter((e) => e.type === "keluar" && e.projectId === projectId)
     .reduce((sum, e) => sum + e.amount, 0);
+}
+
+/** Biaya proyek secara akrual: kas keluar ditambah utang pemasok yang belum dibayar. */
+export function getProjectCost(state: DemoState, projectId: string): number {
+  return state.vendorBills
+    .filter((b) => b.status === "belum_lunas" && b.projectId === projectId)
+    .reduce((sum, b) => sum + b.amount, getProjectRealization(state, projectId));
 }
 
 export function getProjectIncome(state: DemoState, projectId: string): number {
@@ -1451,7 +1459,7 @@ export function createVendorBill(
   if (!input.dueDate || input.dueDate < input.date) {
     return { state, error: "Jatuh tempo tidak boleh sebelum tanggal tagihan." };
   }
-  const number = `TGH-2612-${String(state.vendorBills.length + 1).padStart(3, "0")}`;
+  const number = `TGH-${input.date.slice(2, 4)}${input.date.slice(5, 7)}-${String(state.vendorBills.length + 1).padStart(3, "0")}`;
   const bill: VendorBill = {
     id: makeId("vb"),
     number,
