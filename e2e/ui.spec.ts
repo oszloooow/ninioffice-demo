@@ -49,3 +49,33 @@ for (const path of PAGES) {
     }
   });
 }
+
+for (const tab of ["Laba Rugi", "Neraca", "Piutang & Utang"]) {
+  test(`layout laporan tab ${tab} di semua ukuran`, async ({ page }) => {
+    await page.goto("/laporan/");
+    await page.getByRole("tab", { name: tab }).click();
+    for (const [width, height] of VIEWPORTS) {
+      await page.setViewportSize({ width, height });
+      await expectCleanLayout(page, `${tab} ${width}x${height}`);
+    }
+  });
+}
+
+test("laporan Neraca memakai angka data contoh", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-16T09:00:00+07:00"));
+  await page.goto("/laporan/");
+  await page.getByRole("tab", { name: "Neraca" }).click();
+  await expect(page.getByText("Laporan Posisi Keuangan (Neraca)")).toBeVisible();
+  await expect(page.getByRole("tabpanel").getByText(/Rp\s?428\.250\.000/).first()).toBeVisible();
+  await expect(page.getByText("Seimbang")).toBeVisible();
+});
+
+test("laporan dibatasi per peran", async ({ page }) => {
+  await page.goto("/laporan/");
+  await page.getByRole("tab", { name: "Neraca" }).click();
+  await page.locator("#nw-role-switcher").selectOption("project_manager");
+  await expect(page.getByRole("tab")).toHaveCount(1);
+  await expect(page.getByText("Total Uang Masuk")).toBeVisible();
+  await page.locator("#nw-role-switcher").selectOption("staf_operasional");
+  await expect(page.getByText("Peran ini tidak bisa melihat laporan")).toBeVisible();
+});
