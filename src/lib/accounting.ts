@@ -63,3 +63,176 @@ export function deriveJournal(state: DemoState): JournalLine[] {
   }
   return lines;
 }
+
+export interface IncomeStatement {
+  pendapatanProyek: number;
+  pendapatanUsahaLain: number;
+  bebanOperasi: { categoryId?: string; name: string; total: number }[];
+  totalBebanOperasi: number;
+  labaOperasi: number;
+  pendapatanInvestasi: number;
+  labaSebelumPendanaanPajak: number;
+  bebanPendanaan: number;
+  labaSebelumPajak: number;
+  pajak: number;
+  labaBersih: number;
+}
+
+export interface BalanceSheet {
+  asOf: string;
+  kas: { accountId: string; name: string; total: number }[];
+  totalKas: number;
+  piutang: number;
+  totalHarta: number;
+  utangUsaha: number;
+  uangMuka: number;
+  totalKewajiban: number;
+  modalAwal: number;
+  labaBerjalan: number;
+  totalModal: number;
+  totalKewajibanModal: number;
+  komitmen: number;
+}
+
+export interface AgingRow {
+  id: string;
+  number: string;
+  party: string;
+  dueDate: string;
+  amount: number;
+  daysLate: number;
+}
+
+const total = (lines: JournalLine[]) => lines.reduce((n, l) => n + l.amount, 0);
+/** Saldo akun menurut sisi kredit (pendapatan, kewajiban, modal). */
+const creditBalance = (lines: JournalLine[], account: LedgerAccount) =>
+  total(lines.filter((l) => l.credit === account)) -
+  total(lines.filter((l) => l.debit === account));
+
+export function incomeStatement(state: DemoState, from: string, to: string): IncomeStatement {
+  const lines = deriveJournal(state).filter((l) => l.date >= from && l.date <= to);
+  const pendapatanProyek = creditBalance(lines, "pendapatan_proyek");
+  const pendapatanUsahaLain = creditBalance(lines, "pendapatan_lain");
+  const pendapatanInvestasi = creditBalance(lines, "pendapatan_investasi");
+
+  const byCategory = new Map<string | undefined, number>();
+  for (const l of lines) {
+    if (l.debit !== "beban_operasi") continue;
+    byCategory.set(l.categoryId, (byCategory.get(l.categoryId) ?? 0) + l.amount);
+  }
+  const bebanOperasi = [...byCategory]
+    .map(([categoryId, amount]) => ({
+      categoryId,
+      name: state.categories.find((c) => c.id === categoryId)?.name ?? "Tanpa kategori",
+      total: amount,
+    }))
+    .sort((a, b) => b.total - a.total);
+  const totalBebanOperasi = bebanOperasi.reduce((n, b) => n + b.total, 0);
+  const bebanPendanaan = total(lines.filter((l) => l.debit === "beban_pendanaan"));
+
+  const labaOperasi = pendapatanProyek + pendapatanUsahaLain - totalBebanOperasi;
+  const labaSebelumPendanaanPajak = labaOperasi + pendapatanInvestasi;
+  const labaSebelumPajak = labaSebelumPendanaanPajak - bebanPendanaan;
+  const pajak = 0;
+
+  return {
+    pendapatanProyek,
+    pendapatanUsahaLain,
+    bebanOperasi,
+    totalBebanOperasi,
+    labaOperasi,
+    pendapatanInvestasi,
+    labaSebelumPendanaanPajak,
+    bebanPendanaan,
+    labaSebelumPajak,
+    pajak,
+    labaBersih: labaSebelumPajak - pajak,
+  };
+}
+
+export function balanceSheet(state: DemoState, asOf: string): BalanceSheet {
+  const lines = deriveJournal(state).filter((l) => l.date <= asOf);
+
+  const kas = state.accounts.map((a) => {
+    let amount = a.openingDate <= asOf ? a.openingBalance : 0;
+    for (const e of state.cashEntries) {
+      if (e.date > asOf) continue;
+      if (e.type === "transfer") {
+        if (e.accountId === a.id) amount -= e.amount;
+        if (e.toAccountId === a.id) amount += e.amount;
+      } else if (e.accountId === a.id) {
+        amount += e.type === "masuk" ? e.amount : -e.amount;
+      }
+    }
+    return { accountId: a.id, name: a.name, total: amount };
+  });
+
+  const totalKas = kas.reduce((n, k) => n + k.total, 0);
+  const piutang = 0 - creditBalance(lines, "piutang");
+  const utangUsaha = creditBalance(lines, "utang_usaha");
+  const uangMuka = creditBalance(lines, "uang_muka");
+  const modalAwal = creditBalance(lines, "modal_awal");
+  const labaBerjalan = incomeStatement(state, "0000-01-01", asOf).labaBersih;
+
+  return {
+    asOf,
+    kas: kas.filter((k) => k.total !== 0),
+    totalKas,
+    piutang,
+    totalHarta: totalKas + piutang,
+    utangUsaha,
+    uangMuka,
+    totalKewajiban: utangUsaha + uangMuka,
+    modalAwal,
+    labaBerjalan,
+    totalModal: modalAwal + labaBerjalan,
+    totalKewajibanModal: utangUsaha + uangMuka + modalAwal + labaBerjalan,
+    komitmen: state.requests
+      .filter((r) => r.status === "disetujui")
+      .reduce((n, r) => n + r.amount, 0),
+  };
+}
+
+export function aging(
+  state: DemoState,
+  kind: "piutang" | "utang",
+  asOf: string,
+): { rows: AgingRow[]; current: number; late1to30: number; lateOver30: number } {
+  const source =
+    kind === "piutang"
+      ? state.invoices.map((i) => ({
+          ...i,
+          party: state.clients.find((c) => c.id === i.clientId)?.name ?? "Klien",
+        }))
+      : state.vendorBills.map((b) => ({ ...b, party: b.vendorName }));
+
+  const rows = source
+    .filter((d) => d.date <= asOf && !(d.paidAt && d.paidAt <= asOf))
+    .map((d) => ({
+      id: d.id,
+      number: d.number,
+      party: d.party,
+      dueDate: d.dueDate,
+      amount: d.amount,
+      daysLate: Math.max(0, Math.round((Date.parse(asOf) - Date.parse(d.dueDate)) / 86_400_000)),
+    }))
+    .sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+
+  const sumWhere = (p: (r: AgingRow) => boolean) =>
+    rows.filter(p).reduce((n, r) => n + r.amount, 0);
+
+  return {
+    rows,
+    current: sumWhere((r) => r.daysLate === 0),
+    late1to30: sumWhere((r) => r.daysLate >= 1 && r.daysLate <= 30),
+    lateOver30: sumWhere((r) => r.daysLate > 30),
+  };
+}
+
+/** Bulan terakhir yang punya catatan, tidak melewati hari ini. */
+export function latestPeriod(state: DemoState, today: string): string {
+  const dates = deriveJournal(state)
+    .filter((l) => l.credit !== "modal_awal" && l.date <= today)
+    .map((l) => l.date);
+  return (dates.sort().at(-1) ?? today).slice(0, 7);
+}
