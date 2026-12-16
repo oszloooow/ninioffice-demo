@@ -42,6 +42,7 @@ export default function KasPage() {
   const [accountId, setAccountId] = useState(activeAccounts[0]?.id ?? "");
   const [categoryId, setCategoryId] = useState(activeCategories[0]?.id ?? "");
   const [projectId, setProjectId] = useState("");
+  const [incomeKind, setIncomeKind] = useState<"usaha_lain" | "investasi">("usaha_lain");
   const [description, setDescription] = useState("");
   const [amount, setAmount] = useState<number | null>(null);
 
@@ -59,6 +60,7 @@ export default function KasPage() {
       accountId,
       categoryId: entryType === "keluar" ? categoryId : undefined,
       projectId: projectId || undefined,
+      incomeKind: entryType === "masuk" ? incomeKind : undefined,
       description,
       amount: amount ?? 0,
     });
@@ -205,6 +207,7 @@ export default function KasPage() {
                 onClick={() => {
                   setAccountId(activeAccounts[0]?.id ?? "");
                   setCategoryId(activeCategories[0]?.id ?? "");
+                  setIncomeKind("usaha_lain");
                   setEntryOpen(true);
                 }}
               >
@@ -304,6 +307,16 @@ export default function KasPage() {
           />
 
           <FormGrid>
+            {entryType === "masuk" && (
+              <Select
+                label="Jenis Pendapatan"
+                value={incomeKind}
+                onChange={(e) => setIncomeKind(e.target.value as "usaha_lain" | "investasi")}
+              >
+                <option value="usaha_lain">Usaha lain</option>
+                <option value="investasi">Bunga dan investasi</option>
+              </Select>
+            )}
             {entryType === "keluar" && (
               <Select
                 label="Kategori Biaya"

@@ -22,6 +22,7 @@ import {
   PageHeader,
   Select,
   StatCard,
+  Tabs,
   formatRupiah,
   formatTanggal,
   useToast,
@@ -35,6 +36,8 @@ import {
   type InvoiceItem,
 } from "@/lib/demo-store";
 import { can } from "@/lib/rbac";
+import { AkuiPendapatanModal, remainingAdvance } from "@/components/tagihan/akui-pendapatan";
+import { UtangPemasok } from "@/components/tagihan/utang-pemasok";
 
 export default function TagihanPage() {
   const { state, createInvoice, markInvoicePaid } = useDemoStore();
@@ -50,6 +53,8 @@ export default function TagihanPage() {
   const [payTarget, setPayTarget] = useState<Invoice | null>(null);
   const [payAccountId, setPayAccountId] = useState(activeAccounts[0]?.id ?? "");
   const [printInvoice, setPrintInvoice] = useState<Invoice | null>(null);
+  const [recognizeTarget, setRecognizeTarget] = useState<Invoice | null>(null);
+  const [kind, setKind] = useState<Invoice["kind"]>("pekerjaan");
 
   // Form buat invoice
   const [clientId, setClientId] = useState(activeClients[0]?.id ?? "");
@@ -74,6 +79,7 @@ export default function TagihanPage() {
     setClientId(activeClients[0]?.id ?? "");
     setProjectId(state.projects[0]?.id ?? "");
     setTitle("");
+    setKind("pekerjaan");
     setDueDate("2026-12-30");
     setItems([{ description: "", qty: 1, unitPrice: 0 }]);
     setCreateOpen(true);
@@ -86,6 +92,7 @@ export default function TagihanPage() {
       title,
       dueDate,
       items,
+      kind,
     });
     if (!res.ok) {
       push({ tone: "danger", title: "Gagal membuat invoice", description: res.error });
@@ -248,6 +255,7 @@ export default function TagihanPage() {
         <div className="min-w-0">
           <p className="font-bold text-ink">{i.number}</p>
           <p className="break-words text-xs text-ink-muted">{i.title}</p>
+          {i.kind === "uang_muka" && <Badge tone="info">DP</Badge>}
         </div>
       ),
     },
@@ -324,6 +332,11 @@ export default function TagihanPage() {
               <span>Lunas</span>
             </Button>
           )}
+          {canCreate && remainingAdvance(i) > 0 && (
+            <Button size="sm" variant="soft" className="@max-2xl:col-span-2" onClick={() => setRecognizeTarget(i)}>
+              <span>Akui Pendapatan</span>
+            </Button>
+          )}
         </ActionGroup>
       ),
     },
@@ -351,34 +364,55 @@ export default function TagihanPage() {
         }
       />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <StatCard
-          label="Belum Lunas"
-          value={formatRupiah(totals.unpaid)}
-          icon={<FileText />}
-          tone="warning"
-        />
-        <StatCard
-          label="Sudah Lunas"
-          value={formatRupiah(totals.paid)}
-          icon={<CheckCircle2 />}
-          tone="success"
-        />
-        <StatCard
-          label="Total Nilai Invoice"
-          value={formatRupiah(totals.all)}
-          icon={<FileText />}
-          tone="info"
-        />
-      </div>
+      {(() => {
+        const invoiceView = (
+          <div className="space-y-6">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  <StatCard
+                    label="Belum Lunas"
+                    value={formatRupiah(totals.unpaid)}
+                    icon={<FileText />}
+                    tone="warning"
+                  />
+                  <StatCard
+                    label="Sudah Lunas"
+                    value={formatRupiah(totals.paid)}
+                    icon={<CheckCircle2 />}
+                    tone="success"
+                  />
+                  <StatCard
+                    label="Total Nilai Invoice"
+                    value={formatRupiah(totals.all)}
+                    icon={<FileText />}
+                    tone="info"
+                  />
+                </div>
 
-      <DataTable
-        rows={state.invoices}
-        columns={columns}
-        rowKey={(i) => i.id}
-        searchPlaceholder="Cari nomor invoice, klien, proyek..."
-        emptyTitle="Belum ada invoice"
-      />
+                <DataTable
+                  rows={state.invoices}
+                  columns={columns}
+                  rowKey={(i) => i.id}
+                  searchPlaceholder="Cari nomor invoice, klien, proyek..."
+                  emptyTitle="Belum ada invoice"
+                />
+          </div>
+        );
+        // Daftar utang ke pemasok hanya untuk yang boleh melihat keuangan.
+        if (!can(state.role, "keuangan:view")) return invoiceView;
+        return (
+          <Tabs
+            key={state.role}
+            tabs={[
+              { id: "klien", label: "Tagihan Klien", content: invoiceView },
+              { id: "utang", label: "Utang Pemasok", content: <UtangPemasok /> },
+            ]}
+          />
+        );
+      })()}
+
+      {recognizeTarget && (
+        <AkuiPendapatanModal invoice={recognizeTarget} onClose={() => setRecognizeTarget(null)} />
+      )}
 
       {/* Modal Buat Invoice */}
       <Modal
@@ -419,6 +453,11 @@ export default function TagihanPage() {
               ))}
             </Select>
           </FormGrid>
+
+          <Select label="Jenis" value={kind} onChange={(e) => setKind(e.target.value as Invoice["kind"])}>
+            <option value="pekerjaan">Pekerjaan</option>
+            <option value="uang_muka">Uang Muka (DP)</option>
+          </Select>
 
           <FormGrid>
             <Input

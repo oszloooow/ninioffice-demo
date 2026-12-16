@@ -39,6 +39,7 @@ export default function MasterDataPage() {
   // Quick-add Kategori
   const [catName, setCatName] = useState("");
   const [catGroup, setCatGroup] = useState<CostCategory["group"]>("operasional");
+  const [catSection, setCatSection] = useState<CostCategory["section"]>("operasi");
 
   // Quick-add Rekening
   const [accName, setAccName] = useState("");
@@ -54,7 +55,7 @@ export default function MasterDataPage() {
   const [cliAddr, setCliAddr] = useState("");
 
   function handleAddCategory() {
-    const res = addCategory({ name: catName, group: catGroup });
+    const res = addCategory({ name: catName, group: catGroup, section: catSection });
     if (!res.ok) {
       push({ tone: "danger", title: "Gagal menambah kategori", description: res.error });
       return;
@@ -114,9 +115,12 @@ export default function MasterDataPage() {
       priority: 2,
       accessor: (c) => c.group,
       cell: (c) => (
-        <Badge tone="neutral" className="capitalize">
-          {c.group}
-        </Badge>
+        <div className="flex flex-wrap gap-1">
+          <Badge tone="neutral" className="capitalize">
+            {c.group}
+          </Badge>
+          {c.section === "pendanaan" && <Badge tone="info">Pendanaan</Badge>}
+        </div>
       ),
     },
     {
@@ -287,6 +291,15 @@ export default function MasterDataPage() {
                         <option value="proyek">Proyek</option>
                         <option value="operasional">Operasional</option>
                         <option value="umum">Umum</option>
+                      </Select>
+                      <Select
+                        label="Kelompok Laporan"
+                        value={catSection}
+                        onChange={(e) => setCatSection(e.target.value as CostCategory["section"])}
+                        wrapperClassName="sm:w-44"
+                      >
+                        <option value="operasi">Operasi</option>
+                        <option value="pendanaan">Pendanaan</option>
                       </Select>
                       <Button onClick={handleAddCategory}>
                         <Plus className="h-4 w-4" aria-hidden />

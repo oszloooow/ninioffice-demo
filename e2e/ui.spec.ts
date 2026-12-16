@@ -23,13 +23,17 @@ const DIALOGS = [
   ["/pengajuan/", "Tolak"],
   ["/tagihan/", "Buat Invoice"],
   ["/tagihan/", "Lunas"],
+  ["/tagihan/", "Akui Pendapatan"],
+  ["/tagihan/", "Catat Utang", "Utang Pemasok"],
+  ["/tagihan/", "Bayar", "Utang Pemasok"],
 ];
 
-for (const [path, trigger] of DIALOGS) {
+for (const [path, trigger, tab] of DIALOGS) {
   test(`modal "${trigger}" di HP, tablet, desktop`, async ({ page }) => {
     for (const [width, height] of [[320, 568], [768, 1024], [1280, 800]]) {
       await page.setViewportSize({ width, height });
       await page.goto(path);
+      if (tab) await page.getByRole("tab", { name: tab }).click();
       await page.getByRole("button", { name: trigger, exact: true }).filter({ visible: true }).first().click();
       await expect(page.getByRole("button", { name: "Batal" })).toBeVisible();
       await expectCleanLayout(page, `${width}x${height}`);
@@ -78,4 +82,27 @@ test("laporan dibatasi per peran", async ({ page }) => {
   await expect(page.getByText("Total Uang Masuk")).toBeVisible();
   await page.locator("#nw-role-switcher").selectOption("staf_operasional");
   await expect(page.getByText("Peran ini tidak bisa melihat laporan")).toBeVisible();
+});
+
+test("alur Utang: catat lalu bayar", async ({ page }) => {
+  await page.goto("/tagihan/");
+  await page.getByRole("tab", { name: "Utang Pemasok" }).click();
+  await page.getByRole("button", { name: "Catat Utang" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByLabel("Nama Pemasok").fill("Pemasok Cat");
+  await dialog.getByLabel("Keterangan").fill("Cat tembok gudang");
+  await dialog.getByLabel("Nominal").fill("1000000");
+  await dialog.getByRole("button", { name: "Simpan Utang" }).click();
+  const row = page.getByRole("row").filter({ hasText: "Pemasok Cat" });
+  await row.getByRole("button", { name: "Bayar" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Bayar Sekarang" }).click();
+  await expect(row.getByText("Lunas", { exact: true })).toBeVisible();
+});
+
+test("alur Akui pendapatan dari DP", async ({ page }) => {
+  await page.goto("/tagihan/");
+  const row = page.getByRole("row").filter({ hasText: "INV/NKM/2026/12-002" });
+  await row.getByRole("button", { name: "Akui Pendapatan" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Simpan" }).click();
+  await expect(row.getByRole("button", { name: "Akui Pendapatan" })).toHaveCount(0);
 });
