@@ -122,7 +122,8 @@ for (const path of ["/laporan/", "/tagihan/"]) {
 test("tombol kartu DP lunas sama lebar di HP", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/tagihan/");
-  const row = page.getByRole("row").filter({ hasText: "INV/NKM/2026/11-014" });
+  // Di lebar HP tabel tampil sebagai kartu.
+  const row = page.getByRole("article").filter({ hasText: "INV/NKM/2026/11-014" });
   const width = async (name: string) => (await row.getByRole("button", { name }).boundingBox())!.width;
   expect(await width("Cetak A4")).toBeCloseTo(await width("Akui Pendapatan"), 0);
 });
