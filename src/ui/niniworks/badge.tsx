@@ -9,36 +9,37 @@ export type BadgeTone =
   | "danger"
   | "info";
 
-const tones: Record<BadgeTone, { box: string; dot: string }> = {
-  neutral: { box: "bg-canvas text-ink-muted ring-line", dot: "bg-ink-subtle" },
-  accent: { box: "bg-accent-soft text-accent-strong ring-accent-line", dot: "bg-accent" },
-  success: { box: "bg-success-soft text-success ring-success/20", dot: "bg-success" },
-  warning: { box: "bg-warning-soft text-warning ring-warning/20", dot: "bg-warning" },
-  danger: { box: "bg-danger-soft text-danger ring-danger/20", dot: "bg-danger" },
-  info: { box: "bg-info-soft text-info ring-info/20", dot: "bg-info" },
+// Satu warna per tone; latar, garis, dan tetesnya diatur gaya lewat .nw-status di tokens.css.
+const tones: Record<BadgeTone, string> = {
+  neutral: "[--nw-tone:var(--color-ink-subtle)]",
+  accent: "[--nw-tone:var(--color-accent)]",
+  success: "[--nw-tone:var(--color-success)]",
+  warning: "[--nw-tone:var(--color-warning)]",
+  danger: "[--nw-tone:var(--color-danger)]",
+  info: "[--nw-tone:var(--color-info)]",
 };
 
 export function Badge({
   tone = "neutral",
-  dot = false,
+  dot = true,
   className,
   children,
 }: {
   tone?: BadgeTone;
+  /** Tetes penanda status (hanya terlihat di gaya pro). Matikan untuk label biasa. */
   dot?: boolean;
   className?: string;
   children: ReactNode;
 }) {
-  const t = tones[tone];
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset",
-        t.box,
+        "nw-status inline-flex items-center gap-[7px] whitespace-nowrap px-2.5 py-1 text-xs font-bold",
+        tones[tone],
+        dot && "nw-status-dot",
         className,
       )}
     >
-      {dot && <span className={cn("h-1.5 w-1.5 rounded-full", t.dot)} aria-hidden />}
       {children}
     </span>
   );

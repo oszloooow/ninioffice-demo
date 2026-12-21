@@ -12,7 +12,8 @@ export function shouldShowBrandFooter(
 ): boolean {
   if (mode === "never") return false;
   if (mode === "always") return true;
-  const h = hostname.toLowerCase();
+  // Nama host boleh berakhiran titik (FQDN, "toko.niniworks.com.") dan berhuruf besar.
+  const h = hostname.toLowerCase().replace(/\.$/, "");
   return (
     h === "localhost" ||
     h === "127.0.0.1" ||

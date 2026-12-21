@@ -110,17 +110,18 @@ export function OfficeShell({ children }: { children: ReactNode }) {
         {ACCENT_PRESETS.map((preset) => {
           const active = state.accentColor === preset.value;
           return (
-            <button
+            <Button
               key={preset.value}
               type="button"
+              variant="ghost"
+              size="sm"
               onClick={() => setAccentColor(preset.value)}
               title={`Aksen: ${preset.name}`}
               aria-label={`Aksen ${preset.name}`}
-              className="flex h-5 w-5 items-center justify-center rounded-full transition-transform hover:scale-110"
-              style={{
-                backgroundColor: preset.value,
-                boxShadow: active ? "0 0 0 2px #fff, 0 0 0 4px #0f172a" : "none",
-              }}
+              className={`h-6 min-h-6 w-6 rounded-full p-0 transition-transform hover:scale-110 ${
+                active ? "ring-2 ring-ink ring-offset-2" : ""
+              }`}
+              style={{ backgroundColor: preset.value }}
             />
           );
         })}
@@ -178,19 +179,17 @@ export function OfficeShell({ children }: { children: ReactNode }) {
       <div className="mt-2 flex items-center gap-1.5 sm:hidden">
         <span className="text-[11px] font-medium text-ink-subtle">Aksen:</span>
         {ACCENT_PRESETS.map((preset) => (
-          <button
+          <Button
             key={preset.value}
             type="button"
+            variant="ghost"
+            size="sm"
             onClick={() => setAccentColor(preset.value)}
             aria-label={`Aksen ${preset.name}`}
-            className="h-5 w-5 rounded-full"
-            style={{
-              backgroundColor: preset.value,
-              boxShadow:
-                state.accentColor === preset.value
-                  ? "0 0 0 2px #fff, 0 0 0 3px #0f172a"
-                  : "none",
-            }}
+            className={`h-6 min-h-6 w-6 rounded-full p-0 ${
+              state.accentColor === preset.value ? "ring-2 ring-ink ring-offset-2" : ""
+            }`}
+            style={{ backgroundColor: preset.value }}
           />
         ))}
       </div>

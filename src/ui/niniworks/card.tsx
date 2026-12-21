@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ButtonHTMLAttributes, ReactNode, Ref } from "react";
 import { cn } from "./cn";
 
 export function Card({
@@ -13,7 +13,7 @@ export function Card({
   return (
     <section
       className={cn(
-        "min-w-0 rounded-card border border-line bg-surface shadow-card",
+        "min-w-0 rounded-card border-[1.5px] border-line-strong bg-canvas",
         padded && "p-4 sm:p-6",
         className,
       )}
@@ -92,6 +92,47 @@ export function StatCard({
         )}
       </div>
     </Card>
+  );
+}
+
+export function cardButtonClass(
+  opts?: { padded?: boolean; selected?: boolean },
+  className?: string,
+) {
+  const padded = opts?.padded ?? true;
+  const selected = Boolean(opts?.selected);
+  return cn(
+    "nw-card-btn min-w-0 w-full rounded-card border-[1.5px] border-line-strong bg-surface text-left transition-colors hover:bg-soft disabled:pointer-events-none disabled:opacity-50",
+    padded && "p-4 sm:p-5",
+    selected && "border-accent bg-accent-soft",
+    className,
+  );
+}
+
+export interface InteractiveCardProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  padded?: boolean;
+  selected?: boolean;
+  ref?: Ref<HTMLButtonElement>;
+}
+
+/**
+ * Kartu yang bisa diklik atau dipilih (mis. katalog kasir/produk) dengan aksesibilitas `<button>`
+ * asli, tanpa perlu menulis `<button>` mentah di layar.
+ */
+export function InteractiveCard({
+  padded = true,
+  selected,
+  className,
+  type = "button",
+  ...props
+}: InteractiveCardProps) {
+  return (
+    <button
+      type={type}
+      aria-pressed={selected}
+      className={cardButtonClass({ padded, selected }, className)}
+      {...props}
+    />
   );
 }
 

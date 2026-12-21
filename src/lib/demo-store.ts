@@ -191,7 +191,7 @@ function addActivity(
 export function createInitialState(): DemoState {
   return {
     role: "owner",
-    accentColor: "#ff6a00",
+    accentColor: "var(--nw-preset-orange)",
     company: {
       name: "PT Nini Karya Mandiri",
       address: "Jl. Kemang Raya No. 48, Jakarta Selatan 12730",

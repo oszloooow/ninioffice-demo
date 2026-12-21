@@ -97,7 +97,7 @@ export function Accordion({
   return (
     <div
       className={cn(
-        "divide-y divide-line overflow-hidden rounded-card border border-line bg-surface",
+        "divide-y divide-line overflow-hidden rounded-card border-[1.5px] border-line-strong bg-canvas",
         className,
       )}
     >

@@ -1,25 +1,47 @@
 /*
- * Niniworks design tokens  ·  v0.1.0
+ * Niniworks design tokens  ·  v0.2.0
  *
  * Ganti aksen per klien cukup dengan SATU variabel, misalnya di :root app klien:
  *   --nw-accent: #2563eb;
- * Warna tombol (--nw-accent-strong) otomatis diturunkan lebih gelap agar teks putih tetap terbaca.
+ * Warna tombol dan latar menu otomatis diturunkan dari aksen itu. Tanpa override, dipakai
+ * warna resmi Niniworks (#ff6a00, tombol #c2410c).
+ *
+ * Dua gaya, dipilih lewat <html data-gaya="pro|fun"> (lihat gaya.ts). Tanpa atribut = pro.
  */
 
 :root {
-  /* Aksen (default oranye Niniworks) */
-  --nw-accent: #ff6a00;
+  /*
+   * --nw-accent sengaja tidak diisi di sini. Selama kosong, kedua turunan di bawah
+   * tidak berlaku sehingga fallback resmi di @theme yang dipakai.
+   */
   --nw-accent-strong: color-mix(in oklab, var(--nw-accent) 70%, black);
+  --nw-accent-tint: color-mix(in oklab, var(--nw-accent) 18%, white);
   --nw-on-accent: #ffffff;
 
-  /* Netral */
-  --nw-canvas: #f6f7f9;
+  /* Netral: kertas dan tinta. Terang saja; mode gelap cukup mengganti variabel ini. */
+  --nw-canvas: #fbf8f3;
   --nw-surface: #ffffff;
-  --nw-line: #e2e8f0;
-  --nw-line-strong: #cbd5e1;
-  --nw-ink: #0f172a;
-  --nw-ink-muted: #475569;
-  --nw-ink-subtle: #64748b;
+  --nw-soft: #f3eee4; /* teks redup di atasnya tetap >= 4,5:1 */
+  --nw-line: rgb(31 26 20 / 0.14);
+  --nw-line-strong: #1f1a14;
+  --nw-ink: #1f1a14;
+  --nw-ink-muted: #736a5e;
+  --nw-ink-subtle: #736a5e;
+
+  /*
+   * Warna seri grafik: urutan tetap, tidak diputar ulang, maksimal 8 (sisanya "Lainnya").
+   * Lolos uji buta warna dan kontras >= 3:1 terhadap permukaan dan kanvas
+   * (tests/chart-palette.test.ts). Tiap grafik tetap wajib punya label langsung dan tampilan tabel.
+   */
+  --nw-series-1: #257de0;
+  --nw-series-2: #ed6700;
+  --nw-series-3: #00a380;
+  --nw-series-4: #c88000;
+  --nw-series-5: #e06797;
+  --nw-series-6: #008a17;
+  --nw-series-7: #6a4ce2;
+  --nw-series-8: #ec4647;
+  --nw-series-other: #988e7f;
 }
 
 @theme inline {
@@ -27,15 +49,17 @@
     var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     Roboto, sans-serif;
 
-  --color-accent: var(--nw-accent);
-  --color-accent-strong: var(--nw-accent-strong);
-  --color-accent-strong-hover: color-mix(in oklab, var(--nw-accent-strong) 86%, black);
-  --color-accent-soft: color-mix(in oklab, var(--nw-accent) 12%, white);
-  --color-accent-line: color-mix(in oklab, var(--nw-accent) 30%, white);
+  --color-accent: var(--nw-accent, #ff6a00);
+  --color-accent-strong: var(--nw-accent-strong, #c2410c);
+  --color-accent-strong-hover: color-mix(in oklab, var(--nw-accent-strong, #c2410c) 86%, black);
+  --color-accent-soft: color-mix(in oklab, var(--nw-accent, #ff6a00) 12%, white);
+  --color-accent-line: color-mix(in oklab, var(--nw-accent, #ff6a00) 30%, white);
+  --color-accent-tint: var(--nw-accent-tint, #ffe6d2);
   --color-on-accent: var(--nw-on-accent);
 
   --color-canvas: var(--nw-canvas);
   --color-surface: var(--nw-surface);
+  --color-soft: var(--nw-soft);
   --color-line: var(--nw-line);
   --color-line-strong: var(--nw-line-strong);
   --color-ink: var(--nw-ink);
@@ -51,13 +75,13 @@
   --color-info: #1d4ed8;
   --color-info-soft: #dbeafe;
 
-  --radius-control: 0.75rem;
-  --radius-card: 1.25rem;
-  --radius-modal: 1.5rem;
+  --radius-control: 4px;
+  --radius-card: 4px;
+  --radius-modal: 4px;
 
-  --shadow-card:
-    0 1px 2px rgb(15 23 42 / 0.04), 0 6px 20px -6px rgb(15 23 42 / 0.07);
-  --shadow-pop: 0 16px 48px -8px rgb(15 23 42 / 0.28);
+  /* Tanpa bayangan lembut: kartu mengandalkan garis, lapisan melayang bergaris tinta. */
+  --shadow-card: 0 0 #0000;
+  --shadow-pop: 0 0 0 1.5px var(--nw-line-strong);
 }
 
 @layer base {
@@ -97,6 +121,118 @@
 }
 
 /*
+ * Bagian yang berbeda antar gaya. Komponen hanya memasang class nw-*, sisanya di sini.
+ */
+@layer components {
+  /* Menu (sidebar, drawer, bottom bar). Aktif = aria-current="page". */
+  .nw-menu {
+    position: relative;
+    border: 2px solid transparent;
+    border-radius: 8px;
+  }
+  .nw-menu[aria-current="page"] {
+    background-color: var(--color-ink);
+    color: var(--color-surface);
+  }
+  /* Tetes, ciri gaya pro: di pojok kalau menu sempit, di kanan kalau labelnya tampil. */
+  .nw-menu[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50% 50% 50% 2px;
+    background-color: var(--color-accent);
+  }
+  .nw-menu-wide[aria-current="page"]::after {
+    top: calc(50% - 4.5px);
+    right: 10px;
+  }
+  @media (min-width: 64rem) {
+    .nw-menu-lg-wide[aria-current="page"]::after {
+      top: calc(50% - 4.5px);
+      right: 10px;
+    }
+  }
+
+  .nw-tab {
+    border: 2px solid transparent;
+    border-radius: 8px;
+  }
+  .nw-tab[aria-selected="true"] {
+    border-bottom: 3px solid var(--color-accent);
+    border-radius: 0;
+    color: var(--color-ink);
+  }
+  .nw-tab[aria-selected="true"]::after {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-left: 8px;
+    border-radius: 50% 50% 50% 2px;
+    background-color: var(--color-accent);
+  }
+
+  /* Status: bersudut 6px dan tidak pernah berbayangan, supaya tidak terlihat bisa diklik. */
+  .nw-status {
+    border-radius: 6px;
+    background-color: color-mix(in srgb, var(--nw-tone) 10%, white);
+    color: var(--color-ink);
+  }
+  .nw-status-dot::before {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50% 50% 50% 2px;
+    background-color: var(--nw-tone);
+  }
+
+  /* Tepi tanda grafik: celah 2px warna permukaan (pro) atau garis tinta (fun). */
+  :root {
+    --nw-mark-edge: var(--nw-surface);
+    --nw-mark-edge-w: 2px;
+  }
+  .recharts-rectangle,
+  .recharts-sector {
+    stroke: var(--nw-mark-edge);
+    stroke-width: var(--nw-mark-edge-w);
+  }
+
+  :root[data-gaya="fun"] {
+    --nw-mark-edge: var(--nw-ink);
+    --nw-mark-edge-w: 1.5px;
+    .nw-menu[aria-current="page"],
+    .nw-tab[aria-selected="true"] {
+      border: 2px solid var(--color-ink);
+      border-radius: 8px;
+      background-color: var(--color-accent-tint);
+      color: var(--color-ink);
+      box-shadow: 0 3px 0 var(--color-ink);
+    }
+    .nw-menu[aria-current="page"]::after,
+    .nw-tab[aria-selected="true"]::after,
+    .nw-status-dot::before {
+      content: none;
+    }
+    .nw-status {
+      border: 2px solid var(--color-ink);
+      background-color: color-mix(in srgb, var(--nw-tone) 18%, white);
+    }
+    .nw-btn-primary {
+      box-shadow: 4px 4px 0 var(--color-accent);
+    }
+    .nw-card-btn[aria-pressed="true"] {
+      border: 2px solid var(--color-ink);
+      background-color: var(--color-accent-tint);
+      box-shadow: 0 3px 0 var(--color-ink);
+    }
+  }
+}
+
+/*
  * Safari/WebKit mengabaikan tinggi pada <select> bawaan (jadi ~18px di iPhone).
  * Matikan tampilan bawaan dan gambar panahnya sendiri. <Select> kit sudah punya ikon sendiri.
  */
@@ -105,7 +241,7 @@ select:not(.appearance-none) {
   appearance: none;
   min-height: 2.75rem;
   padding-right: 2rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23736a5e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.5rem center;
   background-size: 1rem;

@@ -88,18 +88,16 @@ export default function DokumenPage() {
                 { id: "surat_tugas", label: "Surat Tugas" },
               ] as const
             ).map((tab) => (
-              <button
+              <Button
                 key={tab.id}
                 type="button"
+                variant={docType === tab.id ? "primary" : "ghost"}
+                size="sm"
                 onClick={() => switchType(tab.id)}
-                className={
-                  docType === tab.id
-                    ? "min-h-11 flex-1 rounded-[10px] bg-surface px-3 text-xs font-bold text-accent-strong shadow-sm"
-                    : "min-h-11 flex-1 rounded-[10px] px-3 text-xs font-semibold text-ink-muted hover:text-ink"
-                }
+                className="flex-1"
               >
                 {tab.label}
-              </button>
+              </Button>
             ))}
           </div>
 

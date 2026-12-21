@@ -53,7 +53,7 @@ export function FormSection({
   );
 
   return (
-    <section className="min-w-0 rounded-card border border-line bg-surface p-4 shadow-card sm:p-6">
+    <section className="min-w-0 rounded-card border-[1.5px] border-line-strong bg-canvas p-4 sm:p-6">
       {collapsible ? (
         <Disclosure title={header} defaultOpen={defaultOpen}>
           <div className="pt-4">{children}</div>
@@ -79,7 +79,7 @@ export function FormActions({
   return (
     <div
       className={cn(
-        "sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-10 -mx-4 flex flex-col-reverse gap-2 border-t border-line bg-surface/95 px-4 py-3 backdrop-blur sm:flex-row sm:justify-end md:bottom-0 md:mx-0 md:rounded-card md:border md:px-6",
+        "sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-10 -mx-4 flex flex-col-reverse gap-2 border-t-[1.5px] border-line-strong bg-canvas/95 px-4 py-3 backdrop-blur sm:flex-row sm:justify-end md:bottom-0 md:mx-0 md:rounded-card md:border-[1.5px] md:px-6",
         className,
       )}
     >

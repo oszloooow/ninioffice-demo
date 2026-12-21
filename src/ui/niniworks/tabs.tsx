@@ -38,7 +38,7 @@ export function Tabs({
     <div className={className}>
       <div
         role="tablist"
-        className="flex flex-wrap gap-1 rounded-control bg-canvas p-1 ring-1 ring-inset ring-line"
+        className="flex flex-wrap gap-1.5 pb-1"
       >
         {tabs.map((t, i) => {
           const selected = t.id === active;
@@ -57,10 +57,8 @@ export function Tabs({
               onClick={() => setActive(t.id)}
               onKeyDown={(e) => onKeyDown(e, i)}
               className={cn(
-                "min-h-11 flex-1 rounded-[10px] px-4 text-sm font-semibold transition-colors sm:flex-none",
-                selected
-                  ? "bg-surface text-accent-strong shadow-sm"
-                  : "text-ink-muted hover:text-ink",
+                "nw-tab inline-flex min-h-11 flex-1 items-center justify-center whitespace-nowrap px-4 text-sm font-bold transition-colors sm:flex-none",
+                !selected && "text-ink-muted hover:text-ink",
               )}
             >
               {t.label}

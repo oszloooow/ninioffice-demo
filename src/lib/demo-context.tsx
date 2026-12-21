@@ -45,10 +45,10 @@ import {
 import type { OfficeRole } from "./rbac";
 
 export const ACCENT_PRESETS = [
-  { name: "Oranye Nini", value: "#ff6a00" },
-  { name: "Biru Kantor", value: "#2563eb" },
-  { name: "Hijau Zamrud", value: "#0d9488" },
-  { name: "Indigo", value: "#4f46e5" },
+  { name: "Oranye Nini", value: "var(--nw-preset-orange)" },
+  { name: "Biru Kantor", value: "var(--nw-preset-blue)" },
+  { name: "Hijau Zamrud", value: "var(--nw-preset-emerald)" },
+  { name: "Amber", value: "var(--nw-preset-indigo)" },
 ] as const;
 
 interface ActionOutcome {
@@ -161,6 +161,7 @@ export function DemoStoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (typeof document === "undefined") return;
     document.documentElement.style.setProperty("--nw-accent", state.accentColor);
+    document.documentElement.style.setProperty("--color-accent", state.accentColor);
   }, [state.accentColor]);
 
   const apply = useCallback(

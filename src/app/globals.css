@@ -1,6 +1,13 @@
 @import "tailwindcss";
 @import "../ui/niniworks/tokens.css";
 
+:root {
+  --nw-preset-orange: var(--color-accent);
+  --nw-preset-blue: var(--color-info);
+  --nw-preset-emerald: var(--color-success);
+  --nw-preset-indigo: var(--color-warning);
+}
+
 /* Tambahan print A4 bersih untuk Invoice, Kwitansi, Berita Acara, dan Surat Tugas */
 @media print {
   @page {

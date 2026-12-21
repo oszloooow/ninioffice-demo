@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { jakarta } from "@/ui/niniworks/fonts";
+import { readGaya } from "@/ui/niniworks/gaya";
 import { ToastProvider } from "@/ui/niniworks/toast";
 import { DemoStoreProvider } from "@/lib/demo-context";
 import { OfficeShell } from "@/components/office-shell";
+import nini from "../../nini.json";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -39,7 +41,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id" className={`${jakarta.variable} h-full antialiased`}>
+    <html lang="id" data-gaya={readGaya(nini)} className={`${jakarta.variable} h-full antialiased`}>
       <body className="min-h-full font-sans">
         <ToastProvider>
           <DemoStoreProvider>

@@ -317,18 +317,15 @@ export default function PengajuanPage() {
                 ? state.requests.length
                 : state.requests.filter((r) => r.status === st).length;
             return (
-              <button
+              <Button
                 key={st}
                 type="button"
+                size="sm"
+                variant={active ? "primary" : "secondary"}
                 onClick={() => setStatusFilter(st)}
-                className={
-                  active
-                    ? "min-h-11 rounded-full bg-accent-strong px-3.5 text-xs font-bold text-on-accent"
-                    : "min-h-11 rounded-full border border-line-strong bg-surface px-3.5 text-xs font-semibold text-ink-muted hover:bg-canvas"
-                }
               >
                 {st === "semua" ? "Semua" : STATUS_META[st].label} ({count})
-              </button>
+              </Button>
             );
           },
         )}
@@ -391,13 +388,15 @@ export default function PengajuanPage() {
                 ))}
               </Select>
               {canMaster && (
-                <button
+                <Button
                   type="button"
+                  variant="ghost"
+                  size="sm"
                   onClick={() => setQuickCatOpen((v) => !v)}
-                  className="mt-1 inline-flex min-h-11 items-center text-xs font-semibold text-accent-strong hover:underline"
+                  className="mt-1 px-0 text-xs font-semibold text-accent-strong"
                 >
                   + Tambah kategori baru
-                </button>
+                </Button>
               )}
             </div>
           </FormGrid>

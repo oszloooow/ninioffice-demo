@@ -2,18 +2,22 @@
 
 import {
   useId,
+  useLayoutEffect,
+  useRef,
   useState,
   type InputHTMLAttributes,
   type ReactNode,
   type SelectHTMLAttributes,
   type TextareaHTMLAttributes,
 } from "react";
-import { ChevronDown, Search, X } from "lucide-react";
+import { flushSync } from "react-dom";
+import { Check, ChevronDown, Search, X } from "lucide-react";
 import { cn } from "./cn";
-import { formatAngka, parseAngka } from "./format";
+import { formatAngka } from "./format";
+import { parseDecimal, parseMoney, sanitizeNumberTyping, toggleSign } from "./input-rules";
 
-const control =
-  "block w-full min-h-11 rounded-control border border-line-strong bg-surface px-4 py-2.5 text-base text-ink placeholder:text-ink-subtle transition-shadow md:text-sm focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/20 disabled:bg-canvas disabled:text-ink-subtle aria-[invalid=true]:border-danger aria-[invalid=true]:ring-danger/15";
+export const control =
+  "block w-full min-w-0 max-w-full box-border min-h-11 rounded-control border-[1.5px] border-line-strong bg-surface px-4 py-2.5 text-base text-ink placeholder:text-ink-subtle transition-shadow md:text-sm focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/20 disabled:bg-canvas disabled:text-ink-subtle aria-[invalid=true]:border-danger aria-[invalid=true]:ring-danger/15";
 
 interface FieldMeta {
   label?: string;
@@ -21,7 +25,7 @@ interface FieldMeta {
   error?: string;
 }
 
-function FieldShell({
+export function FieldShell({
   id,
   label,
   hint,
@@ -35,7 +39,16 @@ function FieldShell({
   className?: string;
   children: ReactNode;
 }) {
-  if (!label && !hint && !error) return <div className={className}>{children}</div>;
+  // Anak selalu di posisi kedua, sama dengan bentuk berlabel di bawah. Kalau posisinya bergeser saat
+  // error pertama muncul, React memasang ulang isian: fokus dan setCustomValidity hilang.
+  if (!label && !hint && !error)
+    return (
+      <div className={className}>
+        {null}
+        {children}
+        {null}
+      </div>
+    );
   return (
     <div className={cn("min-w-0", className)}>
       {label && (
@@ -58,7 +71,7 @@ function FieldShell({
   );
 }
 
-function describedBy(id: string, meta: FieldMeta) {
+export function describedBy(id: string, meta: FieldMeta) {
   return meta.error || meta.hint ? `${id}-msg` : undefined;
 }
 
@@ -94,7 +107,7 @@ export function Input({
         required={required}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(fid, { hint, error })}
-        className={cn(control, className)}
+        className={cn(control, props.type === "date" && "appearance-none", className)}
         {...props}
       />
     </FieldShell>
@@ -190,7 +203,7 @@ export function Select({
   );
 }
 
-export interface MoneyInputProps extends FieldMeta {
+interface NumberFieldProps extends FieldMeta {
   value: number | null;
   onValueChange: (value: number | null) => void;
   id?: string;
@@ -200,21 +213,74 @@ export interface MoneyInputProps extends FieldMeta {
   wrapperClassName?: string;
 }
 
-/** Input nominal Rupiah: tampil 1.500.000, nilai tersimpan angka. */
-export function MoneyInput({
+/**
+ * Angka polos saat fokus, format id-ID saat blur. Fokus memilih semua angka, jadi ketikan baru
+ * mengganti nilai lama, bukan menyambungnya; ketukan berikutnya menaruh kursor. Selama fokus, ketikan disimpan
+ * apa adanya supaya koma tidak hilang sebelum angka di belakangnya diketik.
+ * Nilai negatif dari induk tidak pernah dibalik diam-diam jadi positif saat diedit, walau
+ * `allowNegative` mati. Dengan `allowNegative`, tombol ± tampil (papan angka iPhone tanpa minus).
+ */
+function NumberField({
   value,
   onValueChange,
   label,
   hint,
   error,
   id,
-  placeholder = "0",
   required,
-  disabled,
   wrapperClassName,
-}: MoneyInputProps) {
+  parse,
+  plain,
+  format,
+  allowNegative,
+  prefix,
+  className,
+  disabled,
+  ...props
+}: NumberFieldProps & {
+  parse: (raw: string, allowNegative: boolean) => number | null;
+  plain: (value: number) => string;
+  format: (value: number) => string;
+  allowNegative?: boolean;
+  prefix?: ReactNode;
+  className?: string;
+  inputMode: "numeric" | "decimal";
+}) {
   const auto = useId();
   const fid = id ?? auto;
+  const [focused, setFocused] = useState(false);
+  const [draft, setDraft] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const caret = useRef<number | null>(null);
+  /** Ketukan yang sedang memberi fokus: mouseup-nya ditahan supaya pilihan semua tidak batal. */
+  const focusing = useRef(false);
+  /** Seleksi saat jendela ditinggal; isian tetap elemen aktif, jadi dipulihkan saat kembali. */
+  const away = useRef<[number, number] | null>(null);
+  // Minus boleh diketik bila diizinkan, atau bila nilainya memang sudah negatif.
+  const negative = Boolean(allowNegative) || (value !== null && value < 0);
+  const read = (raw: string) => parse(raw, negative);
+
+  let shown = "";
+  // Ketikan dipakai hanya selama masih cocok dengan nilai dari induk.
+  if (focused && draft !== null && read(draft) === value) shown = draft;
+  else if (value !== null) shown = focused ? plain(value) : format(value);
+
+  // Teks yang ditulis ulang (karakter dibuang, format berganti) memindahkan kursor ke akhir;
+  // kembalikan ke posisi yang dicatat.
+  useLayoutEffect(() => {
+    const el = inputRef.current;
+    if (caret.current === null || !el || document.activeElement !== el) return;
+    const at = Math.min(caret.current, el.value.length);
+    caret.current = null;
+    el.setSelectionRange(at, at);
+  });
+
+  function edit(next: string, at: number) {
+    caret.current = at;
+    setDraft(next);
+    onValueChange(read(next));
+  }
+
   return (
     <FieldShell
       id={fid}
@@ -225,27 +291,130 @@ export function MoneyInput({
       className={wrapperClassName}
     >
       <div className="relative">
+        {prefix}
+        <input
+          ref={inputRef}
+          id={fid}
+          autoComplete="off"
+          required={required}
+          disabled={disabled}
+          value={shown}
+          onPointerDown={(e) => {
+            focusing.current = document.activeElement !== e.currentTarget;
+          }}
+          onMouseUp={(e) => {
+            if (focusing.current) e.preventDefault();
+            focusing.current = false;
+          }}
+          onFocus={(e) => {
+            const el = e.currentTarget;
+            const back = away.current;
+            away.current = null;
+            flushSync(() => setFocused(true));
+            if (back) el.setSelectionRange(...back);
+            else el.select();
+          }}
+          onBlur={(e) => {
+            const el = e.currentTarget;
+            away.current =
+              document.activeElement === el ? [el.selectionStart ?? 0, el.selectionEnd ?? 0] : null;
+            focusing.current = false;
+            setFocused(false);
+            setDraft(null);
+          }}
+          onChange={(e) => {
+            const el = e.target;
+            const next = sanitizeNumberTyping(el.value, el.selectionStart ?? el.value.length, negative);
+            // Karakter yang dibuang: tulis langsung ke DOM dengan kursor di tempatnya. Kalau
+            // diserahkan ke React (state bisa sama), React menulis ulang nilai dan kursor ke akhir.
+            if (next.text !== el.value) {
+              el.value = next.text;
+              el.setSelectionRange(next.caret, next.caret);
+            }
+            edit(next.text, next.caret);
+          }}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy(fid, { hint, error })}
+          className={cn(control, "tabular-nums", allowNegative && "pr-12", className)}
+          {...props}
+        />
+        {allowNegative && (
+          <button
+            type="button"
+            aria-label="Ubah tanda plus/minus"
+            title="Ubah tanda plus/minus"
+            disabled={disabled}
+            // Fokus tetap di isian, jadi papan ketik HP tidak tertutup.
+            onPointerDown={(e) => e.preventDefault()}
+            onClick={() => {
+              const el = inputRef.current;
+              const current = focused ? shown : value !== null ? plain(value) : "";
+              const next = toggleSign(current);
+              // Fokus dulu, supaya kursor bisa ditaruh di akhir sesudah teks baru tergambar.
+              el?.focus();
+              edit(next, next.length);
+            }}
+            className="absolute right-0 top-0 flex h-11 w-11 items-center justify-center rounded-control text-base font-bold text-ink-muted hover:text-ink disabled:opacity-50"
+          >
+            ±
+          </button>
+        )}
+      </div>
+    </FieldShell>
+  );
+}
+
+export interface MoneyInputProps extends NumberFieldProps {
+  allowNegative?: boolean;
+}
+
+/** Input nominal Rupiah: tampil 1.500.000, nilai tersimpan angka bulat. */
+export function MoneyInput({ allowNegative, placeholder = "0", ...props }: MoneyInputProps) {
+  return (
+    <NumberField
+      {...props}
+      placeholder={placeholder}
+      inputMode="numeric"
+      allowNegative={allowNegative}
+      parse={(raw, negative) => parseMoney(raw, { allowNegative: negative })}
+      plain={(v) => String(Math.round(v))}
+      format={(v) => formatAngka(Math.round(v))}
+      className="pl-11"
+      prefix={
         <span
           aria-hidden
           className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-ink-subtle"
         >
           Rp
         </span>
-        <input
-          id={fid}
-          inputMode="numeric"
-          autoComplete="off"
-          disabled={disabled}
-          required={required}
-          placeholder={placeholder}
-          value={formatAngka(value)}
-          onChange={(e) => onValueChange(parseAngka(e.target.value))}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={describedBy(fid, { hint, error })}
-          className={cn(control, "pl-11 tabular-nums")}
-        />
-      </div>
-    </FieldShell>
+      }
+    />
+  );
+}
+
+// Tampilan blur dibulatkan 6 angka; saat diedit semua angka ditampilkan, jadi menyunting
+// angka lain tidak ikut membulatkan nilai yang tersimpan.
+const desimal = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 6 });
+const desimalPolos = new Intl.NumberFormat("id-ID", {
+  maximumFractionDigits: 20,
+  useGrouping: false,
+});
+
+export interface DecimalInputProps extends NumberFieldProps {
+  allowNegative?: boolean;
+}
+
+/** Input jumlah berkoma (kg, meter, jam): tampil 1.234,5. */
+export function DecimalInput({ allowNegative, ...props }: DecimalInputProps) {
+  return (
+    <NumberField
+      {...props}
+      inputMode="decimal"
+      allowNegative={allowNegative}
+      parse={(raw, negative) => parseDecimal(raw, { allowNegative: negative })}
+      plain={(v) => desimalPolos.format(v)}
+      format={(v) => desimal.format(v)}
+    />
   );
 }
 
@@ -302,11 +471,19 @@ export function Checkbox({
         className,
       )}
     >
-      <input
-        type="checkbox"
-        className="h-5 w-5 shrink-0 rounded-md border-line-strong accent-accent-strong"
-        {...props}
-      />
+      {/* Kotak digambar sendiri: kotak bawaan browser tidak bisa diberi garis tinta 1,5px. */}
+      <span className="relative inline-flex h-5 w-5 shrink-0">
+        <input
+          type="checkbox"
+          className="peer h-5 w-5 appearance-none rounded-control border-[1.5px] border-line-strong bg-surface checked:bg-accent-strong disabled:opacity-50 aria-[invalid=true]:border-danger"
+          {...props}
+        />
+        <Check
+          aria-hidden
+          strokeWidth={3}
+          className="pointer-events-none absolute inset-0 m-auto hidden h-3.5 w-3.5 text-on-accent peer-checked:block"
+        />
+      </span>
       <span className="min-w-0">{label}</span>
     </label>
   );
@@ -342,15 +519,15 @@ export function Switch({
         onFocus={() => setFocus(true)}
         onBlur={() => setFocus(false)}
         className={cn(
-          "relative h-7 w-12 shrink-0 rounded-full transition-colors disabled:opacity-50",
-          checked ? "bg-accent-strong" : "bg-line-strong",
+          "relative h-7 w-12 shrink-0 rounded-full border-[1.5px] border-line-strong transition-colors disabled:opacity-50",
+          checked ? "bg-accent-strong" : "bg-soft",
           focus && "ring-4 ring-accent/20",
         )}
       >
         <span
           className={cn(
-            "absolute top-0.5 h-6 w-6 rounded-full bg-white shadow transition-[left] duration-200",
-            checked ? "left-[22px]" : "left-0.5",
+            "absolute top-1/2 h-5 w-5 -translate-y-1/2 rounded-full border-[1.5px] border-line-strong bg-surface transition-[left] duration-200",
+            checked ? "left-[calc(100%-22px)]" : "left-0.5",
           )}
         />
       </button>
