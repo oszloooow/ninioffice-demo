@@ -2,7 +2,7 @@
 @import "../ui/niniworks/tokens.css";
 
 :root {
-  --nw-preset-orange: var(--color-accent);
+  --nw-preset-orange: #ff6a00; /* nini-ignore: warna contoh tetap, var(--color-accent) membuat lingkaran karena aksen ikut ditimpa */
   --nw-preset-blue: var(--color-info);
   --nw-preset-emerald: var(--color-success);
   --nw-preset-indigo: var(--color-warning);

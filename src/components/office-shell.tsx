@@ -118,7 +118,7 @@ export function OfficeShell({ children }: { children: ReactNode }) {
               onClick={() => setAccentColor(preset.value)}
               title={`Aksen: ${preset.name}`}
               aria-label={`Aksen ${preset.name}`}
-              className={`h-6 min-h-6 w-6 rounded-full p-0 transition-transform hover:scale-110 ${
+              className={`!h-6 !min-h-6 !w-6 !min-w-6 rounded-full !p-0 transition-transform hover:scale-110 ${
                 active ? "ring-2 ring-ink ring-offset-2" : ""
               }`}
               style={{ backgroundColor: preset.value }}
@@ -186,7 +186,7 @@ export function OfficeShell({ children }: { children: ReactNode }) {
             size="sm"
             onClick={() => setAccentColor(preset.value)}
             aria-label={`Aksen ${preset.name}`}
-            className={`h-6 min-h-6 w-6 rounded-full p-0 ${
+            className={`!h-6 !min-h-6 !w-6 !min-w-6 rounded-full !p-0 ${
               state.accentColor === preset.value ? "ring-2 ring-ink ring-offset-2" : ""
             }`}
             style={{ backgroundColor: preset.value }}

@@ -255,6 +255,10 @@ export default function TagihanPage() {
         <div className="min-w-0">
           <p className="font-bold text-ink">{i.number}</p>
           <p className="break-words text-xs text-ink-muted">{i.title}</p>
+          {/* Tablet: kolom Klien disembunyikan supaya tombol aksi muat, namanya pindah ke sini. */}
+          <p className="hidden break-words text-xs text-ink-subtle @2xl:block xl:hidden">
+            {state.clients.find((c) => c.id === i.clientId)?.name ?? "-"}
+          </p>
           {i.kind === "uang_muka" && <Badge tone="info">DP</Badge>}
         </div>
       ),
@@ -262,7 +266,7 @@ export default function TagihanPage() {
     {
       key: "client",
       header: "Klien & Proyek",
-      priority: 2,
+      priority: 3,
       accessor: (i) => state.clients.find((c) => c.id === i.clientId)?.name ?? "-",
       cell: (i) => {
         const c = state.clients.find((x) => x.id === i.clientId);
