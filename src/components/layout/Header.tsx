@@ -250,10 +250,10 @@ export default function Header({
           className="inline-flex items-center gap-2 min-h-10 px-2.5 sm:px-3 py-1.5 rounded-control bg-canvas hover:bg-soft text-ink-muted border border-line text-xs transition cursor-pointer"
         >
           <Search className="w-3.5 h-3.5 shrink-0" />
-          <span className="hidden lg:inline text-[11px] font-medium text-ink-muted">
+          <span className="hidden xl:inline text-[11px] font-medium text-ink-muted">
             Cari PO, Item, Invoice...
           </span>
-          <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded bg-surface border border-line text-[10px] font-mono font-bold text-ink-muted">
+          <kbd className="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded bg-surface border border-line text-[10px] font-mono font-bold text-ink-muted">
             Ctrl+K
           </kbd>
         </Button>
@@ -312,7 +312,7 @@ export default function Header({
                 ({roleCodes[0] || "User"})
               </span>
             </div>
-            <div className="hidden sm:flex items-center gap-1 mt-0.5 text-[10px] text-ink-muted dark:text-ink-subtle font-medium">
+            <div className="hidden lg:flex items-center gap-1 mt-0.5 text-[10px] text-ink-muted dark:text-ink-subtle font-medium">
               <Clock className="w-3 h-3 text-blue-500 shrink-0" />
               <LiveClock />
             </div>
