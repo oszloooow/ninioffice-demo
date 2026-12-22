@@ -10,12 +10,12 @@ import {
   Home,
   Printer,
   RotateCcw,
-  ShieldCheck,
   Wallet,
 } from "lucide-react";
 import {
   AppShell,
   Button,
+  Select,
   useToast,
   type NavItem,
 } from "@/ui/niniworks";
@@ -128,27 +128,20 @@ export function OfficeShell({ children }: { children: ReactNode }) {
       </div>
 
       {/* Role Switcher Instan */}
-      <div className="flex min-w-0 items-center gap-1.5 rounded-control border border-line-strong bg-surface px-2 py-1">
-        <ShieldCheck
-          className="hidden h-4 w-4 shrink-0 text-accent-strong sm:block"
-          aria-hidden
-        />
-        <label htmlFor="nw-role-switcher" className="sr-only">
-          Pilih Peran Demo
-        </label>
-        <select
-          id="nw-role-switcher"
-          value={state.role}
-          onChange={(e) => handleRoleChange(e.target.value as OfficeRole)}
-          className="w-full min-w-0 max-w-[130px] truncate bg-transparent min-h-11 text-xs font-semibold text-ink focus:outline-none sm:max-w-[165px] sm:text-sm"
-        >
-          {ROLE_OPTIONS.map((r) => (
-            <option key={r.value} value={r.value}>
-              {r.label}
-            </option>
-          ))}
-        </select>
-      </div>
+      <Select
+        id="nw-role-switcher"
+        aria-label="Pilih Peran Demo"
+        value={state.role}
+        onChange={(e) => handleRoleChange(e.target.value as OfficeRole)}
+        wrapperClassName="w-[150px] sm:w-[190px]"
+        className="text-xs font-semibold sm:text-sm"
+      >
+        {ROLE_OPTIONS.map((r) => (
+          <option key={r.value} value={r.value}>
+            {r.label}
+          </option>
+        ))}
+      </Select>
 
       {/* Reset Demo 1 Klik */}
       <Button
