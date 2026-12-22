@@ -181,7 +181,7 @@ export default function Header({
   return (
     <header className="min-h-14 sm:min-h-16 pt-[env(safe-area-inset-top)] bg-surface border-b border-line px-3.5 sm:px-7 flex items-center justify-between gap-2 no-print sticky top-0 z-30">
       {/* Left: Fixed-Anchor Sidebar Toggle (Desktop & Mobile) + Page Title */}
-      <div className="flex items-center gap-2.5 min-w-0">
+      <div className="flex flex-1 items-center gap-2.5 min-w-0">
         <Button variant="unstyled"
           type="button"
           onClick={onOpenMobileMenu}
@@ -241,7 +241,7 @@ export default function Header({
       </div>
 
       {/* Right: Quick Search + Theme Toggle + Refresh + User Menu */}
-      <div className="flex items-center gap-2 relative" ref={dropdownRef}>
+      <div className="flex shrink-0 items-center gap-1 sm:gap-2 relative" ref={dropdownRef}>
         <Button variant="unstyled"
           type="button"
           onClick={onOpenGlobalSearch}
@@ -250,10 +250,10 @@ export default function Header({
           className="inline-flex items-center gap-2 min-h-10 px-2.5 sm:px-3 py-1.5 rounded-control bg-canvas hover:bg-soft text-ink-muted border border-line text-xs transition cursor-pointer"
         >
           <Search className="w-3.5 h-3.5 shrink-0" />
-          <span className="hidden lg:inline text-[11px] font-medium text-ink-muted">
+          <span className="hidden xl:inline text-[11px] font-medium text-ink-muted">
             Cari PO, Item, Invoice...
           </span>
-          <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded bg-surface border border-line text-[10px] font-mono font-bold text-ink-muted">
+          <kbd className="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded bg-surface border border-line text-[10px] font-mono font-bold text-ink-muted">
             Ctrl+K
           </kbd>
         </Button>
@@ -297,13 +297,13 @@ export default function Header({
           type="button"
           onClick={() => setShowDropdown((v) => !v)}
           disabled={signingOut}
-          className="flex items-center gap-2.5 px-3 py-1.5 rounded-control bg-canvas hover:bg-soft border border-line transition cursor-pointer text-left group"
+          className="flex items-center gap-1.5 sm:gap-2.5 px-2 sm:px-3 py-1.5 rounded-control bg-canvas hover:bg-soft border border-line transition cursor-pointer text-left group"
           title="Klik untuk membuka menu profil & akun"
         >
           <div className="w-8 h-8 rounded-control bg-accent-strong text-on-accent flex items-center justify-center text-xs font-black shrink-0 uppercase group-hover:bg-accent-strong-hover">
             {user.name.charAt(0) || "U"}
           </div>
-          <div className="flex flex-col min-w-0 text-left">
+          <div className="hidden sm:flex flex-col min-w-0 text-left">
             <div className="flex items-center gap-1.5 leading-none">
               <span className="text-xs font-extrabold text-ink dark:text-slate-100 truncate max-w-[110px] sm:max-w-none">
                 {user.name}
@@ -312,7 +312,7 @@ export default function Header({
                 ({roleCodes[0] || "User"})
               </span>
             </div>
-            <div className="hidden sm:flex items-center gap-1 mt-0.5 text-[10px] text-ink-muted dark:text-ink-subtle font-medium">
+            <div className="hidden lg:flex items-center gap-1 mt-0.5 text-[10px] text-ink-muted dark:text-ink-subtle font-medium">
               <Clock className="w-3 h-3 text-blue-500 shrink-0" />
               <LiveClock />
             </div>

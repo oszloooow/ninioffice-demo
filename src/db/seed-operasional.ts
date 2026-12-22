@@ -9,6 +9,9 @@ import { createApproval, decideApproval } from "@/services/approvals/approval-se
 import { createPettyCashExpense } from "@/services/accounting/petty-cash-service";
 import { issuePoInvoice } from "@/services/invoicing/invoicing-service";
 import { executeBatchDisbursement } from "@/services/disbursements/disbursement-service";
+import { upsertDebtCode } from "@/services/master/debt-code-service";
+import { createPicContact } from "@/services/master/pic-service";
+import { closePeriod } from "@/services/accounting/period-service";
 import { createJournal } from "@/services/accounting/journal-service";
 
 function iso(daysAgo: number): string {
@@ -178,4 +181,22 @@ export async function seedOperasional(db: Database): Promise<void> {
 
   await createJournal({ date: iso(75), description: "Setoran modal awal", debitAccount: "1112", creditAccount: "3100", amount: 500000000 } as never, owner);
   await createJournal({ date: iso(74), description: "Pengisian kas kecil", debitAccount: "1111", creditAccount: "1112", amount: 5000000 } as never, owner);
+
+  const pics = [
+    { name: "PIC Pengadaan Utara", plant: "Plant Utara", company: "Klien Manufaktur A", role: "Pengadaan", phone: "0812-0000-0101", email: "pengadaan.utara@contoh.test" },
+    { name: "PIC Gudang Utara", plant: "Plant Utara", company: "Klien Manufaktur A", role: "Penerima Barang", phone: "0812-0000-0102", email: "gudang.utara@contoh.test" },
+    { name: "PIC Keuangan Selatan", plant: "Plant Selatan", company: "Klien Energi B", role: "Keuangan", phone: "0812-0000-0201", email: "keuangan.selatan@contoh.test" },
+  ];
+  for (const p of pics) await createPicContact(p as never, owner);
+
+  await upsertDebtCode({ code: "HTG-PEMASOK-01", type: "HUTANG", ownerName: "Pemasok Elektrik Satu", openingBalance: 12500000, accountCode: "2100", notes: "Saldo awal hutang usaha" }, owner);
+  await upsertDebtCode({ code: "HTG-PEMASOK-02", type: "HUTANG", ownerName: "Pemasok Mekanik Dua", openingBalance: 7800000, accountCode: "2100", notes: "Saldo awal hutang usaha" }, owner);
+  await upsertDebtCode({ code: "PTG-KLIEN-01", type: "PIUTANG", ownerName: "Klien Manufaktur A", openingBalance: 20000000, accountCode: "1115", notes: "Saldo awal piutang" }, owner);
+
+  // Tutup buku bulan pertama (bulan jurnal paling awal) sebagai contoh periode terkunci.
+  const awal = new Date(iso(75));
+  await closePeriod(
+    { periodType: "MONTHLY", periodYear: awal.getFullYear(), periodMonth: awal.getMonth() + 1, notes: "Contoh tutup buku bulanan" },
+    owner
+  );
 }

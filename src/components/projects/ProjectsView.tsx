@@ -452,7 +452,7 @@ export default function ProjectsView({
       {subTab === "tracker" && (
         <>
           {/* 4-Card PO-Level KPI Strip */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div className="grid grid-cols-2 xl:grid-cols-4 gap-3.5">
             <div className="bg-white border border-line rounded-2xl p-4 shadow-2xs">
               <div className="text-[11px] font-bold text-ink-subtle uppercase">
                 Total Kontrak PO ({recap.totals.totalPos} PO)

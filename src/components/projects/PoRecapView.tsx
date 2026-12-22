@@ -456,7 +456,7 @@ export default function PoRecapView({
       </div>
 
       {/* Mobile View */}
-      <div className="md:hidden divide-y divide-slate-100">
+      <div className="xl:hidden divide-y divide-slate-100">
         {paginatedRows.length === 0 ? (
           <div className="py-10 text-center text-ink-subtle text-xs">
             Tidak ada Purchase Order yang sesuai filter.
@@ -559,7 +559,7 @@ export default function PoRecapView({
       </div>
 
       {/* Desktop Table */}
-      <div className="hidden md:block overflow-x-auto">
+      <div className="hidden xl:block overflow-x-auto">
         <table className="w-full text-xs text-left">
           <thead className="bg-canvas text-ink-muted font-bold border-b border-line uppercase tracking-wider text-[11px] select-none">
             <tr>
