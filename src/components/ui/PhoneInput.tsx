@@ -1,5 +1,6 @@
 "use client";
 
+import { Select } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import React, { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
@@ -84,28 +85,27 @@ export default function PhoneInput({
 
   return (
     <div
-      className={`flex items-stretch min-w-0 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-2xs focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500 overflow-hidden ${
+      className={`flex items-stretch min-w-0 w-full rounded-xl border border-line-strong bg-surface shadow-2xs focus-within:ring-2 focus-within:ring-accent focus-within:border-info overflow-hidden ${
         disabled ? "opacity-60 cursor-not-allowed" : ""
       } ${className}`}
     >
-      <div className="relative shrink-0 w-[90px] sm:w-[100px] border-r border-line dark:border-slate-700 bg-canvas dark:bg-slate-800/80">
-        <select
+      <div className="relative shrink-0 w-[90px] sm:w-[100px] border-r border-line bg-canvas">
+        <Select wrapperClassName="w-full"
           value={selectedCountry}
           onChange={(e) => handleCountryChange(e.target.value)}
           disabled={disabled}
-          className="w-full h-full px-2 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 bg-transparent border-0 cursor-pointer focus:outline-none pr-5 truncate appearance-none"
           title="Pilih Kode Negara"
         >
           {COUNTRY_CODES.map((c) => (
             <option
               key={c.code}
               value={c.code}
-              className="dark:bg-slate-800 text-ink dark:text-slate-200"
+              className="dark:bg-ink text-ink"
             >
               {c.iso} {c.code} · {c.name}
             </option>
           ))}
-        </select>
+        </Select>
         <div className="pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 text-ink-subtle">
           <ChevronDown className="w-3 h-3" />
         </div>
@@ -120,7 +120,7 @@ export default function PhoneInput({
         placeholder={placeholder}
         disabled={disabled}
         required={required}
-        className="flex-1 min-w-0 px-3 py-2 text-sm sm:text-xs font-mono tracking-wide text-ink dark:text-slate-100 placeholder-slate-400 bg-transparent border-0 focus:outline-none"
+        className="flex-1 min-w-0 px-3 py-2 text-sm sm:text-xs font-mono tracking-wide text-ink placeholder-ink-subtle bg-transparent border-0 focus:outline-none"
       />
     </div>
   );

@@ -1,5 +1,7 @@
 "use client";
 
+import { ActionButton, Badge, Card } from "@/ui/niniworks";
+import { Select, Textarea } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useEffect, useMemo, useState } from "react";
@@ -422,17 +424,17 @@ export default function ShippingLabelGeneratorPanel({
           }`}
         >
           {errorMsg && (
-            <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-xs text-rose-700 dark:text-rose-300 font-medium">
+            <div className="p-3 rounded-xl bg-danger-soft border border-danger/30 text-xs text-danger font-medium">
               {errorMsg}
             </div>
           )}
 
           {/* Action Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-line dark:border-slate-800">
+          <Card className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
-              <Package className="w-4 h-4 text-sky-600 shrink-0" />
+              <Package className="w-4 h-4 text-info shrink-0" />
               <div className="min-w-0">
-                <div className="text-sm font-bold text-ink dark:text-white truncate">
+                <div className="text-sm font-bold text-ink truncate">
                   Label Alamat Paket ({totalExpanded} label)
                 </div>
                 <div className="text-[11px] text-ink-muted">
@@ -442,31 +444,29 @@ export default function ShippingLabelGeneratorPanel({
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <Button variant="unstyled"
+              <Button variant="secondary" size="sm"
                 type="button"
                 onClick={handleSaveToHistory}
                 disabled={isSaving}
-                className="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-canvas dark:hover:bg-slate-700 flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>{isSaving ? "Menyimpan..." : "Simpan Riwayat"}</span>
               </Button>
-              <Button variant="unstyled"
+              <Button variant="secondary" size="sm"
                 type="button"
                 onClick={handleDownloadPdf}
                 disabled={isDownloading}
-                className="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-xs font-bold text-white flex items-center gap-1.5 cursor-pointer disabled:opacity-50 shadow-sm"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>{isDownloading ? "Membuat PDF..." : "Download PDF"}</span>
               </Button>
             </div>
-          </div>
+          </Card>
 
           {/* Card 1: Pengaturan Kertas & Ukuran Label */}
-          <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-line dark:border-slate-800 space-y-3">
-            <div className="flex items-center gap-2 text-xs font-bold text-ink dark:text-slate-100 uppercase tracking-wide">
-              <Settings2 className="w-4 h-4 text-sky-600" />
+          <Card className="space-y-3">
+            <div className="flex items-center gap-2 text-xs font-bold text-ink uppercase tracking-wide">
+              <Settings2 className="w-4 h-4 text-info" />
               <span>Ukuran Kertas &amp; Tata Letak Cetak</span>
             </div>
 
@@ -490,7 +490,7 @@ export default function ShippingLabelGeneratorPanel({
                   key={p.label}
                   type="button"
                   onClick={p.fn}
-                  className="px-2.5 py-1 rounded-lg border border-line dark:border-slate-700 bg-canvas dark:bg-slate-800 hover:bg-sky-50 hover:border-sky-300 dark:hover:bg-sky-950/40 text-[11px] font-semibold text-slate-700 dark:text-slate-200 cursor-pointer transition"
+                  className="px-2.5 py-1 rounded-lg border border-line bg-canvas hover:bg-info-soft hover:border-info/30 text-[11px] font-semibold text-ink-muted cursor-pointer transition"
                 >
                   {p.label}
                 </Button>
@@ -499,29 +499,28 @@ export default function ShippingLabelGeneratorPanel({
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
               <div className="col-span-2">
-                <label className="block text-[11px] font-semibold text-ink-muted dark:text-ink-subtle mb-1">
+                <label className="block text-[11px] font-semibold text-ink-muted mb-1">
                   Ukuran Kertas
                 </label>
-                <select
+                <Select wrapperClassName="w-full"
                   value={settings.paperPreset}
                   onChange={(e) =>
                     updateSettings("paperPreset", e.target.value as LabelPaperPreset)
                   }
-                  className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-ink dark:text-white"
                 >
                   {(Object.keys(LABEL_PAPER_PRESETS) as LabelPaperPreset[]).map((k) => (
                     <option key={k} value={k}>
                       {LABEL_PAPER_PRESETS[k].label}
                     </option>
                   ))}
-                </select>
+                </Select>
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-ink-muted dark:text-ink-subtle mb-1">
+                <label className="block text-[11px] font-semibold text-ink-muted mb-1">
                   Orientasi
                 </label>
-                <select
+                <Select wrapperClassName="w-full"
                   value={settings.orientation}
                   onChange={(e) =>
                     updateSettings(
@@ -529,18 +528,17 @@ export default function ShippingLabelGeneratorPanel({
                       e.target.value as "portrait" | "landscape"
                     )
                   }
-                  className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-ink dark:text-white"
                 >
                   <option value="portrait">Portrait</option>
                   <option value="landscape">Landscape</option>
-                </select>
+                </Select>
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-ink-muted dark:text-ink-subtle mb-1">
+                <label className="block text-[11px] font-semibold text-ink-muted mb-1">
                   Mode Ukuran
                 </label>
-                <select
+                <Select wrapperClassName="w-full"
                   value={settings.layoutMode}
                   onChange={(e) =>
                     updateSettings(
@@ -548,18 +546,17 @@ export default function ShippingLabelGeneratorPanel({
                       e.target.value as "GRID" | "EXACT_MM"
                     )
                   }
-                  className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-ink dark:text-white"
                 >
                   <option value="GRID">Bagi Grid</option>
                   <option value="EXACT_MM">Ukuran mm</option>
-                </select>
+                </Select>
               </div>
             </div>
 
             {settings.paperPreset === "CUSTOM" && (
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block text-[11px] font-semibold text-ink-muted dark:text-ink-subtle mb-1">
+                  <label className="block text-[11px] font-semibold text-ink-muted mb-1">
                     Lebar Kertas (mm)
                   </label>
                   <Input unstyled
@@ -570,11 +567,11 @@ export default function ShippingLabelGeneratorPanel({
                     onChange={(e) =>
                       updateSettings("customPaperWidthMm", Number(e.target.value))
                     }
-                    className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-ink dark:text-white"
+                    className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-line-strong bg-surface text-ink"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-semibold text-ink-muted dark:text-ink-subtle mb-1">
+                  <label className="block text-[11px] font-semibold text-ink-muted mb-1">
                     Tinggi Kertas (mm)
                   </label>
                   <Input unstyled
@@ -585,7 +582,7 @@ export default function ShippingLabelGeneratorPanel({
                     onChange={(e) =>
                       updateSettings("customPaperHeightMm", Number(e.target.value))
                     }
-                    className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-ink dark:text-white"
+                    className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-line-strong bg-surface text-ink"
                   />
                 </div>
               </div>
@@ -595,7 +592,7 @@ export default function ShippingLabelGeneratorPanel({
               {settings.layoutMode === "GRID" ? (
                 <>
                   <div>
-                    <label className="block text-[11px] font-semibold text-ink-muted dark:text-ink-subtle mb-1">
+                    <label className="block text-[11px] font-semibold text-ink-muted mb-1">
                       Kolom
                     </label>
                     <Input unstyled
@@ -604,11 +601,11 @@ export default function ShippingLabelGeneratorPanel({
                       max={6}
                       value={settings.cols}
                       onChange={(e) => updateSettings("cols", Number(e.target.value))}
-                      className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-ink dark:text-white"
+                      className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-line-strong bg-surface text-ink"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-semibold text-ink-muted dark:text-ink-subtle mb-1">
+                    <label className="block text-[11px] font-semibold text-ink-muted mb-1">
                       Baris
                     </label>
                     <Input unstyled
@@ -617,14 +614,14 @@ export default function ShippingLabelGeneratorPanel({
                       max={10}
                       value={settings.rows}
                       onChange={(e) => updateSettings("rows", Number(e.target.value))}
-                      className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-ink dark:text-white"
+                      className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-line-strong bg-surface text-ink"
                     />
                   </div>
                 </>
               ) : (
                 <>
                   <div>
-                    <label className="block text-[11px] font-semibold text-ink-muted dark:text-ink-subtle mb-1">
+                    <label className="block text-[11px] font-semibold text-ink-muted mb-1">
                       Lebar Label (mm)
                     </label>
                     <Input unstyled
@@ -635,11 +632,11 @@ export default function ShippingLabelGeneratorPanel({
                       onChange={(e) =>
                         updateSettings("labelWidthMm", Number(e.target.value))
                       }
-                      className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-ink dark:text-white"
+                      className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-line-strong bg-surface text-ink"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-semibold text-ink-muted dark:text-ink-subtle mb-1">
+                    <label className="block text-[11px] font-semibold text-ink-muted mb-1">
                       Tinggi Label (mm)
                     </label>
                     <Input unstyled
@@ -650,14 +647,14 @@ export default function ShippingLabelGeneratorPanel({
                       onChange={(e) =>
                         updateSettings("labelHeightMm", Number(e.target.value))
                       }
-                      className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-ink dark:text-white"
+                      className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-line-strong bg-surface text-ink"
                     />
                   </div>
                 </>
               )}
 
               <div>
-                <label className="block text-[11px] font-semibold text-ink-muted dark:text-ink-subtle mb-1">
+                <label className="block text-[11px] font-semibold text-ink-muted mb-1">
                   Margin (mm)
                 </label>
                 <Input unstyled
@@ -668,12 +665,12 @@ export default function ShippingLabelGeneratorPanel({
                   onChange={(e) =>
                     updateSettings("marginMm", Number(e.target.value))
                   }
-                  className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-ink dark:text-white"
+                  className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-line-strong bg-surface text-ink"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-ink-muted dark:text-ink-subtle mb-1">
+                <label className="block text-[11px] font-semibold text-ink-muted mb-1">
                   Jarak (mm)
                 </label>
                 <Input unstyled
@@ -682,12 +679,12 @@ export default function ShippingLabelGeneratorPanel({
                   max={25}
                   value={settings.gapMm}
                   onChange={(e) => updateSettings("gapMm", Number(e.target.value))}
-                  className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-ink dark:text-white"
+                  className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-line-strong bg-surface text-ink"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-ink-muted dark:text-ink-subtle mb-1">
+                <label className="block text-[11px] font-semibold text-ink-muted mb-1">
                   Skala Font ({Math.round(settings.fontScale * 100)}%)
                 </label>
                 <input
@@ -699,18 +696,18 @@ export default function ShippingLabelGeneratorPanel({
                   onChange={(e) =>
                     updateSettings("fontScale", Number(e.target.value))
                   }
-                  className="w-full accent-sky-600 mt-1.5"
+                  className="w-full accent-info mt-1.5"
                 />
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-slate-700 dark:text-slate-300">
+            <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-ink-muted">
               <label className="inline-flex items-center gap-1.5 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={settings.showCutLines}
                   onChange={(e) => updateSettings("showCutLines", e.target.checked)}
-                  className="rounded border-slate-300 text-sky-600"
+                  className="rounded border-line-strong text-info"
                 />
                 <Scissors className="w-3.5 h-3.5 text-ink-muted" />
                 <span>Garis potong</span>
@@ -721,7 +718,7 @@ export default function ShippingLabelGeneratorPanel({
                   type="checkbox"
                   checked={settings.showQty}
                   onChange={(e) => updateSettings("showQty", e.target.checked)}
-                  className="rounded border-slate-300 text-sky-600"
+                  className="rounded border-line-strong text-info"
                 />
                 <span>Tampilkan qty (x1, x3)</span>
               </label>
@@ -733,18 +730,18 @@ export default function ShippingLabelGeneratorPanel({
                   onChange={(e) =>
                     updateSettings("showSenderPhone", e.target.checked)
                   }
-                  className="rounded border-slate-300 text-sky-600"
+                  className="rounded border-line-strong text-info"
                 />
                 <span>No. HP Pengirim</span>
               </label>
             </div>
-          </div>
+          </Card>
 
           {/* Card 2: Pengirim Default & Judul Sesi */}
-          <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-line dark:border-slate-800 space-y-2.5">
+          <Card className="space-y-2.5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
-                <label className="block text-[11px] font-semibold text-ink-muted dark:text-ink-subtle mb-1">
+                <label className="block text-[11px] font-semibold text-ink-muted mb-1">
                   Pengirim Default
                 </label>
                 <Input unstyled
@@ -754,11 +751,11 @@ export default function ShippingLabelGeneratorPanel({
                     updateSettings("defaultSenderName", e.target.value)
                   }
                   placeholder="Nama PT / Pengirim"
-                  className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-ink dark:text-white"
+                  className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-line-strong bg-surface text-ink"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-semibold text-ink-muted dark:text-ink-subtle mb-1">
+                <label className="block text-[11px] font-semibold text-ink-muted mb-1">
                   No. HP Pengirim Default
                 </label>
                 <Input unstyled
@@ -768,12 +765,12 @@ export default function ShippingLabelGeneratorPanel({
                     updateSettings("defaultSenderPhone", e.target.value)
                   }
                   placeholder="+62-..."
-                  className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-ink dark:text-white"
+                  className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-line-strong bg-surface text-ink"
                 />
               </div>
             </div>
             <div>
-              <label className="block text-[11px] font-semibold text-ink-muted dark:text-ink-subtle mb-1">
+              <label className="block text-[11px] font-semibold text-ink-muted mb-1">
                 Nama Batch (opsional, untuk riwayat)
               </label>
               <Input unstyled
@@ -781,10 +778,10 @@ export default function ShippingLabelGeneratorPanel({
                 value={batchTitle}
                 onChange={(e) => setBatchTitle(e.target.value)}
                 placeholder="Contoh: Pengiriman Tuban & Lhoknga Minggu Ini"
-                className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-ink dark:text-white"
+                className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-line-strong bg-surface text-ink"
               />
             </div>
-          </div>
+          </Card>
 
           {/* Daftar Kartu Label */}
           <div className="space-y-3">
@@ -809,14 +806,14 @@ export default function ShippingLabelGeneratorPanel({
               return (
                 <div
                   key={card.id}
-                  className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-line dark:border-slate-800 space-y-3"
+                  className="bg-surface p-4 rounded-2xl border border-line space-y-3"
                 >
                   {/* Header Kartu */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-800">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-line">
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded-md bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 text-[11px] font-bold">
+                      <Badge tone="info" dot={false}>
                         Label #{cardIdx + 1}
-                      </span>
+                      </Badge>
                       <div className="flex items-center gap-1 text-[11px] text-ink-muted">
                         <span>Rangkap:</span>
                         <Input unstyled
@@ -830,53 +827,22 @@ export default function ShippingLabelGeneratorPanel({
                               copies: Math.max(1, Number(e.target.value) || 1),
                             }))
                           }
-                          className="w-12 px-1.5 py-0.5 text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-ink dark:text-white text-center"
+                          className="w-12 px-1.5 py-0.5 text-xs rounded border border-line-strong bg-surface text-ink text-center"
                         />
                       </div>
                     </div>
 
                     <div className="flex items-center gap-1">
-                      <Button variant="unstyled"
-                        type="button"
-                        onClick={() => handleMoveCard(card.id, -1)}
-                        disabled={cardIdx === 0}
-                        title="Geser naik"
-                        className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-ink-muted disabled:opacity-30 cursor-pointer"
-                      >
-                        <ArrowUp className="w-3.5 h-3.5" />
-                      </Button>
-                      <Button variant="unstyled"
-                        type="button"
-                        onClick={() => handleMoveCard(card.id, 1)}
-                        disabled={cardIdx === labels.length - 1}
-                        title="Geser turun"
-                        className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-ink-muted disabled:opacity-30 cursor-pointer"
-                      >
-                        <ArrowDown className="w-3.5 h-3.5" />
-                      </Button>
-                      <Button variant="unstyled"
-                        type="button"
-                        onClick={() => handleDuplicateCard(card.id)}
-                        title="Duplikat label"
-                        className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-ink-muted dark:text-slate-300 cursor-pointer"
-                      >
-                        <Copy className="w-3.5 h-3.5" />
-                      </Button>
-                      <Button variant="unstyled"
-                        type="button"
-                        onClick={() => handleDeleteCard(card.id)}
-                        disabled={labels.length <= 1}
-                        title="Hapus label"
-                        className="p-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 text-rose-500 disabled:opacity-30 cursor-pointer"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </Button>
+                      <ActionButton label="Geser naik" icon={<ArrowUp />} tone="neutral" onClick={() => handleMoveCard(card.id, -1)} disabled={cardIdx === 0} />
+                      <ActionButton label="Geser turun" icon={<ArrowDown />} tone="neutral" onClick={() => handleMoveCard(card.id, 1)} disabled={cardIdx === labels.length - 1} />
+                      <ActionButton label="Duplikat label" icon={<Copy />} tone="neutral" onClick={() => handleDuplicateCard(card.id)} />
+                      <ActionButton label="Hapus label" icon={<Trash2 />} tone="danger" onClick={() => handleDeleteCard(card.id)} disabled={labels.length <= 1} />
                     </div>
                   </div>
 
                   {/* Override Pengirim (opsional) */}
                   <div className="space-y-2">
-                    <label className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-ink-muted dark:text-ink-subtle cursor-pointer">
+                    <label className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-ink-muted cursor-pointer">
                       <input
                         type="checkbox"
                         checked={Boolean(card.senderOverride)}
@@ -889,7 +855,7 @@ export default function ShippingLabelGeneratorPanel({
                               c.senderPhone || settings.defaultSenderPhone,
                           }))
                         }
-                        className="rounded border-slate-300 text-sky-600"
+                        className="rounded border-line-strong text-info"
                       />
                       <span>Ubah pengirim khusus label ini</span>
                     </label>
@@ -905,7 +871,7 @@ export default function ShippingLabelGeneratorPanel({
                             }))
                           }
                           placeholder="Nama pengirim"
-                          className="px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-ink dark:text-white"
+                          className="px-2.5 py-1.5 text-xs rounded-lg border border-line-strong bg-surface text-ink"
                         />
                         <Input unstyled
                           type="text"
@@ -917,7 +883,7 @@ export default function ShippingLabelGeneratorPanel({
                             }))
                           }
                           placeholder="No. HP pengirim"
-                          className="px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-ink dark:text-white"
+                          className="px-2.5 py-1.5 text-xs rounded-lg border border-line-strong bg-surface text-ink"
                         />
                       </div>
                     )}
@@ -927,13 +893,12 @@ export default function ShippingLabelGeneratorPanel({
                   {(plantOptions.length > 0 || picOptions.length > 0) && (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {plantOptions.length > 0 && (
-                        <select
+                        <Select
                           defaultValue=""
                           onChange={(e) => {
                             handleSelectPlant(card.id, e.target.value);
                             e.target.value = "";
                           }}
-                          className="px-2.5 py-1.5 text-xs rounded-lg border border-line dark:border-slate-700 bg-canvas dark:bg-slate-800/70 text-slate-700 dark:text-slate-200"
                         >
                           <option value="">Isi cepat dari Plant / Klien...</option>
                           {plantOptions.map((m) => (
@@ -941,16 +906,15 @@ export default function ShippingLabelGeneratorPanel({
                               {m.name} {m.kind === "CLIENT" ? "(Klien)" : "(Plant)"}
                             </option>
                           ))}
-                        </select>
+                        </Select>
                       )}
                       {picOptions.length > 0 && (
-                        <select
+                        <Select
                           defaultValue=""
                           onChange={(e) => {
                             handleSelectPic(card.id, e.target.value);
                             e.target.value = "";
                           }}
-                          className="px-2.5 py-1.5 text-xs rounded-lg border border-line dark:border-slate-700 bg-canvas dark:bg-slate-800/70 text-slate-700 dark:text-slate-200"
                         >
                           <option value="">Isi cepat dari Kontak PIC...</option>
                           {picOptions.map((p) => (
@@ -958,7 +922,7 @@ export default function ShippingLabelGeneratorPanel({
                               {p.name} {p.plant ? `- ${p.plant}` : ""}
                             </option>
                           ))}
-                        </select>
+                        </Select>
                       )}
                     </div>
                   )}
@@ -975,7 +939,7 @@ export default function ShippingLabelGeneratorPanel({
                         }))
                       }
                       placeholder="Yth. Nama Penerima / Tim Unit"
-                      className="px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-ink dark:text-white"
+                      className="px-2.5 py-1.5 text-xs rounded-lg border border-line-strong bg-surface text-ink"
                     />
                     <Input unstyled
                       type="text"
@@ -987,7 +951,7 @@ export default function ShippingLabelGeneratorPanel({
                         }))
                       }
                       placeholder="No. HP Penerima (+62-...)"
-                      className="px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-ink dark:text-white"
+                      className="px-2.5 py-1.5 text-xs rounded-lg border border-line-strong bg-surface text-ink"
                     />
                     <Input unstyled
                       type="text"
@@ -999,7 +963,7 @@ export default function ShippingLabelGeneratorPanel({
                         }))
                       }
                       placeholder="Nama Perusahaan (mis. PT. Solusi Bangun Indonesia)"
-                      className="px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-ink dark:text-white"
+                      className="px-2.5 py-1.5 text-xs rounded-lg border border-line-strong bg-surface text-ink"
                     />
                     <Input unstyled
                       type="text"
@@ -1011,9 +975,9 @@ export default function ShippingLabelGeneratorPanel({
                         }))
                       }
                       placeholder="Plant / Gedung (opsional)"
-                      className="px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-ink dark:text-white"
+                      className="px-2.5 py-1.5 text-xs rounded-lg border border-line-strong bg-surface text-ink"
                     />
-                    <textarea
+                    <Textarea wrapperClassName="sm:col-span-2"
                       rows={2}
                       value={card.recipientAddress}
                       onChange={(e) =>
@@ -1023,7 +987,6 @@ export default function ShippingLabelGeneratorPanel({
                         }))
                       }
                       placeholder="Alamat lengkap tujuan pengiriman..."
-                      className="sm:col-span-2 px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-ink dark:text-white resize-y"
                     />
                     <Input unstyled
                       type="text"
@@ -1035,12 +998,12 @@ export default function ShippingLabelGeneratorPanel({
                         }))
                       }
                       placeholder="U/p : (opsional, mis. nama bagian/PIC tambahan)"
-                      className="sm:col-span-2 px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-ink dark:text-white"
+                      className="sm:col-span-2 px-2.5 py-1.5 text-xs rounded-lg border border-line-strong bg-surface text-ink"
                     />
                   </div>
 
                   {/* Mode Isi Paket */}
-                  <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+                  <div className="pt-2 border-t border-line space-y-2.5">
                     <div className="flex flex-wrap items-center gap-1.5">
                       {(
                         [
@@ -1057,8 +1020,8 @@ export default function ShippingLabelGeneratorPanel({
                           }
                           className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer transition ${
                             card.contentMode === m.id
-                              ? "bg-sky-600 text-white border-sky-600"
-                              : "bg-canvas dark:bg-slate-800 text-ink-muted dark:text-slate-300 border-line dark:border-slate-700 hover:bg-slate-100"
+                              ? "bg-info text-white border-info"
+                              : "bg-canvas text-ink-muted border-line hover:bg-soft"
                           }`}
                         >
                           {m.label}
@@ -1080,15 +1043,14 @@ export default function ShippingLabelGeneratorPanel({
                               }))
                             }
                             placeholder="Cari Nomor PO / MM / nama barang untuk ditambah..."
-                            className="flex-1 px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-ink dark:text-white"
+                            className="flex-1 px-2.5 py-1.5 text-xs rounded-lg border border-line-strong bg-surface text-ink"
                           />
-                          <select
+                          <Select wrapperClassName="w-44"
                             defaultValue=""
                             onChange={(e) => {
                               if (e.target.value) handleAddPoToCard(card.id, e.target.value);
                               e.target.value = "";
                             }}
-                            className="w-44 px-2 py-1.5 text-xs rounded-lg border border-sky-300 dark:border-sky-700 bg-sky-50 dark:bg-sky-950/40 text-sky-800 dark:text-sky-200 font-semibold"
                           >
                             <option value="">+ Tambah PO...</option>
                             {filteredPos.map((po) => (
@@ -1096,7 +1058,7 @@ export default function ShippingLabelGeneratorPanel({
                                 {po.poNumber} ({po.items.length} item)
                               </option>
                             ))}
-                          </select>
+                          </Select>
                         </div>
 
                         {card.poGroups.length === 0 ? (
@@ -1108,18 +1070,17 @@ export default function ShippingLabelGeneratorPanel({
                             {card.poGroups.map((group) => (
                               <div
                                 key={group.poNumber}
-                                className="rounded-xl border border-line dark:border-slate-700 bg-canvas/70 dark:bg-slate-800/50 p-2.5 space-y-1.5"
+                                className="rounded-xl border border-line bg-canvas/70 p-2.5 space-y-1.5"
                               >
                                 <div className="flex items-center justify-between gap-2">
-                                  <div className="text-xs font-bold font-mono text-ink dark:text-white">
+                                  <div className="text-xs font-bold font-mono text-ink">
                                     PO NO {group.poNumber}
                                   </div>
-                                  <Button variant="unstyled"
+                                  <Button variant="ghost" size="sm"
                                     type="button"
                                     onClick={() =>
                                       handleRemovePoFromCard(card.id, group.poNumber)
                                     }
-                                    className="text-[11px] text-rose-500 hover:underline font-semibold cursor-pointer"
                                   >
                                     Hapus PO
                                   </Button>
@@ -1141,12 +1102,12 @@ export default function ShippingLabelGeneratorPanel({
                                             idx
                                           )
                                         }
-                                        className="rounded border-slate-300 text-sky-600 shrink-0"
+                                        className="rounded border-line-strong text-info shrink-0"
                                       />
                                       <span
                                         className={`flex-1 min-w-0 truncate ${
                                           item.selected
-                                            ? "text-ink dark:text-slate-100"
+                                            ? "text-ink"
                                             : "text-ink-subtle line-through"
                                         }`}
                                         title={`${item.mmNumber || ""} ${item.name}`}
@@ -1174,7 +1135,7 @@ export default function ShippingLabelGeneratorPanel({
                                               Number(e.target.value)
                                             )
                                           }
-                                          className="w-14 px-1.5 py-0.5 text-[11px] rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-ink dark:text-white text-center disabled:opacity-40"
+                                          className="w-14 px-1.5 py-0.5 text-[11px] rounded border border-line-strong bg-surface text-ink text-center disabled:opacity-40"
                                         />
                                       </div>
                                     </div>
@@ -1191,10 +1152,10 @@ export default function ShippingLabelGeneratorPanel({
                     {(card.contentMode === "CUSTOM" ||
                       card.contentMode === "MIXED") && (
                       <div>
-                        <label className="block text-[11px] font-semibold text-ink-muted dark:text-ink-subtle mb-1">
+                        <label className="block text-[11px] font-semibold text-ink-muted mb-1">
                           Teks Isi Paket Custom (1 baris = 1 baris di label)
                         </label>
-                        <textarea
+                        <Textarea wrapperClassName="w-full"
                           rows={2}
                           value={card.customText}
                           onChange={(e) =>
@@ -1204,7 +1165,6 @@ export default function ShippingLabelGeneratorPanel({
                             }))
                           }
                           placeholder="Contoh: Dokumen Registrasi & Pakta Integritas"
-                          className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-ink dark:text-white resize-y"
                         />
                       </div>
                     )}
@@ -1216,18 +1176,18 @@ export default function ShippingLabelGeneratorPanel({
 
           {/* Tombol Tambah Label Baru */}
           <div className="flex flex-wrap gap-2">
-            <Button variant="unstyled"
+            <Button variant="ghost" size="sm"
               type="button"
               onClick={() => handleAddCard("PO")}
-              className="flex-1 min-w-[180px] py-2.5 px-3 rounded-xl border-2 border-dashed border-sky-300 dark:border-sky-800 hover:bg-sky-50 dark:hover:bg-sky-950/30 text-xs font-bold text-sky-700 dark:text-sky-300 flex items-center justify-center gap-1.5 cursor-pointer transition"
+              className="flex-1 min-w-[180px]"
             >
               <Plus className="w-4 h-4" />
               <span>Tambah Label PO</span>
             </Button>
-            <Button variant="unstyled"
+            <Button variant="ghost" size="sm"
               type="button"
               onClick={() => handleAddCard("CUSTOM")}
-              className="flex-1 min-w-[180px] py-2.5 px-3 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:bg-canvas dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center justify-center gap-1.5 cursor-pointer transition"
+              className="flex-1 min-w-[180px]"
             >
               <FilePlus2 className="w-4 h-4" />
               <span>Tambah Label Custom</span>
@@ -1245,7 +1205,7 @@ export default function ShippingLabelGeneratorPanel({
               : "w-full"
           }`}
         >
-          <div className="bg-canvas dark:bg-slate-900/60 p-4 rounded-2xl border border-line dark:border-slate-800">
+          <div className="bg-canvas p-4 rounded-2xl border border-line">
             <ShippingLabelPreview labels={labels} settings={settings} />
           </div>
         </div>

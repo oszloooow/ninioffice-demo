@@ -1,5 +1,6 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
 import { Button } from "@/ui/niniworks/button";
 import React, { useEffect, useId, useState } from "react";
 import { createPortal } from "react-dom";
@@ -125,7 +126,7 @@ export default function ConfirmModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-70 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-100"
+      className="fixed inset-0 z-70 bg-ink/65 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-100"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget && !loading) {
           if (onCancel) onCancel();
@@ -150,14 +151,7 @@ export default function ConfirmModal({
               </p>
             </div>
             {!loading && onCancel && (
-              <Button variant="unstyled"
-                type="button"
-                onClick={onCancel}
-                className="p-1 rounded-control text-ink-subtle hover:text-ink hover:bg-soft transition cursor-pointer shrink-0 -mr-1 -mt-1"
-                title="Tutup"
-              >
-                <X className="w-4 h-4" />
-              </Button>
+              <ActionButton label="Tutup" icon={<X />} tone="neutral" onClick={onCancel} />
             )}
           </div>
         </div>

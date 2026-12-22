@@ -1,5 +1,7 @@
 "use client";
 
+import { ActionButton, Badge, Card, StatCard } from "@/ui/niniworks";
+import { Select, Textarea } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -621,11 +623,10 @@ export default function JournalView({
         </div>
 
         <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-          <Button variant="unstyled"
+          <Button variant="secondary" size="sm"
             type="button"
             onClick={handleExportCsv}
             disabled={exporting || ledger.total === 0}
-            className="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs inline-flex items-center gap-2 shadow-2xs cursor-pointer transition disabled:opacity-60"
           >
             {exporting ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -636,10 +637,9 @@ export default function JournalView({
           </Button>
 
           {canCreate && (
-            <Button variant="unstyled"
+            <Button variant="primary" size="sm"
               type="button"
               onClick={openCreateModal}
-              className="px-4 py-2 rounded-xl bg-accent-strong hover:bg-accent-strong-hover text-white font-semibold text-xs inline-flex items-center gap-2 shadow-2xs cursor-pointer transition"
             >
               <PlusCircle className="w-4 h-4" />
               <span>Input Jurnal Baru</span>
@@ -653,67 +653,42 @@ export default function JournalView({
           role="alert"
           className={`rounded-xl px-4 py-3 border text-xs flex items-center justify-between gap-3 ${
             banner.type === "success"
-              ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-              : "bg-rose-50 border-rose-200 text-rose-800"
+              ? "bg-success-soft border-success/30 text-success"
+              : "bg-danger-soft border-danger/30 text-danger"
           }`}
         >
           <div className="flex items-center gap-2">
             {banner.type === "success" ? (
-              <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
+              <CheckCircle2 className="w-4 h-4 shrink-0 text-success" />
             ) : (
-              <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
+              <AlertCircle className="w-4 h-4 shrink-0 text-danger" />
             )}
             <span className="font-medium">{banner.text}</span>
           </div>
-          <Button variant="unstyled"
-            type="button"
-            onClick={() => setBanner(null)}
-            className="p-1 rounded hover:bg-black/5 cursor-pointer"
-            aria-label="Tutup notifikasi"
-          >
-            <X className="w-3.5 h-3.5" />
-          </Button>
+          <ActionButton label="Tutup notifikasi" icon={<X />} tone="neutral" onClick={() => setBanner(null)} />
         </div>
       )}
 
       {/* Summary Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="bg-white border border-line rounded-2xl p-4 shadow-2xs">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-ink-muted block">
-            Total Transaksi Cocok
-          </span>
-          <span className="text-xl font-extrabold text-ink mt-1 block font-mono">
-            {ledger.total.toLocaleString("id-ID")} baris
-          </span>
-        </div>
-
-        <div className="bg-white border border-line rounded-2xl p-4 shadow-2xs">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-ink-muted block">
-            Akumulasi Nominal Filter
-          </span>
-          <span
-            className="text-xl font-extrabold text-accent-strong mt-1 block font-mono"
-            title={formatRealIDR(ledger.totalAmount)}
-          >
-            {formatIDR(ledger.totalAmount)}
-          </span>
-        </div>
-
-        <div className="bg-white border border-line rounded-2xl p-4 shadow-2xs">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-ink-muted block">
-            Status Keseimbangan
-          </span>
-          <div className="flex items-center gap-2 mt-1">
-            <ArrowLeftRight className="w-4 h-4 text-emerald-600" />
-            <span className="text-sm font-bold text-emerald-700">
-              BALANCE (Debit = Kredit)
-            </span>
-          </div>
-        </div>
+        <StatCard
+          label="Total Transaksi Cocok"
+          value={`${ledger.total.toLocaleString("id-ID")} baris`}
+        />
+        <StatCard
+          label="Akumulasi Nominal Filter"
+          value={<span title={formatRealIDR(ledger.totalAmount)}>{formatIDR(ledger.totalAmount)}</span>}
+        />
+        <StatCard
+          label="Status Keseimbangan"
+          value="BALANCE (Debit = Kredit)"
+          icon={<ArrowLeftRight />}
+          tone="success"
+        />
       </div>
 
       {/* Server Filter Controls */}
-      <div className="bg-white border border-line rounded-2xl p-4 shadow-2xs space-y-3">
+      <Card className="space-y-3">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
           <div className="relative lg:col-span-2">
             <Search className="w-3.5 h-3.5 text-ink-subtle absolute left-3 top-2.5" />
@@ -722,25 +697,17 @@ export default function JournalView({
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Cari keterangan, no. voucher, akun, kode project/H&P..."
-              className="pl-8 pr-8 py-1.5 text-xs border border-slate-300 rounded-xl w-full focus:outline-hidden focus:ring-1 focus:ring-blue-500"
+              className="pl-8 pr-8 py-1.5 text-xs border border-line-strong rounded-xl w-full focus:outline-hidden focus:ring-1 focus:ring-accent"
             />
             {searchInput && (
-              <Button variant="unstyled"
-                type="button"
-                onClick={() => setSearchInput("")}
-                className="absolute right-2.5 top-2 text-ink-subtle hover:text-ink-muted cursor-pointer"
-                aria-label="Hapus pencarian"
-              >
-                <X className="w-3.5 h-3.5" />
-              </Button>
+              <Button variant="ghost" aria-label="Hapus pencarian" onClick={() => setSearchInput("")} className="absolute right-0 top-0 px-3"><X className="h-4 w-4" /></Button>
             )}
           </div>
 
-          <select
+          <Select
             value={filters.year}
             onChange={(e) => updateFilter("year", e.target.value)}
             aria-label="Filter tahun"
-            className="px-3 py-1.5 text-xs border border-slate-300 rounded-xl bg-white"
           >
             <option value="ALL">Semua Tahun</option>
             {availableYears.map((y) => (
@@ -748,13 +715,12 @@ export default function JournalView({
                 Tahun: {y}
               </option>
             ))}
-          </select>
+          </Select>
 
-          <select
+          <Select
             value={filters.month}
             onChange={(e) => updateFilter("month", e.target.value)}
             aria-label="Filter bulan"
-            className="px-3 py-1.5 text-xs border border-slate-300 rounded-xl bg-white"
           >
             <option value="ALL">Semua Bulan</option>
             {MONTH_OPTIONS.map((m) => (
@@ -762,15 +728,14 @@ export default function JournalView({
                 Bulan: {m.label}
               </option>
             ))}
-          </select>
+          </Select>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs items-center">
-          <select
+          <Select
             value={filters.accountCode}
             onChange={(e) => updateFilter("accountCode", e.target.value)}
             aria-label="Filter akun COA"
-            className="px-3 py-1.5 text-xs border border-slate-300 rounded-xl bg-white"
           >
             <option value="ALL">Semua Akun COA</option>
             {postableAccounts.map((a) => (
@@ -778,13 +743,12 @@ export default function JournalView({
                 {a.code} — {a.name}
               </option>
             ))}
-          </select>
+          </Select>
 
-          <select
+          <Select
             value={filters.projectCode}
             onChange={(e) => updateFilter("projectCode", e.target.value)}
             aria-label="Filter kode project"
-            className="px-3 py-1.5 text-xs border border-slate-300 rounded-xl bg-white"
           >
             <option value="ALL">Semua Kode Project</option>
             {projects.map((p) => (
@@ -792,13 +756,12 @@ export default function JournalView({
                 {p.code} — {p.name}
               </option>
             ))}
-          </select>
+          </Select>
 
-          <select
+          <Select
             value={filters.debtCode}
             onChange={(e) => updateFilter("debtCode", e.target.value)}
             aria-label="Filter kode hutang piutang"
-            className="px-3 py-1.5 text-xs border border-slate-300 rounded-xl bg-white"
           >
             <option value="ALL">Semua Kode H&amp;P</option>
             {debtCodes.map((d) => (
@@ -806,7 +769,7 @@ export default function JournalView({
                 {d.code} — {d.ownerName}
               </option>
             ))}
-          </select>
+          </Select>
 
           <div className="flex items-center gap-1.5">
             <Calendar className="w-3.5 h-3.5 text-ink-subtle shrink-0" />
@@ -816,7 +779,7 @@ export default function JournalView({
               onChange={(e) => updateFilter("startDate", e.target.value)}
               aria-label="Tanggal mulai"
               title="Tanggal Mulai"
-              className="px-2 py-1.5 text-xs border border-slate-300 rounded-xl w-full"
+              className="px-2 py-1.5 text-xs border border-line-strong rounded-xl w-full"
             />
           </div>
 
@@ -827,13 +790,13 @@ export default function JournalView({
               onChange={(e) => updateFilter("endDate", e.target.value)}
               aria-label="Tanggal akhir"
               title="Tanggal Akhir"
-              className="px-2 py-1.5 text-xs border border-slate-300 rounded-xl w-full"
+              className="px-2 py-1.5 text-xs border border-line-strong rounded-xl w-full"
             />
             {hasActiveFilters && (
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={resetAllFilters}
-                className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold inline-flex items-center gap-1 shrink-0 cursor-pointer"
+                className="shrink-0"
                 title="Reset semua filter"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -842,10 +805,10 @@ export default function JournalView({
             )}
           </div>
         </div>
-      </div>
+      </Card>
 
       {/* Ledger Data Table + Mobile Cards */}
-      <div className="bg-white border border-line rounded-2xl shadow-2xs overflow-hidden">
+      <div className="bg-surface border border-line rounded-2xl shadow-2xs overflow-hidden">
         <div className="px-4 py-3 border-b border-line bg-canvas/60 flex items-center justify-between text-xs">
           <span className="font-bold text-ink">
             Menampilkan {ledger.items.length} dari {ledger.total} transaksi
@@ -859,7 +822,7 @@ export default function JournalView({
         </div>
 
         {/* Mobile Card View */}
-        <div className="md:hidden divide-y divide-slate-100">
+        <div className="md:hidden divide-y divide-line">
           {ledger.items.length === 0 ? (
             <div className="py-10 text-center text-ink-subtle text-xs">
               Tidak ada transaksi jurnal yang cocok.
@@ -873,7 +836,7 @@ export default function JournalView({
                 <div key={tx.id} className="p-4 space-y-2.5">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <span className="font-mono text-xs font-bold text-slate-700">
+                      <span className="font-mono text-xs font-bold text-ink-muted">
                         {tx.date}
                       </span>
                       <span className="block font-mono text-[10px] text-ink-subtle">
@@ -892,7 +855,7 @@ export default function JournalView({
                     {tx.description}
                   </p>
 
-                  <div className="grid grid-cols-2 gap-2 text-[11px] bg-canvas p-2.5 rounded-xl border border-slate-100">
+                  <div className="grid grid-cols-2 gap-2 text-[11px] bg-canvas p-2.5 rounded-xl border border-line">
                     <div>
                       <span className="text-ink-subtle block text-[10px]">
                         Debit
@@ -920,17 +883,17 @@ export default function JournalView({
                   <div className="flex items-center justify-between gap-2 pt-1">
                     <div className="flex flex-wrap items-center gap-1.5">
                       {tx.projectCode && (
-                        <span className="px-2 py-0.5 rounded bg-accent-soft text-accent-strong font-mono font-bold text-[10px]">
+                        <Badge tone="accent" dot={false} className="font-mono">
                           {tx.projectCode}
-                        </span>
+                        </Badge>
                       )}
                       {tx.debtCode && (
-                        <span className="px-2 py-0.5 rounded bg-purple-50 text-purple-700 font-mono font-bold text-[10px]">
+                        <Badge tone="info" dot={false} className="font-mono">
                           {tx.debtCode}
-                        </span>
+                        </Badge>
                       )}
                       {safeReceipt && (
-                        <Button variant="unstyled"
+                        <Button variant="ghost" size="sm"
                           type="button"
                           onClick={() =>
                             setPreviewDoc({
@@ -938,7 +901,6 @@ export default function JournalView({
                               name: tx.receiptName || "Lampiran Bukti",
                             })
                           }
-                          className="px-2 py-0.5 rounded bg-slate-100 hover:bg-accent-soft text-accent-strong text-[10px] font-bold inline-flex items-center gap-1 cursor-pointer"
                         >
                           <Eye className="w-3 h-3" />
                           <span>Bukti</span>
@@ -948,19 +910,17 @@ export default function JournalView({
 
                     <div className="flex items-center gap-1">
                       {canUpdate && (
-                        <Button variant="unstyled"
+                        <Button variant="ghost" size="sm"
                           type="button"
                           onClick={() => openEditModal(tx)}
-                          className="px-2.5 py-1 text-ink-muted hover:text-accent-strong rounded-lg bg-slate-100 text-xs font-semibold cursor-pointer"
                         >
                           Edit
                         </Button>
                       )}
                       {canDelete && (
-                        <Button variant="unstyled"
+                        <Button variant="soft" size="sm"
                           type="button"
                           onClick={() => setDeleteTarget(tx)}
-                          className="px-2.5 py-1 text-rose-600 hover:text-rose-700 rounded-lg bg-rose-50 text-xs font-semibold cursor-pointer"
                         >
                           Hapus
                         </Button>
@@ -988,7 +948,7 @@ export default function JournalView({
                 <th className="py-2.5 px-3 text-right font-bold">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-line">
               {ledger.items.length === 0 ? (
                 <tr>
                   <td
@@ -1019,7 +979,7 @@ export default function JournalView({
                           </div>
                         )}
                         {safeReceipt && (
-                          <Button variant="unstyled"
+                          <Button variant="soft" size="sm"
                             type="button"
                             onClick={() =>
                               setPreviewDoc({
@@ -1027,7 +987,7 @@ export default function JournalView({
                                 name: tx.receiptName || "Lampiran Bukti",
                               })
                             }
-                            className="mt-1 px-2 py-0.5 rounded bg-accent-soft hover:bg-blue-100 text-accent-strong text-[10px] font-bold inline-flex items-center gap-1 cursor-pointer"
+                            className="mt-1"
                           >
                             <Eye className="w-3 h-3" />
                             <span>{tx.receiptName || "Lihat Bukti"}</span>
@@ -1059,17 +1019,17 @@ export default function JournalView({
                       <td className="py-2.5 px-3 text-center whitespace-nowrap">
                         <div className="inline-flex flex-col items-center gap-1">
                           {tx.projectCode && (
-                            <span className="px-2 py-0.5 rounded bg-accent-soft text-accent-strong font-mono font-bold text-[10px]">
+                            <Badge tone="accent" dot={false} className="font-mono">
                               {tx.projectCode}
-                            </span>
+                            </Badge>
                           )}
                           {tx.debtCode && (
-                            <span className="px-2 py-0.5 rounded bg-purple-50 text-purple-700 font-mono font-bold text-[10px]">
+                            <Badge tone="info" dot={false} className="font-mono">
                               {tx.debtCode}
-                            </span>
+                            </Badge>
                           )}
                           {!tx.projectCode && !tx.debtCode && (
-                            <span className="text-slate-300">-</span>
+                            <span className="text-ink-subtle">-</span>
                           )}
                         </div>
                       </td>
@@ -1077,26 +1037,10 @@ export default function JournalView({
                         {canUpdate || canDelete ? (
                           <div className="inline-flex items-center gap-1">
                             {canUpdate && (
-                              <Button variant="unstyled"
-                                type="button"
-                                onClick={() => openEditModal(tx)}
-                                className="p-1.5 text-ink-subtle hover:text-accent-strong rounded-lg hover:bg-accent-soft cursor-pointer transition"
-                                title="Edit Jurnal"
-                                aria-label={`Edit jurnal ${tx.voucherNo}`}
-                              >
-                                <Edit3 className="w-3.5 h-3.5" />
-                              </Button>
+                              <ActionButton label="Edit Jurnal" icon={<Edit3 />} tone="accent" onClick={() => openEditModal(tx)} aria-label={`Edit jurnal ${tx.voucherNo}`} />
                             )}
                             {canDelete && (
-                              <Button variant="unstyled"
-                                type="button"
-                                onClick={() => setDeleteTarget(tx)}
-                                className="p-1.5 text-ink-subtle hover:text-rose-600 rounded-lg hover:bg-rose-50 cursor-pointer transition"
-                                title="Hapus Jurnal"
-                                aria-label={`Hapus jurnal ${tx.voucherNo}`}
-                              >
-                                <Trash2 className="w-3.5 h-3.5" />
-                              </Button>
+                              <ActionButton label="Hapus Jurnal" icon={<Trash2 />} tone="danger" onClick={() => setDeleteTarget(tx)} aria-label={`Hapus jurnal ${tx.voucherNo}`} />
                             )}
                           </div>
                         ) : (
@@ -1121,35 +1065,32 @@ export default function JournalView({
         <div className="px-4 py-3 border-t border-line bg-canvas/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2 text-ink-muted">
             <span>Baris per halaman:</span>
-            <select
+            <Select
               value={filters.pageSize}
               onChange={(e) => updateFilter("pageSize", Number(e.target.value))}
-              className="px-2 py-1 border border-slate-300 rounded-lg bg-white text-xs"
             >
               <option value={25}>25</option>
               <option value={50}>50</option>
               <option value={100}>100</option>
-            </select>
+            </Select>
           </div>
 
           <div className="flex items-center gap-2">
-            <Button variant="unstyled"
+            <Button variant="secondary" size="sm"
               type="button"
               disabled={loading || ledger.page <= 1}
               onClick={() => fetchJournals(filters, ledger.page - 1)}
-              className="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-canvas text-slate-700 font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-40"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
               <span>Sebelumnya</span>
             </Button>
-            <span className="font-mono font-semibold text-slate-700 px-2">
+            <span className="font-mono font-semibold text-ink-muted px-2">
               Halaman {ledger.page} / {totalPages}
             </span>
-            <Button variant="unstyled"
+            <Button variant="secondary" size="sm"
               type="button"
               disabled={loading || ledger.page >= totalPages}
               onClick={() => fetchJournals(filters, ledger.page + 1)}
-              className="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-canvas text-slate-700 font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-40"
             >
               <span>Berikutnya</span>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -1171,19 +1112,17 @@ export default function JournalView({
           size="lg"
           footer={
             <>
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={() => setModalOpen(false)}
                 disabled={submitting}
-                className="px-4 py-2 border border-slate-300 rounded-xl text-xs font-semibold text-ink-muted hover:bg-canvas cursor-pointer"
               >
                 Batal
               </Button>
-              <Button variant="unstyled"
+              <Button variant="primary" size="sm"
                 type="submit"
                 form="journal-entry-form"
                 disabled={submitting}
-                className="px-5 py-2 bg-accent-strong hover:bg-accent-strong-hover text-white font-bold text-xs rounded-xl inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
               >
                 {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 <span>
@@ -1199,14 +1138,14 @@ export default function JournalView({
             className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs"
           >
             {modalError && (
-              <div className="sm:col-span-2 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl px-3.5 py-2.5 flex items-start gap-2">
-                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600" />
+              <div className="sm:col-span-2 bg-danger-soft border border-danger/30 text-danger rounded-xl px-3.5 py-2.5 flex items-start gap-2">
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-danger" />
                 <span>{modalError}</span>
               </div>
             )}
 
             <div>
-              <label className="block font-bold text-slate-700 mb-1">
+              <label className="block font-bold text-ink-muted mb-1">
                 Tanggal Transaksi
               </label>
               <Input unstyled
@@ -1214,12 +1153,12 @@ export default function JournalView({
                 required
                 value={formDate}
                 onChange={(e) => setFormDate(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-300 rounded-xl"
+                className="w-full px-3 py-2 border border-line-strong rounded-xl"
               />
             </div>
 
             <div>
-              <label className="block font-bold text-slate-700 mb-1">
+              <label className="block font-bold text-ink-muted mb-1">
                 No. Voucher (Opsional)
               </label>
               <Input unstyled
@@ -1227,12 +1166,12 @@ export default function JournalView({
                 value={formVoucherNo}
                 onChange={(e) => setFormVoucherNo(e.target.value)}
                 placeholder="Otomatis JV-YYYYMMDD-XXXX jika kosong"
-                className="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono"
+                className="w-full px-3 py-2 border border-line-strong rounded-xl font-mono"
               />
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block font-bold text-slate-700 mb-1">
+              <label className="block font-bold text-ink-muted mb-1">
                 Keterangan Transaksi
               </label>
               <Input unstyled
@@ -1241,46 +1180,44 @@ export default function JournalView({
                 value={formDescription}
                 onChange={(e) => setFormDescription(e.target.value)}
                 placeholder="Pembelian barang PO / Biaya kirim / Gaji / Operasional"
-                className="w-full px-3 py-2 border border-slate-300 rounded-xl"
+                className="w-full px-3 py-2 border border-line-strong rounded-xl"
               />
             </div>
 
             <div>
-              <label className="block font-bold text-slate-700 mb-1">
+              <label className="block font-bold text-ink-muted mb-1">
                 Akun Debit
               </label>
-              <select
+              <Select wrapperClassName="w-full"
                 value={formDebitAccount}
                 onChange={(e) => setFormDebitAccount(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white"
               >
                 {postableAccounts.map((a) => (
                   <option key={a.code} value={a.code}>
                     {a.code} — {a.name}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
 
             <div>
-              <label className="block font-bold text-slate-700 mb-1">
+              <label className="block font-bold text-ink-muted mb-1">
                 Akun Kredit
               </label>
-              <select
+              <Select wrapperClassName="w-full"
                 value={formCreditAccount}
                 onChange={(e) => setFormCreditAccount(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white"
               >
                 {postableAccounts.map((a) => (
                   <option key={a.code} value={a.code}>
                     {a.code} — {a.name}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
 
             <div>
-              <label className="block font-bold text-slate-700 mb-1">
+              <label className="block font-bold text-ink-muted mb-1">
                 Nominal (Rp)
               </label>
               <CurrencyInput
@@ -1288,18 +1225,17 @@ export default function JournalView({
                 value={formAmount}
                 onChange={setFormAmount}
                 placeholder="0"
-                className="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono font-bold"
+                className="w-full px-3 py-2 border border-line-strong rounded-xl font-mono font-bold"
               />
             </div>
 
             <div>
-              <label className="block font-bold text-slate-700 mb-1">
+              <label className="block font-bold text-ink-muted mb-1">
                 Kode Hutang / Piutang (Opsional)
               </label>
-              <select
+              <Select wrapperClassName="w-full"
                 value={formDebtCode}
                 onChange={(e) => setFormDebtCode(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white"
               >
                 <option value="">— Tidak Ada —</option>
                 {debtCodes.map((d) => (
@@ -1307,18 +1243,17 @@ export default function JournalView({
                     {d.code} — {d.ownerName} ({d.type})
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
 
             <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block font-bold text-slate-700 mb-1">
+                <label className="block font-bold text-ink-muted mb-1">
                   Kode Project (Opsional)
                 </label>
-                <select
+                <Select wrapperClassName="w-full"
                   value={formProjectCode}
                   onChange={(e) => setFormProjectCode(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white"
                 >
                   <option value="">— Umum / Non-Project —</option>
                   {projects.map((p) => (
@@ -1330,12 +1265,12 @@ export default function JournalView({
                   <option value="__CUSTOM__">
                     Input Kode Kustom (PAJAK, CLOSING, dll.)
                   </option>
-                </select>
+                </Select>
               </div>
 
               {formProjectCode === "__CUSTOM__" && (
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">
+                  <label className="block font-bold text-ink-muted mb-1">
                     Kode Project Kustom
                   </label>
                   <Input unstyled
@@ -1345,7 +1280,7 @@ export default function JournalView({
                       setFormCustomProjectCode(e.target.value.toUpperCase())
                     }
                     placeholder="Contoh: PAJAK atau OPERASIONAL"
-                    className="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono"
+                    className="w-full px-3 py-2 border border-line-strong rounded-xl font-mono"
                   />
                 </div>
               )}
@@ -1353,10 +1288,10 @@ export default function JournalView({
 
             <div className="sm:col-span-2 space-y-2">
               <div className="flex items-center justify-between">
-                <label className="block font-bold text-slate-700">
+                <label className="block font-bold text-ink-muted">
                   Lampiran Bukti / Nota (Opsional)
                 </label>
-                <label className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+                <label className="px-2.5 py-1 rounded-lg bg-soft hover:bg-soft text-ink-muted font-semibold inline-flex items-center gap-1.5 cursor-pointer">
                   <Upload className="w-3.5 h-3.5" />
                   <span>Unggah Gambar / PDF</span>
                   <input
@@ -1373,28 +1308,27 @@ export default function JournalView({
                   value={formReceiptUrl}
                   onChange={(e) => setFormReceiptUrl(e.target.value)}
                   placeholder="URL /uploads/... atau https://..."
-                  className="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono text-[11px]"
+                  className="w-full px-3 py-2 border border-line-strong rounded-xl font-mono text-[11px]"
                 />
                 <Input unstyled
                   type="text"
                   value={formReceiptName}
                   onChange={(e) => setFormReceiptName(e.target.value)}
                   placeholder="Nama lampiran (mis. nota-pembelian.pdf)"
-                  className="w-full px-3 py-2 border border-slate-300 rounded-xl"
+                  className="w-full px-3 py-2 border border-line-strong rounded-xl"
                 />
               </div>
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block font-bold text-slate-700 mb-1">
+              <label className="block font-bold text-ink-muted mb-1">
                 Catatan Tambahan (Opsional)
               </label>
-              <textarea
+              <Textarea wrapperClassName="w-full"
                 rows={2}
                 value={formNotes}
                 onChange={(e) => setFormNotes(e.target.value)}
                 placeholder="Catatan internal akuntansi..."
-                className="w-full px-3 py-2 border border-slate-300 rounded-xl"
               />
             </div>
           </form>

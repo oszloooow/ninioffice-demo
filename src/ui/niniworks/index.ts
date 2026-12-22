@@ -53,3 +53,5 @@ export {
 } from "./brand-footer";
 export { AppShell, type NavItem } from "./app-shell";
 export { DataTable, type ColumnDef, type TableDensity } from "./data-table";
+export { ActionButton, type ActionButtonProps } from "./action-button";
+export { FilterChips, type FilterChipOption } from "./filter-chips";

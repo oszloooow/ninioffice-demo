@@ -1,5 +1,6 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
 import { Button } from "@/ui/niniworks/button";
 import React, { useEffect, useId, useState } from "react";
 import { createPortal } from "react-dom";
@@ -95,18 +96,11 @@ export default function ModalShell({
               </p>
             )}
           </div>
-          <Button variant="unstyled"
-            type="button"
-            onClick={onClose}
-            aria-label="Tutup"
-            className="p-1.5 rounded-lg text-ink-subtle hover:bg-slate-100 hover:text-slate-700 cursor-pointer shrink-0"
-          >
-            <X className="w-4 h-4" />
-          </Button>
+          <ActionButton label="Tutup" icon={<X />} tone="neutral" onClick={onClose} />
         </div>
         <div className="flex-1 overflow-y-auto px-5 py-4">{children}</div>
         {footer && (
-          <div className="shrink-0 border-t border-slate-100 bg-white px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] rounded-b-2xl flex items-center justify-end gap-2">
+          <div className="shrink-0 border-t border-line bg-surface px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] rounded-b-2xl flex items-center justify-end gap-2">
             {footer}
           </div>
         )}

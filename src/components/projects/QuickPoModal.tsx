@@ -1,5 +1,7 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
+import { Textarea } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -633,7 +635,7 @@ export default function QuickPoModal({
       footer={
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 w-full">
           <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
-            <span className="font-mono font-bold bg-slate-100 px-2 py-0.5 rounded border border-line text-ink">
+            <span className="font-mono font-bold bg-soft px-2 py-0.5 rounded border border-line text-ink">
               {items.length} Item
             </span>
             <span>Nilai Barang: {formatIDR(totals.nilaiBarang)}</span>
@@ -646,19 +648,17 @@ export default function QuickPoModal({
             </span>
           </div>
           <div className="flex items-center gap-2 justify-end">
-            <Button variant="unstyled"
+            <Button variant="ghost" size="sm"
               type="button"
               disabled={saving}
               onClick={onClose}
-              className="px-4 py-2 text-xs font-bold text-ink-muted hover:bg-slate-100 rounded-xl border border-line cursor-pointer disabled:opacity-50"
             >
               Batal
             </Button>
-            <Button variant="unstyled"
+            <Button variant="primary" size="sm"
               type="button"
               disabled={saving}
               onClick={handleSubmit}
-              className="px-5 py-2 text-xs font-bold text-white bg-accent-strong hover:bg-accent-strong-hover rounded-xl shadow-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
             >
               {saving ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -673,8 +673,8 @@ export default function QuickPoModal({
     >
       <div className="space-y-5">
         {modalError && (
-          <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2">
-            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+          <div className="p-3 rounded-xl bg-danger-soft border border-danger/30 text-danger text-xs flex items-start gap-2">
+            <AlertCircle className="w-4 h-4 text-danger shrink-0 mt-0.5" />
             <span>{modalError}</span>
           </div>
         )}
@@ -683,16 +683,15 @@ export default function QuickPoModal({
         {!isEditMode && existingPos.length > 0 && (
           <div className="p-3 rounded-xl bg-accent-soft/60 border border-accent/30 space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="text-xs text-blue-900">
+              <div className="text-xs text-info">
                 <span className="font-bold">Repeat Order?</span>{" "}
                 <span className="text-accent-strong">
                   Salin klien, {locationLabel.toLowerCase()}, dan daftar item dari PO sebelumnya.
                 </span>
               </div>
-              <Button variant="unstyled"
+              <Button variant="secondary" size="sm"
                 type="button"
                 onClick={() => setShowCopyPoPicker((v) => !v)}
-                className="px-3 py-1.5 rounded-xl bg-white hover:bg-blue-100 text-blue-800 border border-blue-300 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Copy className="w-3.5 h-3.5" />
                 <span>
@@ -702,15 +701,15 @@ export default function QuickPoModal({
             </div>
 
             {copiedSourceLabel && (
-              <div className="text-[11px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2">
+              <div className="text-[11px] font-semibold text-success bg-success-soft border border-success/30 rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-success shrink-0" />
                   <span>{copiedSourceLabel}</span>
                 </span>
                 <Button variant="unstyled"
                   type="button"
                   onClick={() => setCopiedSourceLabel(null)}
-                  className="text-emerald-700 hover:text-emerald-900 cursor-pointer"
+                  className="text-success hover:text-success cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </Button>
@@ -718,7 +717,7 @@ export default function QuickPoModal({
             )}
 
             {showCopyPoPicker && (
-              <div className="bg-white rounded-xl border border-accent/30 p-2.5 space-y-2">
+              <div className="bg-surface rounded-xl border border-accent/30 p-2.5 space-y-2">
                 <div className="relative">
                   <Search className="w-3.5 h-3.5 text-ink-subtle absolute left-2.5 top-2.5" />
                   <Input unstyled
@@ -726,21 +725,21 @@ export default function QuickPoModal({
                     value={copyPoQuery}
                     onChange={(e) => setCopyPoQuery(e.target.value)}
                     placeholder="Cari nomor PO, klien, atau nama barang..."
-                    className="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white"
+                    className="w-full pl-8 pr-3 py-1.5 text-xs border border-line-strong rounded-lg bg-surface"
                   />
                 </div>
-                <div className="max-h-44 overflow-y-auto divide-y divide-slate-100">
+                <div className="max-h-44 overflow-y-auto divide-y divide-line">
                   {filteredCopyPos.length === 0 ? (
                     <div className="py-3 text-center text-[11px] text-ink-subtle">
                       Tidak ada PO lama yang cocok.
                     </div>
                   ) : (
                     filteredCopyPos.map((entry) => (
-                      <Button variant="unstyled"
+                      <Button variant="ghost" size="sm"
                         key={entry.po.id}
                         type="button"
                         onClick={() => handleCopyFromPo(entry)}
-                        className="w-full py-2 px-2.5 text-left hover:bg-accent-soft/70 rounded-lg flex items-center justify-between gap-2 cursor-pointer"
+                        className="w-full justify-between"
                       >
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5">
@@ -750,7 +749,7 @@ export default function QuickPoModal({
                             <span className="font-mono font-bold text-xs text-ink truncate">
                               {entry.po.poNumber}
                             </span>
-                            <span className="text-[10px] px-1.5 py-0.2 rounded bg-slate-100 text-ink-muted font-semibold">
+                            <span className="text-[10px] px-1.5 py-0.2 rounded bg-soft text-ink-muted font-semibold">
                               {entry.items.length} item
                             </span>
                           </div>
@@ -773,7 +772,7 @@ export default function QuickPoModal({
         {/* Header Info */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 p-4 rounded-xl bg-canvas border border-line">
           <div>
-            <label className="block text-[11px] font-bold text-slate-700 mb-1">
+            <label className="block text-[11px] font-bold text-ink-muted mb-1">
               Kategori Order
             </label>
             <div className="grid grid-cols-2 gap-1.5">
@@ -782,8 +781,8 @@ export default function QuickPoModal({
                 onClick={() => setOrderCategory("BARANG")}
                 className={`py-2 px-3 rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5 cursor-pointer ${
                   orderCategory === "BARANG"
-                    ? "bg-accent-strong text-white border-blue-600"
-                    : "bg-white text-slate-700 border-slate-300"
+                    ? "bg-accent-strong text-white border-info"
+                    : "bg-surface text-ink-muted border-line-strong"
                 }`}
               >
                 <Package className="w-3.5 h-3.5" />
@@ -794,8 +793,8 @@ export default function QuickPoModal({
                 onClick={() => setOrderCategory("JASA")}
                 className={`py-2 px-3 rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5 cursor-pointer ${
                   orderCategory === "JASA"
-                    ? "bg-purple-600 text-white border-purple-600"
-                    : "bg-white text-slate-700 border-slate-300"
+                    ? "bg-info text-white border-info"
+                    : "bg-surface text-ink-muted border-line-strong"
                 }`}
               >
                 <Briefcase className="w-3.5 h-3.5" />
@@ -805,7 +804,7 @@ export default function QuickPoModal({
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold text-slate-700 mb-1">
+            <label className="block text-[11px] font-bold text-ink-muted mb-1">
               Nomor PO Klien *
             </label>
             <Input unstyled
@@ -814,12 +813,12 @@ export default function QuickPoModal({
               value={poNumber}
               onChange={(e) => setPoNumber(e.target.value)}
               placeholder="Contoh: 7230016020"
-              className="w-full px-3 py-2 text-xs font-mono border border-slate-300 rounded-xl bg-white focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-accent"
+              className="w-full px-3 py-2 text-xs font-mono border border-line-strong rounded-xl bg-surface focus:outline-hidden focus:ring-2 focus:ring-accent/20 focus:border-accent"
             />
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold text-slate-700 mb-1">
+            <label className="block text-[11px] font-bold text-ink-muted mb-1">
               Nomor VSO / Referensi Platform
             </label>
             <Input unstyled
@@ -827,12 +826,12 @@ export default function QuickPoModal({
               value={vsoNumber}
               onChange={(e) => setVsoNumber(e.target.value)}
               placeholder="Opsional (VSO-...)"
-              className="w-full px-3 py-2 text-xs font-mono border border-slate-300 rounded-xl bg-white focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-accent"
+              className="w-full px-3 py-2 text-xs font-mono border border-line-strong rounded-xl bg-surface focus:outline-hidden focus:ring-2 focus:ring-accent/20 focus:border-accent"
             />
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold text-slate-700 mb-1">
+            <label className="block text-[11px] font-bold text-ink-muted mb-1">
               Klien / Perusahaan *
             </label>
             <Input unstyled
@@ -846,7 +845,7 @@ export default function QuickPoModal({
                   setIsPadi(true);
                 }
               }}
-              className="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-accent"
+              className="w-full px-3 py-2 text-xs border border-line-strong rounded-xl bg-surface focus:outline-hidden focus:ring-2 focus:ring-accent/20 focus:border-accent"
             />
             <datalist id="quick-po-client-list">
               {clientList.map((c) => (
@@ -856,7 +855,7 @@ export default function QuickPoModal({
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold text-slate-700 mb-1">
+            <label className="block text-[11px] font-bold text-ink-muted mb-1">
               {locationLabel}
             </label>
             <Input unstyled
@@ -865,7 +864,7 @@ export default function QuickPoModal({
               value={plant}
               onChange={(e) => setPlant(e.target.value)}
               placeholder={`Pilih atau ketik ${locationLabel}`}
-              className="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-accent"
+              className="w-full px-3 py-2 text-xs border border-line-strong rounded-xl bg-surface focus:outline-hidden focus:ring-2 focus:ring-accent/20 focus:border-accent"
             />
             <datalist id="quick-po-plant-list">
               {plantList.map((p) => (
@@ -876,46 +875,46 @@ export default function QuickPoModal({
 
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <label className="block text-[11px] font-bold text-slate-700 mb-1">
+              <label className="block text-[11px] font-bold text-ink-muted mb-1">
                 Tanggal PO
               </label>
               <Input unstyled
                 type="date"
                 value={poDate}
                 onChange={(e) => setPoDate(e.target.value)}
-                className="w-full px-2.5 py-2 text-xs border border-slate-300 rounded-xl bg-white"
+                className="w-full px-2.5 py-2 text-xs border border-line-strong rounded-xl bg-surface"
               />
             </div>
             <div>
-              <label className="block text-[11px] font-bold text-slate-700 mb-1">
+              <label className="block text-[11px] font-bold text-ink-muted mb-1">
                 Due Date
               </label>
               <Input unstyled
                 type="date"
                 value={dueDate}
                 onChange={(e) => setDueDate(e.target.value)}
-                className="w-full px-2.5 py-2 text-xs border border-slate-300 rounded-xl bg-white"
+                className="w-full px-2.5 py-2 text-xs border border-line-strong rounded-xl bg-surface"
               />
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-4 md:col-span-2 pt-1">
-            <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+            <label className="inline-flex items-center gap-2 text-xs font-semibold text-ink-muted cursor-pointer">
               <input
                 type="checkbox"
                 checked={hasPpn}
                 onChange={(e) => setHasPpn(e.target.checked)}
-                className="w-4 h-4 rounded border-slate-300 text-accent-strong"
+                className="w-4 h-4 rounded border-line-strong text-accent-strong"
               />
               <span>Kenakan PPN 12% (DPP 11/12 Coretax)</span>
             </label>
 
-            <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+            <label className="inline-flex items-center gap-2 text-xs font-semibold text-ink-muted cursor-pointer">
               <input
                 type="checkbox"
                 checked={isPadi}
                 onChange={(e) => setIsPadi(e.target.checked)}
-                className="w-4 h-4 rounded border-slate-300 text-emerald-600"
+                className="w-4 h-4 rounded border-line-strong text-success"
               />
               <span>
                 Transaksi {companyConfig.platformFeeLabel || "Platform"} (
@@ -932,10 +931,9 @@ export default function QuickPoModal({
               onChange={handleFilePick}
               className="hidden"
             />
-            <Button variant="unstyled"
+            <Button variant="soft" size="sm"
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="px-3 py-1.5 text-xs font-bold text-accent-strong bg-accent-soft hover:bg-blue-100 border border-accent/30 rounded-xl inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Upload className="w-3.5 h-3.5" />
               <span>{poFileName ? poFileName : "Lampirkan PDF/Foto PO"}</span>
@@ -944,13 +942,13 @@ export default function QuickPoModal({
         </div>
 
         {/* Lumpsum Proration Option */}
-        <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <label className="inline-flex items-center gap-2 text-xs font-bold text-amber-900 cursor-pointer">
+        <div className="p-3.5 rounded-xl bg-warning-soft/70 border border-warning/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <label className="inline-flex items-center gap-2 text-xs font-bold text-warning cursor-pointer">
             <input
               type="checkbox"
               checked={useLumpsumBuy}
               onChange={(e) => setUseLumpsumBuy(e.target.checked)}
-              className="w-4 h-4 rounded border-amber-400 text-amber-600"
+              className="w-4 h-4 rounded border-warning text-warning"
             />
             <span>
               Prorasi Modal Beli Lumpsum Otomatis (dibagi proporsional ke semua item)
@@ -962,7 +960,7 @@ export default function QuickPoModal({
                 value={lumpsumBuyCost}
                 onChange={setLumpsumBuyCost}
                 placeholder="Total Modal Beli Lumpsum"
-                className="w-full px-3 py-1.5 text-xs font-mono font-bold border border-amber-300 rounded-xl bg-white"
+                className="w-full px-3 py-1.5 text-xs font-mono font-bold border border-warning/30 rounded-xl bg-surface"
               />
             </div>
           )}
@@ -971,7 +969,7 @@ export default function QuickPoModal({
         {/* Line Items Table */}
         <div className="space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-ink-muted">
               Rincian Item PO ({items.length})
             </h4>
             <div className="flex items-center gap-2">
@@ -981,18 +979,17 @@ export default function QuickPoModal({
                   onClick={() => setShowExcelPaste((v) => !v)}
                   className={`px-3 py-1.5 text-xs font-bold border rounded-xl inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                     showExcelPaste
-                      ? "bg-accent-strong text-white border-indigo-600"
-                      : "text-accent-strong bg-accent-soft hover:bg-indigo-100 border-accent/30"
+                      ? "bg-accent-strong text-white border-info"
+                      : "text-accent-strong bg-accent-soft hover:bg-info-soft border-accent/30"
                   }`}
                 >
                   <ClipboardPaste className="w-3.5 h-3.5" />
                   <span>Paste dari Excel</span>
                 </Button>
               )}
-              <Button variant="unstyled"
+              <Button variant="soft" size="sm"
                 type="button"
                 onClick={handleAddRow}
-                className="px-3 py-1.5 text-xs font-bold text-accent-strong bg-accent-soft hover:bg-blue-100 border border-accent/30 rounded-xl inline-flex items-center gap-1 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Tambah Baris Item</span>
@@ -1004,10 +1001,10 @@ export default function QuickPoModal({
             <div className="p-3.5 rounded-xl bg-accent-soft/60 border border-accent/30 space-y-3">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <div className="text-xs font-bold text-indigo-950">
+                  <div className="text-xs font-bold text-info">
                     Tempel Langsung dari Excel / Google Sheets
                   </div>
-                  <div className="text-[11px] text-indigo-800 mt-0.5">
+                  <div className="text-[11px] text-info mt-0.5">
                     Format didukung (dipisah Tab atau titik koma):{" "}
                     <span className="font-mono">
                       Nama | Qty | Harga
@@ -1026,36 +1023,35 @@ export default function QuickPoModal({
                 <Button variant="unstyled"
                   type="button"
                   onClick={() => setShowExcelPaste(false)}
-                  className="p-1 rounded-lg hover:bg-indigo-100 text-accent-strong cursor-pointer"
+                  className="p-1 rounded-lg hover:bg-info-soft text-accent-strong cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </Button>
               </div>
 
-              <textarea
+              <Textarea wrapperClassName="w-full"
                 rows={4}
                 value={excelPasteRaw}
                 onChange={(e) => setExcelPasteRaw(e.target.value)}
                 placeholder={
                   "Valve DN50 Stainless\t2\tEA\t1.250.000\nGasket Spiral Wound\t10\tPCS\t75.000"
                 }
-                className="w-full px-3 py-2 text-xs font-mono border border-indigo-300 rounded-xl bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20"
               />
 
               {parsedPasteRows.length > 0 && (
                 <div className="space-y-2">
                   <div className="flex items-center justify-between text-[11px] font-bold">
-                    <span className="text-emerald-700">
+                    <span className="text-success">
                       Valid: {validPasteRows.length} baris
                     </span>
                     {parsedPasteRows.length - validPasteRows.length > 0 && (
-                      <span className="text-rose-700">
+                      <span className="text-danger">
                         Perlu diperbaiki:{" "}
                         {parsedPasteRows.length - validPasteRows.length} baris
                       </span>
                     )}
                   </div>
-                  <div className="max-h-40 overflow-y-auto bg-white rounded-xl border border-line">
+                  <div className="max-h-40 overflow-y-auto bg-surface rounded-xl border border-line">
                     <table className="w-full text-[11px] text-left">
                       <thead className="bg-canvas text-ink-muted font-bold border-b border-line">
                         <tr>
@@ -1067,11 +1063,11 @@ export default function QuickPoModal({
                           <th className="py-1.5 px-2">Status</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100">
+                      <tbody className="divide-y divide-line">
                         {parsedPasteRows.map((row, idx) => (
                           <tr
                             key={`paste-prev-${idx}`}
-                            className={row.valid ? "" : "bg-rose-50/70"}
+                            className={row.valid ? "" : "bg-danger-soft/70"}
                           >
                             <td className="py-1.5 px-2 font-mono text-ink-muted">
                               {row.mmNumber || "-"}
@@ -1088,11 +1084,11 @@ export default function QuickPoModal({
                             </td>
                             <td className="py-1.5 px-2">
                               {row.valid ? (
-                                <span className="text-emerald-700 font-bold">
+                                <span className="text-success font-bold">
                                   Siap
                                 </span>
                               ) : (
-                                <span className="text-rose-700 font-semibold">
+                                <span className="text-danger font-semibold">
                                   {row.reason}
                                 </span>
                               )}
@@ -1103,19 +1099,17 @@ export default function QuickPoModal({
                     </table>
                   </div>
                   <div className="flex flex-wrap items-center justify-end gap-2">
-                    <Button variant="unstyled"
+                    <Button variant="primary" size="sm"
                       type="button"
                       disabled={validPasteRows.length === 0}
                       onClick={() => handleApplyPastedRows(true)}
-                      className="px-3 py-1.5 rounded-xl bg-accent-strong hover:bg-accent-strong-hover text-white text-xs font-bold disabled:opacity-40 cursor-pointer"
                     >
                       Ganti Baris Kosong ({validPasteRows.length} Item)
                     </Button>
-                    <Button variant="unstyled"
+                    <Button variant="secondary" size="sm"
                       type="button"
                       disabled={validPasteRows.length === 0}
                       onClick={() => handleApplyPastedRows(false)}
-                      className="px-3 py-1.5 rounded-xl bg-white hover:bg-accent-soft text-indigo-800 border border-indigo-300 text-xs font-bold disabled:opacity-40 cursor-pointer"
                     >
                       Tambahkan ke Daftar Item
                     </Button>
@@ -1137,7 +1131,7 @@ export default function QuickPoModal({
               return (
                 <div
                   key={it.rowId}
-                  className="p-3.5 rounded-xl border border-line bg-white space-y-2.5 shadow-2xs"
+                  className="p-3.5 rounded-xl border border-line bg-surface space-y-2.5 shadow-2xs"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
@@ -1155,7 +1149,7 @@ export default function QuickPoModal({
                           )
                         }
                         placeholder="Kode (auto)"
-                        className="w-24 px-2 py-1 text-xs font-mono font-bold border border-slate-300 rounded-lg bg-canvas"
+                        className="w-24 px-2 py-1 text-xs font-mono font-bold border border-line-strong rounded-lg bg-canvas"
                       />
                     </div>
                     <div className="flex items-center gap-3 text-xs font-mono">
@@ -1166,19 +1160,12 @@ export default function QuickPoModal({
                         </strong>
                       </span>
                       {lineBuy > 0 && (
-                        <span className="text-amber-700">
+                        <span className="text-warning">
                           Modal: <strong>{formatIDR(lineBuy)}</strong>
                         </span>
                       )}
                       {items.length > 1 && (
-                        <Button variant="unstyled"
-                          type="button"
-                          onClick={() => handleRemoveRow(it.rowId)}
-                          className="p-1 text-ink-subtle hover:text-rose-600 rounded-lg hover:bg-rose-50 cursor-pointer"
-                          title="Hapus baris item"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </Button>
+                        <ActionButton label="Hapus baris item" icon={<Trash2 />} tone="danger" onClick={() => handleRemoveRow(it.rowId)} />
                       )}
                     </div>
                   </div>
@@ -1195,7 +1182,7 @@ export default function QuickPoModal({
                           handleUpdateRow(it.rowId, "name", e.target.value)
                         }
                         placeholder="Deskripsi item sesuai PO..."
-                        className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white"
+                        className="w-full px-3 py-1.5 text-xs border border-line-strong rounded-lg bg-surface"
                       />
                     </div>
 
@@ -1211,7 +1198,7 @@ export default function QuickPoModal({
                             handleUpdateRow(it.rowId, "mmNumber", e.target.value)
                           }
                           placeholder="MM SAP"
-                          className="w-full px-2.5 py-1.5 text-xs font-mono border border-slate-300 rounded-lg bg-white"
+                          className="w-full px-2.5 py-1.5 text-xs font-mono border border-line-strong rounded-lg bg-surface"
                         />
                       </div>
                     )}
@@ -1239,7 +1226,7 @@ export default function QuickPoModal({
                               Math.max(0, Number(e.target.value))
                             )
                           }
-                          className="w-16 px-2 py-1.5 text-xs font-mono border border-slate-300 rounded-lg bg-white"
+                          className="w-16 px-2 py-1.5 text-xs font-mono border border-line-strong rounded-lg bg-surface"
                         />
                         <Input unstyled
                           type="text"
@@ -1252,7 +1239,7 @@ export default function QuickPoModal({
                               e.target.value.toUpperCase()
                             )
                           }
-                          className="w-full px-2 py-1.5 text-xs border border-slate-300 rounded-lg bg-white"
+                          className="w-full px-2 py-1.5 text-xs border border-line-strong rounded-lg bg-surface"
                         />
                       </div>
                     </div>
@@ -1272,7 +1259,7 @@ export default function QuickPoModal({
                         onChange={(val) =>
                           handleUpdateRow(it.rowId, "poUnitPrice", val)
                         }
-                        className="w-full px-3 py-1.5 text-xs font-mono border border-slate-300 rounded-lg bg-white"
+                        className="w-full px-3 py-1.5 text-xs font-mono border border-line-strong rounded-lg bg-surface"
                       />
                     </div>
                   </div>
@@ -1306,7 +1293,7 @@ export default function QuickPoModal({
                           type="text"
                           disabled
                           value={formatIDR(lineBuy)}
-                          className="w-full px-3 py-2 text-xs font-mono font-bold bg-amber-50 text-amber-900 border border-amber-200 rounded-xl cursor-not-allowed"
+                          className="w-full px-3 py-2 text-xs font-mono font-bold bg-warning-soft text-warning border border-warning/30 rounded-xl cursor-not-allowed"
                         />
                       ) : (
                         <CurrencyInput
@@ -1314,7 +1301,7 @@ export default function QuickPoModal({
                           onChange={(val) =>
                             handleUpdateRow(it.rowId, "buyUnitPrice", val)
                           }
-                          className="w-full px-3 py-1.5 text-xs font-mono border border-slate-300 rounded-xl bg-white"
+                          className="w-full px-3 py-1.5 text-xs font-mono border border-line-strong rounded-xl bg-surface"
                         />
                       )}
                     </div>
@@ -1331,7 +1318,7 @@ export default function QuickPoModal({
         </div>
 
         {/* Live Tax & Margin Preview */}
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 p-3.5 rounded-xl bg-slate-900 text-white text-xs">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 p-3.5 rounded-xl bg-ink text-white text-xs">
           <div>
             <div className="text-[10px] text-ink-subtle">DPP (11/12)</div>
             <div className="font-mono font-bold mt-0.5">
@@ -1340,7 +1327,7 @@ export default function QuickPoModal({
           </div>
           <div>
             <div className="text-[10px] text-ink-subtle">PPN 12%</div>
-            <div className="font-mono font-bold text-blue-300 mt-0.5">
+            <div className="font-mono font-bold text-on-accent mt-0.5">
               {formatIDR(totals.ppn)}
             </div>
           </div>
@@ -1354,7 +1341,7 @@ export default function QuickPoModal({
             <div className="text-[10px] text-ink-subtle">
               Fee {companyConfig.platformFeeLabel || "Platform"}
             </div>
-            <div className="font-mono font-bold text-amber-300 mt-0.5">
+            <div className="font-mono font-bold text-on-accent mt-0.5">
               {formatIDR(totals.platformFee)}
             </div>
           </div>
@@ -1362,7 +1349,7 @@ export default function QuickPoModal({
             <div className="text-[10px] text-ink-subtle">
               Est. Margin Bersih (Non-PPN)
             </div>
-            <div className="font-mono font-extrabold text-emerald-300 mt-0.5">
+            <div className="font-mono font-extrabold text-on-accent mt-0.5">
               {formatIDR(totals.netMargin)}
             </div>
           </div>

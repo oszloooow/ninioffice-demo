@@ -1,5 +1,6 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
 import { Button } from "@/ui/niniworks/button";
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
@@ -100,7 +101,7 @@ export default function MobileBottomNav() {
                 {item.shortLabel || item.label.split(" ")[0]}
               </span>
               {badgeCount > 0 && (
-                <span className="absolute top-1 right-2.5 min-w-4 h-4 px-1 rounded-full bg-rose-600 text-white text-[9px] flex items-center justify-center font-extrabold">
+                <span className="absolute top-1 right-2.5 min-w-4 h-4 px-1 rounded-full bg-danger text-white text-[9px] flex items-center justify-center font-extrabold">
                   {badgeCount > 99 ? "99+" : badgeCount}
                 </span>
               )}
@@ -123,13 +124,13 @@ export default function MobileBottomNav() {
             className={`relative flex flex-col items-center justify-center px-2.5 py-1.5 rounded-xl text-[10px] font-bold transition flex-1 max-w-[78px] cursor-pointer ${
               isMoreActive || moreOpen
                 ? "font-extrabold shadow-2xs"
-                : "text-ink-muted dark:text-ink-subtle"
+                : "text-ink-muted"
             }`}
           >
             <MoreHorizontal className="w-5 h-5 mb-0.5" />
             <span className="truncate">Lainnya</span>
             {moreBadgeTotal > 0 && (
-              <span className="absolute top-1 right-2.5 min-w-4 h-4 px-1 rounded-full bg-rose-600 text-white text-[9px] flex items-center justify-center font-extrabold">
+              <span className="absolute top-1 right-2.5 min-w-4 h-4 px-1 rounded-full bg-danger text-white text-[9px] flex items-center justify-center font-extrabold">
                 {moreBadgeTotal > 99 ? "99+" : moreBadgeTotal}
               </span>
             )}
@@ -138,24 +139,17 @@ export default function MobileBottomNav() {
       </nav>
 
       {moreOpen && (
-        <div className="md:hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex flex-col justify-end no-print">
+        <div className="md:hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-xs flex flex-col justify-end no-print">
           <div
             className="fixed inset-0"
             onClick={() => setMoreOpen(false)}
           />
-          <div className="relative bg-white dark:bg-slate-900 border-t border-line dark:border-slate-800 rounded-t-3xl p-5 pb-[max(5.5rem,calc(4.5rem+env(safe-area-inset-bottom)))] shadow-2xl max-h-[80dvh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-              <span className="text-xs font-black uppercase tracking-wider text-ink-muted dark:text-ink-subtle">
+          <div className="relative bg-surface border-t border-line rounded-t-3xl p-5 pb-[max(5.5rem,calc(4.5rem+env(safe-area-inset-bottom)))] shadow-2xl max-h-[80dvh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-3 border-b border-line">
+              <span className="text-xs font-black uppercase tracking-wider text-ink-muted">
                 Menu Lainnya
               </span>
-              <Button variant="unstyled"
-                type="button"
-                onClick={() => setMoreOpen(false)}
-                aria-label="Tutup menu lainnya"
-                className="p-1.5 rounded-lg text-ink-muted hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </Button>
+              <ActionButton label="Tutup menu lainnya" icon={<X />} tone="neutral" onClick={() => setMoreOpen(false)} />
             </div>
 
             <div className="space-y-4 mt-4">
@@ -182,13 +176,13 @@ export default function MobileBottomNav() {
                             className={`flex items-center gap-2.5 p-3 rounded-xl border text-xs font-semibold transition ${
                               active
                                 ? "bg-accent-soft border-accent/30 text-accent-strong font-bold"
-                                : "bg-canvas/70 dark:bg-slate-800/60 border-line dark:border-slate-700 text-slate-700 dark:text-slate-200"
+                                : "bg-canvas/70 border-line text-ink-muted"
                             }`}
                           >
                             <Icon className="w-4 h-4 shrink-0" />
                             <span className="truncate flex-1">{item.label}</span>
                             {badgeCount > 0 && (
-                              <span className="px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold leading-none">
+                              <span className="px-1.5 py-0.5 rounded-full bg-danger text-white text-[10px] font-extrabold leading-none">
                                 {badgeCount > 99 ? "99+" : badgeCount}
                               </span>
                             )}

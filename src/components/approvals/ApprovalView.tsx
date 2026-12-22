@@ -1,6 +1,8 @@
 "use client";
 
-import { Input } from "@/ui/niniworks/form";
+import { ActionButton, Badge, Card, FilterChips, StatCard } from "@/ui/niniworks";
+import { Select } from "@/ui/niniworks/form";
+import { Input, SearchInput } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -1151,11 +1153,10 @@ export default function ApprovalView({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <Button variant="unstyled"
+          <Button variant="secondary" size="sm"
             type="button"
             onClick={() => void refreshData()}
             disabled={refreshing}
-            className="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-canvas text-slate-700 font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             <RefreshCw
               className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`}
@@ -1163,23 +1164,21 @@ export default function ApprovalView({
             <span>Refresh</span>
           </Button>
 
-          <Button variant="unstyled"
+          <Button variant="secondary" size="sm"
             type="button"
             onClick={handleExportCsv}
-            className="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer shadow-xs transition"
           >
             <Download className="w-4 h-4" />
             <span>Export Excel</span>
           </Button>
 
           {canCreate && (
-            <Button variant="unstyled"
+            <Button variant="primary" size="sm"
               type="button"
               onClick={() => {
                 setFormError(null);
                 setShowNewForm((v) => !v);
               }}
-              className="px-4 py-2 rounded-xl bg-accent-strong hover:bg-accent-strong-hover text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer shadow-xs"
             >
               <FilePlus2 className="w-4 h-4" />
               <span>{showNewForm ? "Tutup Form" : "+ Buat Pengajuan"}</span>
@@ -1189,15 +1188,15 @@ export default function ApprovalView({
       </div>
 
       {globalError && (
-        <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center justify-between gap-2">
+        <div className="p-3 rounded-xl bg-danger-soft border border-danger/30 text-danger text-xs flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+            <AlertCircle className="w-4 h-4 text-danger shrink-0" />
             <span>{globalError}</span>
           </div>
           <Button variant="unstyled"
             type="button"
             onClick={() => setGlobalError(null)}
-            className="p-1 rounded hover:bg-rose-100 cursor-pointer"
+            className="p-1 rounded hover:bg-danger-soft cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
           </Button>
@@ -1206,71 +1205,36 @@ export default function ApprovalView({
 
       {/* Summary Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="bg-white border border-line rounded-xl p-3 flex items-center justify-between">
-          <div>
-            <div className="text-[10px] font-bold text-ink-subtle uppercase">
-              Menunggu
-            </div>
-            <div className="text-lg font-extrabold text-amber-600">
-              {counts.pending}
-            </div>
-          </div>
-          <Clock className="w-6 h-6 text-amber-500/70" />
-        </div>
-        <div className="bg-white border border-line rounded-xl p-3 flex items-center justify-between">
-          <div>
-            <div className="text-[10px] font-bold text-ink-subtle uppercase">
-              Nominal Pending
-            </div>
-            <div className="text-base font-extrabold text-ink font-mono">
-              {formatIDR(counts.pendingAmount)}
-            </div>
-          </div>
-          <CreditCard className="w-6 h-6 text-blue-500/70" />
-        </div>
-        <div className="bg-white border border-line rounded-xl p-3 flex items-center justify-between">
-          <div>
-            <div className="text-[10px] font-bold text-ink-subtle uppercase">
-              Disetujui
-            </div>
-            <div className="text-lg font-extrabold text-emerald-600">
-              {counts.approved}
-            </div>
-          </div>
-          <CheckCircle2 className="w-6 h-6 text-emerald-500/70" />
-        </div>
-        <div className="bg-white border border-line rounded-xl p-3 flex items-center justify-between">
-          <div>
-            <div className="text-[10px] font-bold text-ink-subtle uppercase">
-              Ditolak
-            </div>
-            <div className="text-lg font-extrabold text-rose-600">
-              {counts.rejected}
-            </div>
-          </div>
-          <XCircle className="w-6 h-6 text-rose-500/70" />
-        </div>
+        <StatCard label="Menunggu" value={counts.pending} icon={<Clock />} tone="warning" />
+        <StatCard
+          label="Nominal Pending"
+          value={formatIDR(counts.pendingAmount)}
+          icon={<CreditCard />}
+          tone="info"
+        />
+        <StatCard label="Disetujui" value={counts.approved} icon={<CheckCircle2 />} tone="success" />
+        <StatCard label="Ditolak" value={counts.rejected} icon={<XCircle />} tone="danger" />
       </div>
 
       {/* Create Fund Request Form */}
       {showNewForm && canCreate && (
-        <div className="bg-white border-2 border-accent/30 rounded-2xl p-4 sm:p-5 shadow-md space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
+        <div className="bg-surface border-2 border-accent/30 rounded-2xl p-4 sm:p-5 shadow-md space-y-4">
+          <div className="flex items-center justify-between border-b border-line pb-2.5">
             <h2 className="text-sm font-bold text-ink">
               Form Pengajuan Dana &amp; Rekening Transfer
             </h2>
             <Button variant="unstyled"
               type="button"
               onClick={() => setShowNewForm(false)}
-              className="text-ink-subtle hover:text-slate-700 cursor-pointer"
+              className="text-ink-subtle hover:text-ink-muted cursor-pointer"
             >
               <X className="w-4 h-4" />
             </Button>
           </div>
 
           {formError && (
-            <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2">
-              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+            <div className="p-3 rounded-xl bg-danger-soft border border-danger/30 text-danger text-xs flex items-start gap-2">
+              <AlertCircle className="w-4 h-4 text-danger shrink-0 mt-0.5" />
               <span>{formError}</span>
             </div>
           )}
@@ -1281,7 +1245,7 @@ export default function ApprovalView({
                 <label className="text-[11px] font-bold text-ink-muted mb-1">
                   Keperluan Pengajuan
                 </label>
-                <select
+                <Select wrapperClassName="w-full"
                   value={category}
                   onChange={(e) => {
                     const nextCat = e.target.value;
@@ -1291,14 +1255,13 @@ export default function ApprovalView({
                     setItemBreakdowns([]);
                     setFormError(null);
                   }}
-                  className="w-full h-10 px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white font-bold"
                 >
                   {Object.entries(CATEGORY_MAP).map(([k, v]) => (
                     <option key={k} value={k}>
                       {v.label}
                     </option>
                   ))}
-                </select>
+                </Select>
               </div>
 
               <div className="flex flex-col justify-end">
@@ -1307,14 +1270,13 @@ export default function ApprovalView({
                     <label className="text-[11px] font-bold text-ink-muted mb-1">
                       Jenis Setoran Pajak
                     </label>
-                    <select
+                    <Select wrapperClassName="w-full"
                       value={taxPaymentType}
                       onChange={(e) =>
                         setTaxPaymentType(
                           e.target.value as "PPN_MASA_2400" | "PAJAK_LAIN_5180"
                         )
                       }
-                      className="w-full h-10 px-3 py-2 text-xs border border-blue-400 rounded-lg bg-accent-soft/50 font-bold text-blue-900"
                     >
                       <option value="PPN_MASA_2400">
                         Pelunasan PPN Masa (Akun 2400)
@@ -1322,14 +1284,14 @@ export default function ApprovalView({
                       <option value="PAJAK_LAIN_5180">
                         Beban Pajak Lainnya / PPh (Akun 5180)
                       </option>
-                    </select>
+                    </Select>
                   </>
                 ) : category === "BIAYA_KIRIM_PROYEK" ? (
                   <>
                     <label className="text-[11px] font-bold text-ink-muted mb-1">
                       Pengiriman Proyek
                     </label>
-                    <div className="w-full h-10 px-3 py-2 text-xs border border-blue-300 rounded-lg bg-accent-soft/60 font-semibold text-blue-900 flex items-center justify-between">
+                    <div className="w-full h-10 px-3 py-2 text-xs border border-info/30 rounded-lg bg-accent-soft/60 font-semibold text-info flex items-center justify-between">
                       <span>Pilih barang di daftar bawah</span>
                       <Truck className="w-4 h-4 text-accent-strong shrink-0" />
                     </div>
@@ -1372,7 +1334,7 @@ export default function ApprovalView({
                   required
                   value={formDate}
                   onChange={(e) => setFormDate(e.target.value)}
-                  className="w-full h-10 px-3 py-2 text-xs border border-slate-300 rounded-lg"
+                  className="w-full h-10 px-3 py-2 text-xs border border-line-strong rounded-lg"
                 />
               </div>
             </div>
@@ -1388,12 +1350,12 @@ export default function ApprovalView({
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Contoh: Pembelian Material PO / Ongkos Kirim / Bayar Pajak"
-                  className="w-full h-10 px-3 py-2 text-xs border border-slate-300 rounded-lg font-semibold"
+                  className="w-full h-10 px-3 py-2 text-xs border border-line-strong rounded-lg font-semibold"
                 />
               </div>
 
               <div className="flex flex-col justify-end">
-                <label className="flex items-center justify-between text-[11px] font-bold text-blue-900 mb-1">
+                <label className="flex items-center justify-between text-[11px] font-bold text-info mb-1">
                   <span>Total Pengajuan (Rp)</span>
                   {category === "PEMBELIAN_PO_PROJECT" &&
                     itemBreakdowns.length > 0 && (
@@ -1424,7 +1386,7 @@ export default function ApprovalView({
                     }
                     placeholder="0"
                     badgeLabel="Proporsional"
-                    inputClassName="h-9 font-extrabold text-blue-950"
+                    inputClassName="h-9 font-extrabold text-info"
                   />
                 ) : (
                   <CurrencyInput
@@ -1432,24 +1394,24 @@ export default function ApprovalView({
                     value={amount}
                     onChange={(val) => setAmount(val > 0 ? String(val) : "")}
                     placeholder="0"
-                    className="w-full h-10 px-3 py-2 text-xs border border-blue-400 rounded-lg bg-accent-soft/50 font-extrabold text-blue-950"
+                    className="w-full h-10 px-3 py-2 text-xs border border-info rounded-lg bg-accent-soft/50 font-extrabold text-info"
                   />
                 )}
               </div>
             </div>
 
             {category === "PEMBELIAN_PO_PROJECT" && (
-              <div className="bg-amber-50/80 border border-amber-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                <label className="flex items-center gap-2 cursor-pointer select-none text-xs font-bold text-amber-900">
+              <div className="bg-warning-soft/80 border border-warning/30 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <label className="flex items-center gap-2 cursor-pointer select-none text-xs font-bold text-warning">
                   <input
                     type="checkbox"
                     checked={isDp}
                     onChange={(e) => setIsDp(e.target.checked)}
-                    className="w-4 h-4 text-amber-600 rounded border-amber-300 cursor-pointer"
+                    className="w-4 h-4 text-warning rounded border-warning/30 cursor-pointer"
                   />
                   <span>Tandai sebagai Uang Muka / DP Supplier</span>
                 </label>
-                <span className="text-[11px] text-amber-700">
+                <span className="text-[11px] text-warning">
                   {isDp
                     ? "Jurnal mencatat DP (Debit 1114) dan item tetap terbuka untuk 1x pengajuan pelunasan sisa."
                     : "Centang hanya jika pembayaran ini masih tahap uang muka / DP."}
@@ -1463,7 +1425,7 @@ export default function ApprovalView({
                 <div className="p-4 rounded-xl bg-accent-soft/50 border border-accent/30 space-y-3">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
-                      <div className="text-[11px] font-extrabold uppercase text-indigo-900">
+                      <div className="text-[11px] font-extrabold uppercase text-info">
                         Rincian Item PO ({itemBreakdowns.length} Barang)
                       </div>
                       <p className="text-[11px] text-ink-muted mt-0.5">
@@ -1471,21 +1433,21 @@ export default function ApprovalView({
                         sebagai referensi dan tidak dapat dipilih ulang.
                       </p>
                     </div>
-                    <div className="bg-white border border-accent/30 px-3 py-1.5 rounded-xl text-right">
+                    <div className="bg-surface border border-accent/30 px-3 py-1.5 rounded-xl text-right">
                       <span className="text-[10px] text-ink-muted block uppercase font-bold">
                         Item Terpilih
                       </span>
-                      <span className="text-xs font-mono font-extrabold text-indigo-900">
+                      <span className="text-xs font-mono font-extrabold text-info">
                         {breakdownTotals.selectedCount} dari{" "}
                         {breakdownTotals.totalCount} item
                       </span>
                     </div>
                   </div>
 
-                  <div className="overflow-x-auto bg-white rounded-xl border border-accent/30">
+                  <div className="overflow-x-auto bg-surface rounded-xl border border-accent/30">
                     <table className="w-full text-[11px]">
                       <thead>
-                        <tr className="bg-indigo-100/70 text-indigo-950 border-b border-accent/30">
+                        <tr className="bg-info-soft/70 text-info border-b border-accent/30">
                           <th className="py-2 px-2 text-center font-bold">
                             Pilih
                           </th>
@@ -1501,15 +1463,15 @@ export default function ApprovalView({
                           <th className="py-2 px-2.5 text-right font-bold">
                             Kontrak PO
                           </th>
-                          <th className="py-2 px-2.5 text-right font-bold bg-amber-50 text-amber-900">
+                          <th className="py-2 px-2.5 text-right font-bold bg-warning-soft text-warning">
                             Harga Beli Satuan
                           </th>
-                          <th className="py-2 px-2.5 text-right font-bold bg-amber-100/60 text-amber-950">
+                          <th className="py-2 px-2.5 text-right font-bold bg-warning-soft/60 text-warning">
                             Harga Beli Total
                           </th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100">
+                      <tbody className="divide-y divide-line">
                         {itemBreakdowns.map((b, idx) => {
                           const locked = Boolean(b.isLocked);
                           const checked = !locked && b.selected !== false;
@@ -1518,7 +1480,7 @@ export default function ApprovalView({
                               key={b.projectCode}
                               className={
                                 locked
-                                  ? "bg-slate-100/80 text-ink-muted border-l-4 border-l-amber-500"
+                                  ? "bg-soft/80 text-ink-muted border-l-4 border-l-amber-500"
                                   : checked
                                     ? "hover:bg-canvas"
                                     : "opacity-50 bg-canvas"
@@ -1530,7 +1492,7 @@ export default function ApprovalView({
                                     title={b.lockReason || "Item terkunci"}
                                     className="inline-flex items-center justify-center cursor-not-allowed"
                                   >
-                                    <Lock className="w-3.5 h-3.5 text-amber-600" />
+                                    <Lock className="w-3.5 h-3.5 text-warning" />
                                   </span>
                                 ) : (
                                   <input
@@ -1555,24 +1517,24 @@ export default function ApprovalView({
                                 </div>
                                 <div className="flex items-center gap-1.5 mt-0.5 flex-wrap">
                                   {b.poNumber && (
-                                    <span className="px-1.5 py-0.5 rounded bg-accent-soft text-blue-800 text-[10px] font-mono font-bold border border-accent/30">
+                                    <Badge tone="accent" dot={false} className="font-mono">
                                       PO {b.poNumber}
-                                    </span>
+                                    </Badge>
                                   )}
                                   {locked && (
-                                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-900 bg-amber-100 border border-amber-300 px-2 py-0.5 rounded-md">
-                                      <Lock className="w-2.5 h-2.5 text-amber-700" />
+                                    <Badge tone="warning" dot={false}>
+                                      <Lock className="w-2.5 h-2.5 text-warning" />
                                       Terkunci ({b.lockReason || "Diproses"})
-                                    </span>
+                                    </Badge>
                                   )}
                                   {!locked && b.canSettleDpBalance && (
-                                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-indigo-900 bg-indigo-100 border border-indigo-300 px-2 py-0.5 rounded-md">
+                                    <Badge tone="info" dot={false}>
                                       Pelunasan DP (Terbayar{" "}
                                       {formatIDR(
                                         b.remainingDpInfo?.dpPaidAmount ?? 0
                                       )}
                                       )
-                                    </span>
+                                    </Badge>
                                   )}
                                 </div>
                               </td>
@@ -1582,9 +1544,9 @@ export default function ApprovalView({
                               <td className="py-2 px-2.5 text-right font-mono font-bold text-ink">
                                 {formatIDR(b.poTotal)}
                               </td>
-                              <td className="py-1.5 px-2 bg-amber-50/40 text-right">
+                              <td className="py-1.5 px-2 bg-warning-soft/40 text-right">
                                 {locked ? (
-                                  <div className="px-2 py-1 text-right font-mono text-xs text-ink-subtle bg-slate-200/50 rounded border border-line select-none">
+                                  <div className="px-2 py-1 text-right font-mono text-xs text-ink-subtle bg-soft/50 rounded border border-line select-none">
                                     {b.buyUnitPrice
                                       ? formatIDR(b.buyUnitPrice)
                                       : "-"}
@@ -1601,13 +1563,13 @@ export default function ApprovalView({
                                       )
                                     }
                                     placeholder="0"
-                                    className="w-28 px-2 py-1 text-right font-mono font-extrabold text-amber-950 border border-amber-400 rounded bg-white"
+                                    className="w-28 px-2 py-1 text-right font-mono font-extrabold text-warning border border-warning rounded bg-surface"
                                   />
                                 )}
                               </td>
-                              <td className="py-1.5 px-2 bg-amber-100/40 text-right">
+                              <td className="py-1.5 px-2 bg-warning-soft/40 text-right">
                                 {locked ? (
-                                  <div className="px-2 py-1 text-right font-mono text-xs font-bold text-ink-subtle bg-slate-200/50 rounded border border-line select-none">
+                                  <div className="px-2 py-1 text-right font-mono text-xs font-bold text-ink-subtle bg-soft/50 rounded border border-line select-none">
                                     {b.buyTotal ? formatIDR(b.buyTotal) : "-"}
                                   </div>
                                 ) : (
@@ -1618,7 +1580,7 @@ export default function ApprovalView({
                                       updateBreakdownItem(idx, "buyTotal", val)
                                     }
                                     placeholder="0"
-                                    className="w-32 px-2 py-1 text-right font-mono font-extrabold text-rose-700 border border-amber-400 rounded bg-white"
+                                    className="w-32 px-2 py-1 text-right font-mono font-extrabold text-danger border border-warning rounded bg-surface"
                                   />
                                 )}
                               </td>
@@ -1627,7 +1589,7 @@ export default function ApprovalView({
                         })}
                       </tbody>
                       <tfoot>
-                        <tr className="bg-slate-100 font-extrabold text-ink border-t border-slate-300">
+                        <tr className="bg-soft font-extrabold text-ink border-t border-line-strong">
                           <td colSpan={4} className="py-2 px-2.5 text-right">
                             TOTAL ITEM TERPILIH ({breakdownTotals.selectedCount}{" "}
                             Aktif, {breakdownTotals.lockedCount} Terkunci):
@@ -1635,10 +1597,10 @@ export default function ApprovalView({
                           <td className="py-2 px-2.5 text-right font-mono text-ink">
                             {formatIDR(breakdownTotals.totalPoAmount)}
                           </td>
-                          <td className="py-2 px-2.5 text-right text-[10px] text-amber-900">
+                          <td className="py-2 px-2.5 text-right text-[10px] text-warning">
                             Total Modal Beli:
                           </td>
-                          <td className="py-2 px-2.5 text-right font-mono text-amber-950 bg-amber-100">
+                          <td className="py-2 px-2.5 text-right font-mono text-warning bg-warning-soft">
                             {formatIDR(breakdownTotals.totalBuyAmount)}
                           </td>
                         </tr>
@@ -1652,18 +1614,18 @@ export default function ApprovalView({
             {category === "BIAYA_KIRIM_PROYEK" && (
               <div className="p-4 rounded-xl bg-accent-soft/70 border border-accent/30 space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-accent/30">
-                  <span className="text-xs font-extrabold uppercase text-blue-950 flex items-center gap-1.5">
+                  <span className="text-xs font-extrabold uppercase text-info flex items-center gap-1.5">
                     <Truck className="w-4 h-4 text-accent-strong" />
                     Pengaturan Pengiriman &amp; Ekspedisi Proyek
                   </span>
-                  <div className="inline-flex rounded-xl bg-blue-100 p-1 gap-1">
+                  <div className="inline-flex rounded-xl bg-info-soft p-1 gap-1">
                     <Button variant="unstyled"
                       type="button"
                       onClick={() => setShippingStage("OUTBOUND_PLANT")}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer flex items-center gap-1 ${
                         shippingStage === "OUTBOUND_PLANT"
-                          ? "bg-blue-700 text-white"
-                          : "text-blue-900"
+                          ? "bg-info text-white"
+                          : "text-info"
                       }`}
                     >
                       <Truck className="w-3.5 h-3.5" />
@@ -1674,8 +1636,8 @@ export default function ApprovalView({
                       onClick={() => setShippingStage("INBOUND_KANTOR")}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer flex items-center gap-1 ${
                         shippingStage === "INBOUND_KANTOR"
-                          ? "bg-blue-700 text-white"
-                          : "text-blue-900"
+                          ? "bg-info text-white"
+                          : "text-info"
                       }`}
                     >
                       <Package className="w-3.5 h-3.5" />
@@ -1691,8 +1653,8 @@ export default function ApprovalView({
                       onClick={() => setShippingType("LOKAL")}
                       className={`px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer ${
                         shippingType === "LOKAL"
-                          ? "bg-amber-700 text-white"
-                          : "bg-amber-100 text-amber-900"
+                          ? "bg-warning text-white"
+                          : "bg-warning-soft text-warning"
                       }`}
                     >
                       Lokal
@@ -1702,8 +1664,8 @@ export default function ApprovalView({
                       onClick={() => setShippingType("IMPOR")}
                       className={`px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer ${
                         shippingType === "IMPOR"
-                          ? "bg-amber-700 text-white"
-                          : "bg-amber-100 text-amber-900"
+                          ? "bg-warning text-white"
+                          : "bg-warning-soft text-warning"
                       }`}
                     >
                       Kargo Impor
@@ -1713,7 +1675,7 @@ export default function ApprovalView({
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="text-[11px] font-bold text-slate-700 mb-1 block">
+                    <label className="text-[11px] font-bold text-ink-muted mb-1 block">
                       Kurir / Ekspedisi
                     </label>
                     <ShippingSelect
@@ -1726,7 +1688,7 @@ export default function ApprovalView({
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] font-bold text-slate-700 mb-1 block">
+                    <label className="text-[11px] font-bold text-ink-muted mb-1 block">
                       Nomor Resi / AWB
                     </label>
                     <Input unstyled
@@ -1734,12 +1696,12 @@ export default function ApprovalView({
                       value={shippingTrackingNum}
                       onChange={(e) => setShippingTrackingNum(e.target.value)}
                       placeholder="Cth: JNE-TRK-102938"
-                      className="w-full h-9 px-3 text-xs border border-slate-300 rounded-xl bg-white font-mono"
+                      className="w-full h-9 px-3 text-xs border border-line-strong rounded-xl bg-surface font-mono"
                     />
                   </div>
                   {shippingStage === "OUTBOUND_PLANT" ? (
                     <div>
-                      <label className="text-[11px] font-bold text-slate-700 mb-1 block">
+                      <label className="text-[11px] font-bold text-ink-muted mb-1 block">
                         Nomor Surat Jalan (SJ)
                       </label>
                       <Input unstyled
@@ -1747,12 +1709,12 @@ export default function ApprovalView({
                         value={sjNumber}
                         onChange={(e) => setSjNumber(e.target.value)}
                         placeholder="Cth: SJ-DEMO-2026-001"
-                        className="w-full h-9 px-3 text-xs border border-slate-300 rounded-xl bg-white font-mono"
+                        className="w-full h-9 px-3 text-xs border border-line-strong rounded-xl bg-surface font-mono"
                       />
                     </div>
                   ) : shippingType === "IMPOR" ? (
                     <div>
-                      <label className="text-[11px] font-bold text-slate-700 mb-1 block">
+                      <label className="text-[11px] font-bold text-ink-muted mb-1 block">
                         Marking Code / Tracking Asal
                       </label>
                       <Input unstyled
@@ -1760,7 +1722,7 @@ export default function ApprovalView({
                         value={shippingMarkingCode}
                         onChange={(e) => setShippingMarkingCode(e.target.value)}
                         placeholder="Cth: IMP-01"
-                        className="w-full h-9 px-3 text-xs border border-slate-300 rounded-xl bg-white font-mono"
+                        className="w-full h-9 px-3 text-xs border border-line-strong rounded-xl bg-surface font-mono"
                       />
                     </div>
                   ) : null}
@@ -1779,11 +1741,11 @@ export default function ApprovalView({
                         value={shippingItemSearch}
                         onChange={(e) => setShippingItemSearch(e.target.value)}
                         placeholder="Cari kode / PO / nama..."
-                        className="h-8 pl-8 pr-2.5 text-[11px] border border-slate-300 rounded-lg bg-white w-52"
+                        className="h-8 pl-8 pr-2.5 text-[11px] border border-line-strong rounded-lg bg-surface w-52"
                       />
                     </div>
                   </div>
-                  <div className="max-h-52 overflow-y-auto bg-white rounded-xl border border-line divide-y divide-slate-100">
+                  <div className="max-h-52 overflow-y-auto bg-surface rounded-xl border border-line divide-y divide-line">
                     {filteredShippingCandidates.map((p) => {
                       const checked = shippingSelectedProjects.includes(p.code);
                       return (
@@ -1804,16 +1766,16 @@ export default function ApprovalView({
                             />
                             <div className="min-w-0">
                               <div className="flex items-center gap-1.5">
-                                <span className="font-mono font-bold text-blue-800">
+                                <span className="font-mono font-bold text-info">
                                   {p.code}
                                 </span>
                                 {p.poNumber && (
-                                  <span className="text-[10px] bg-slate-100 px-1.5 py-0.5 rounded font-mono">
+                                  <span className="text-[10px] bg-soft px-1.5 py-0.5 rounded font-mono">
                                     PO {p.poNumber}
                                   </span>
                                 )}
                               </div>
-                              <div className="text-[11px] text-slate-700 truncate">
+                              <div className="text-[11px] text-ink-muted truncate">
                                 {p.name}
                               </div>
                             </div>
@@ -1829,7 +1791,7 @@ export default function ApprovalView({
                                     [p.code]: val,
                                   }))
                                 }
-                                className="w-24 px-2 py-1 text-right font-mono text-xs border border-blue-300 rounded bg-white"
+                                className="w-24 px-2 py-1 text-right font-mono text-xs border border-info/30 rounded bg-surface"
                               />
                             </div>
                           )}
@@ -1848,7 +1810,7 @@ export default function ApprovalView({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[11px] font-bold text-ink-muted mb-1">
                   Nama Supplier / Toko Penerima
                 </label>
                 <SupplierSelect
@@ -1865,10 +1827,9 @@ export default function ApprovalView({
                   <label className="text-[11px] font-bold text-ink-muted mb-1 block">
                     Nama Bank (Prefill Perusahaan)
                   </label>
-                  <select
+                  <Select wrapperClassName="w-full"
                     value={targetBankName}
                     onChange={(e) => handleBankSelectChange(e.target.value)}
-                    className="w-full h-9 px-3 text-xs border border-slate-300 rounded-xl bg-white font-semibold"
                   >
                     <option value="">-- Pilih Bank --</option>
                     {companyProfile.bankName &&
@@ -1886,7 +1847,7 @@ export default function ApprovalView({
                         {b.name} {b.code ? `(${b.code})` : ""}
                       </option>
                     ))}
-                  </select>
+                  </Select>
                 </div>
                 <div>
                   <label className="text-[11px] font-bold text-ink-muted mb-1 block">
@@ -1897,7 +1858,7 @@ export default function ApprovalView({
                     value={targetAccountNumber}
                     onChange={(e) => setTargetAccountNumber(e.target.value)}
                     placeholder="Nomor rekening..."
-                    className="w-full h-9 px-3 text-xs border border-slate-300 rounded-xl bg-white font-mono font-bold"
+                    className="w-full h-9 px-3 text-xs border border-line-strong rounded-xl bg-surface font-mono font-bold"
                   />
                 </div>
                 <div>
@@ -1909,7 +1870,7 @@ export default function ApprovalView({
                     value={targetAccountHolder}
                     onChange={(e) => setTargetAccountHolder(e.target.value)}
                     placeholder="Pemilik rekening..."
-                    className="w-full h-9 px-3 text-xs border border-slate-300 rounded-xl bg-white font-semibold"
+                    className="w-full h-9 px-3 text-xs border border-line-strong rounded-xl bg-surface font-semibold"
                   />
                 </div>
               </div>
@@ -1920,7 +1881,7 @@ export default function ApprovalView({
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Catatan tambahan (opsional)..."
-                  className="flex-1 h-9 px-3 text-xs border border-slate-300 rounded-xl bg-white"
+                  className="flex-1 h-9 px-3 text-xs border border-line-strong rounded-xl bg-surface"
                 />
                 <div className="w-full sm:w-80 shrink-0">
                   <AttachmentDropzone
@@ -1941,17 +1902,15 @@ export default function ApprovalView({
             </div>
 
             <div className="flex justify-end gap-2">
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={() => setShowNewForm(false)}
-                className="px-4 py-2 border border-slate-300 rounded-xl text-ink-muted font-semibold cursor-pointer"
               >
                 Batal
               </Button>
-              <Button variant="unstyled"
+              <Button variant="primary" size="sm"
                 type="submit"
                 disabled={submitting}
-                className="px-5 py-2 bg-accent-strong hover:bg-accent-strong-hover text-white font-bold rounded-xl inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 {submitting ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1966,42 +1925,26 @@ export default function ApprovalView({
       )}
 
       {/* Tabs & Search */}
-      <div className="bg-white border border-line rounded-2xl p-4 shadow-xs space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
-          <div className="inline-flex flex-wrap gap-1.5 bg-slate-100 p-1 rounded-xl">
-            {(
-              [
-                { key: "pending", label: `Menunggu (${counts.pending})` },
-                { key: "approved", label: `Disetujui (${counts.approved})` },
-                { key: "rejected", label: `Ditolak (${counts.rejected})` },
-                { key: "ALL", label: `Semua (${counts.all})` },
-              ] as const
-            ).map((t) => (
-              <Button variant="unstyled"
-                key={t.key}
-                type="button"
-                onClick={() => setActiveTab(t.key)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                  activeTab === t.key
-                    ? "bg-white text-ink shadow-xs"
-                    : "text-ink-muted hover:text-ink"
-                }`}
-              >
-                {t.label}
-              </Button>
-            ))}
-          </div>
+      <Card className="space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line pb-3">
+          <FilterChips
+            label="Status pengajuan"
+            value={activeTab}
+            onChange={setActiveTab}
+            options={[
+              { value: "pending", label: `Menunggu (${counts.pending})` },
+              { value: "approved", label: `Disetujui (${counts.approved})` },
+              { value: "rejected", label: `Ditolak (${counts.rejected})` },
+              { value: "ALL", label: `Semua (${counts.all})` },
+            ]}
+          />
 
-          <div className="relative">
-            <Search className="w-3.5 h-3.5 text-ink-subtle absolute left-3 top-2.5" />
-            <Input unstyled
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Cari ID, judul, PO, kode proyek..."
-              className="h-9 pl-8 pr-3 text-xs border border-slate-300 rounded-xl bg-white w-full sm:w-64"
-            />
-          </div>
+          <SearchInput
+            value={searchQuery}
+            onChange={setSearchQuery}
+            placeholder="Cari ID, judul, PO, kode proyek..."
+            className="w-full sm:w-72"
+          />
         </div>
 
         {filteredApprovals.length === 0 ? (
@@ -2015,8 +1958,8 @@ export default function ApprovalView({
                 key={req.id}
                 className={`p-3.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
                   req.status === "pending"
-                    ? "border-amber-200 bg-amber-50/30"
-                    : "border-line bg-white"
+                    ? "border-warning/30 bg-warning-soft/30"
+                    : "border-line bg-surface"
                 }`}
               >
                 <div className="space-y-1 text-xs min-w-0">
@@ -2024,10 +1967,10 @@ export default function ApprovalView({
                     <span
                       className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                         req.status === "approved"
-                          ? "bg-emerald-100 text-emerald-800"
+                          ? "bg-success-soft text-success"
                           : req.status === "rejected"
-                            ? "bg-rose-100 text-rose-800"
-                            : "bg-amber-100 text-amber-800"
+                            ? "bg-danger-soft text-danger"
+                            : "bg-warning-soft text-warning"
                       }`}
                     >
                       {req.status === "approved"
@@ -2037,9 +1980,9 @@ export default function ApprovalView({
                           : "MENUNGGU"}
                     </span>
                     {req.isDp && (
-                      <span className="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 font-mono font-bold text-[10px]">
+                      <Badge tone="info" dot={false} className="font-mono">
                         DP
-                      </span>
+                      </Badge>
                     )}
                     {req.projectCode && (
                       <span className="px-2 py-0.5 rounded bg-accent-strong text-white font-mono font-bold text-[10px]">
@@ -2061,14 +2004,14 @@ export default function ApprovalView({
                       Jurnal: D {req.debitAccount} / K {req.creditAccount}
                     </span>
                     {req.journalTxId && (
-                      <span className="font-mono font-bold text-emerald-700">
+                      <span className="font-mono font-bold text-success">
                         ({req.journalTxId})
                       </span>
                     )}
                   </div>
 
                   {(req.targetBankName || req.targetAccountNumber) && (
-                    <div className="text-[11px] text-slate-700 font-mono bg-white px-2 py-0.5 rounded border border-line inline-block">
+                    <div className="text-[11px] text-ink-muted font-mono bg-surface px-2 py-0.5 rounded border border-line inline-block">
                       Transfer: <b>{req.targetBankName}</b>{" "}
                       {req.targetAccountNumber}{" "}
                       {req.targetAccountHolder
@@ -2082,7 +2025,7 @@ export default function ApprovalView({
                       {req.itemBreakdowns.map((b, idx) => (
                         <span
                           key={`${b.projectCode}-${idx}`}
-                          className="px-2 py-0.5 rounded bg-canvas border border-line text-[10px] font-mono text-slate-700"
+                          className="px-2 py-0.5 rounded bg-canvas border border-line text-[10px] font-mono text-ink-muted"
                         >
                           <b>{b.projectCode || "-"}</b>:{" "}
                           {b.buyTotal > 0
@@ -2101,7 +2044,7 @@ export default function ApprovalView({
                         isSafeAssetUrl(req.requestAttachmentUrl, {
                           allowPdfDataUri: true,
                         }) && (
-                          <Button variant="unstyled"
+                          <Button variant="soft" size="sm"
                             type="button"
                             onClick={() =>
                               setActivePreviewDoc({
@@ -2109,7 +2052,6 @@ export default function ApprovalView({
                                 name: req.requestAttachmentName || "Bukti-Nota",
                               })
                             }
-                            className="px-2 py-0.5 rounded bg-accent-soft border border-accent/30 text-accent-strong text-[10px] font-bold inline-flex items-center gap-1 cursor-pointer hover:bg-blue-100"
                           >
                             <Paperclip className="w-3 h-3" />
                             <span>
@@ -2121,7 +2063,7 @@ export default function ApprovalView({
                         isSafeAssetUrl(req.transferProofUrl, {
                           allowPdfDataUri: true,
                         }) && (
-                          <Button variant="unstyled"
+                          <Button variant="soft" size="sm"
                             type="button"
                             onClick={() =>
                               setActivePreviewDoc({
@@ -2130,7 +2072,6 @@ export default function ApprovalView({
                                   req.transferProofName || "Bukti-Transfer",
                               })
                             }
-                            className="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold inline-flex items-center gap-1 cursor-pointer hover:bg-emerald-100"
                           >
                             <Eye className="w-3 h-3" />
                             <span>
@@ -2146,10 +2087,9 @@ export default function ApprovalView({
                   <div className="text-base font-extrabold text-ink font-mono">
                     {formatIDR(req.amount)}
                   </div>
-                  <Button variant="unstyled"
+                  <Button variant="ghost" size="sm"
                     type="button"
                     onClick={() => openDetailModal(req)}
-                    className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs inline-flex items-center gap-1 cursor-pointer"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     <span>
@@ -2159,22 +2099,14 @@ export default function ApprovalView({
                     </span>
                   </Button>
                   {canDelete && (
-                    <Button variant="unstyled"
-                      type="button"
-                      onClick={() => setDeleteTarget(req)}
-                      className="p-1.5 rounded-lg text-ink-subtle hover:text-rose-600 hover:bg-rose-50 cursor-pointer"
-                      title="Hapus Pengajuan"
-                      aria-label="Hapus Pengajuan"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </Button>
+                    <ActionButton label="Hapus Pengajuan" icon={<Trash2 />} tone="danger" onClick={() => setDeleteTarget(req)} />
                   )}
                 </div>
               </div>
             ))}
           </div>
         )}
-      </div>
+      </Card>
 
       {/* Unified Detail & Review Modal */}
       {selectedDetailItem && (
@@ -2188,34 +2120,31 @@ export default function ApprovalView({
           }}
           footer={
             <div className="flex flex-wrap items-center justify-between w-full gap-2">
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={() => {
                   setModalError(null);
                   setSelectedDetailItem(null);
                 }}
-                className="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs hover:bg-canvas cursor-pointer"
               >
                 Tutup
               </Button>
               {selectedDetailItem.status === "pending" && canDecide && (
                 <div className="flex items-center gap-2">
-                  <Button variant="unstyled"
+                  <Button variant="ghost" size="sm"
                     type="button"
                     disabled={submitting}
                     onClick={() => void submitDecision("rejected")}
-                    className="px-4 py-2 rounded-xl border border-rose-300 text-rose-700 font-bold text-xs cursor-pointer hover:bg-rose-50 disabled:opacity-50 inline-flex items-center gap-1.5"
                   >
                     {decisionAction === "rejected" && (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
                     )}
                     <span>Tolak Pengajuan</span>
                   </Button>
-                  <Button variant="unstyled"
+                  <Button variant="secondary" size="sm"
                     type="button"
                     disabled={submitting || isSelfReviewBlocked}
                     onClick={() => void submitDecision("approved")}
-                    className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs cursor-pointer shadow-xs inline-flex items-center gap-1.5 disabled:opacity-50"
                   >
                     {decisionAction === "approved" ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -2231,8 +2160,8 @@ export default function ApprovalView({
         >
           <div className="space-y-4 text-xs">
             {modalError && (
-              <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 flex items-start gap-2">
-                <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+              <div className="p-3 rounded-xl bg-danger-soft border border-danger/30 text-danger flex items-start gap-2">
+                <AlertCircle className="w-4 h-4 text-danger shrink-0 mt-0.5" />
                 <span>{modalError}</span>
               </div>
             )}
@@ -2243,10 +2172,10 @@ export default function ApprovalView({
                   <span
                     className={`px-2.5 py-1 rounded-full text-[11px] font-extrabold ${
                       selectedDetailItem.status === "approved"
-                        ? "bg-emerald-100 text-emerald-800"
+                        ? "bg-success-soft text-success"
                         : selectedDetailItem.status === "rejected"
-                          ? "bg-rose-100 text-rose-800"
-                          : "bg-amber-100 text-amber-800"
+                          ? "bg-danger-soft text-danger"
+                          : "bg-warning-soft text-warning"
                     }`}
                   >
                     {selectedDetailItem.status === "approved"
@@ -2259,9 +2188,9 @@ export default function ApprovalView({
                     {selectedDetailItem.id}
                   </span>
                   {selectedDetailItem.isDp && (
-                    <span className="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold text-[10px]">
+                    <Badge tone="info" dot={false}>
                       DP / UANG MUKA
-                    </span>
+                    </Badge>
                   )}
                 </div>
                 <div className="text-[11px] text-ink-muted mt-1">
@@ -2284,14 +2213,14 @@ export default function ApprovalView({
 
             {selectedDetailItem.projectCode && (
               <div className="p-3 rounded-xl bg-accent-soft/70 border border-accent/30 flex items-center justify-between">
-                <span className="text-[11px] font-bold text-blue-900 flex items-center gap-1.5">
+                <span className="text-[11px] font-bold text-info flex items-center gap-1.5">
                   <Building2 className="w-3.5 h-3.5 text-accent-strong" />
                   Proyek Terkait: [{selectedDetailItem.projectCode}]
                 </span>
                 {selectedDetailItem.poNumber && (
-                  <span className="px-2 py-0.5 rounded bg-blue-100 text-blue-900 font-mono font-bold text-[10px]">
+                  <Badge tone="info" dot={false} className="font-mono">
                     PO {selectedDetailItem.poNumber}
-                  </span>
+                  </Badge>
                 )}
               </div>
             )}
@@ -2299,7 +2228,7 @@ export default function ApprovalView({
             {selectedDetailItem.itemBreakdowns.length > 0 && (
               <div className="overflow-x-auto rounded-xl border border-line">
                 <table className="w-full text-left text-[11px]">
-                  <thead className="bg-slate-100 border-b border-line text-ink-muted font-bold">
+                  <thead className="bg-soft border-b border-line text-ink-muted font-bold">
                     <tr>
                       <th className="py-2 px-3">Kode / Item</th>
                       <th className="py-2 px-2 text-center">Qty</th>
@@ -2307,11 +2236,11 @@ export default function ApprovalView({
                       <th className="py-2 px-3 text-right">Total</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 bg-white">
+                  <tbody className="divide-y divide-line bg-surface">
                     {selectedDetailItem.itemBreakdowns.map((b, idx) => (
                       <tr key={`${b.projectCode}-${idx}`}>
                         <td className="py-2 px-3">
-                          <span className="font-mono font-bold text-blue-900 mr-1.5">
+                          <span className="font-mono font-bold text-info mr-1.5">
                             [{b.projectCode || "-"}]
                           </span>
                           <span>{b.itemName}</span>
@@ -2336,7 +2265,7 @@ export default function ApprovalView({
               </div>
             )}
 
-            <div className="p-3.5 rounded-xl border border-line bg-white space-y-2">
+            <div className="p-3.5 rounded-xl border border-line bg-surface space-y-2">
               <div className="text-[11px] font-extrabold uppercase text-ink-muted flex items-center gap-1.5">
                 <CreditCard className="w-3.5 h-3.5" />
                 <span>Tujuan Pembayaran &amp; Lampiran</span>
@@ -2380,12 +2309,12 @@ export default function ApprovalView({
                 isSafeAssetUrl(selectedDetailItem.requestAttachmentUrl, {
                   allowPdfDataUri: true,
                 }) && (
-                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
+                  <div className="pt-2 border-t border-line flex items-center justify-between">
                     <span className="text-[11px] text-ink-muted font-medium">
                       Lampiran Nota Pengajuan:
                     </span>
                     <div className="flex items-center gap-2">
-                      <Button variant="unstyled"
+                      <Button variant="soft" size="sm"
                         type="button"
                         onClick={() =>
                           setActivePreviewDoc({
@@ -2395,7 +2324,6 @@ export default function ApprovalView({
                               "Nota-Pengajuan",
                           })
                         }
-                        className="px-2.5 py-1 rounded-lg bg-accent-soft border border-accent/30 text-accent-strong text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>Lihat Nota</span>
@@ -2409,7 +2337,7 @@ export default function ApprovalView({
                               "Nota-Pengajuan"
                           )
                         }
-                        className="p-1 rounded-lg hover:bg-slate-100 text-ink-muted cursor-pointer"
+                        className="p-1 rounded-lg hover:bg-soft text-ink-muted cursor-pointer"
                       >
                         <Download className="w-3.5 h-3.5" />
                       </Button>
@@ -2419,14 +2347,14 @@ export default function ApprovalView({
             </div>
 
             {selectedDetailItem.status === "pending" && canDecide && (
-              <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-300 space-y-3">
-                <div className="font-extrabold text-xs text-emerald-950 flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-emerald-600" />
+              <div className="p-4 rounded-xl bg-success-soft/70 border border-success/30 space-y-3">
+                <div className="font-extrabold text-xs text-success flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-success" />
                   <span>Review &amp; Posting Jurnal (APR-{selectedDetailItem.id})</span>
                 </div>
 
                 {isSelfReviewBlocked && (
-                  <div className="p-2.5 rounded-lg bg-amber-100 border border-amber-300 text-amber-900 text-[11px]">
+                  <div className="p-2.5 rounded-lg bg-warning-soft border border-warning/30 text-warning text-[11px]">
                     Pemisahan tugas (Segregation of Duties): Pengaju tidak dapat
                     menyetujui pengajuannya sendiri kecuali Superadmin.
                   </div>
@@ -2434,13 +2362,12 @@ export default function ApprovalView({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="sm:col-span-2">
-                    <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                    <label className="block text-[11px] font-bold text-ink-muted mb-1">
                       Rekening Bank Sumber Pembayaran
                     </label>
-                    <select
+                    <Select wrapperClassName="w-full"
                       value={revCredit}
                       onChange={(e) => setRevCredit(e.target.value)}
-                      className="w-full h-9 px-2.5 text-xs font-semibold border border-slate-300 rounded-xl bg-white"
                     >
                       {(cashBankAccounts.length > 0
                         ? cashBankAccounts
@@ -2450,7 +2377,7 @@ export default function ApprovalView({
                           {a.code} — {a.name}
                         </option>
                       ))}
-                    </select>
+                    </Select>
                     <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
                       <span className="text-ink-muted">
                         Pos Jurnal Otomatis:{" "}
@@ -2462,10 +2389,9 @@ export default function ApprovalView({
                         </strong>
                       </span>
                       {(isSuperOrDev || hasPermission("journal.create")) && (
-                        <Button variant="unstyled"
+                        <Button variant="ghost" size="sm"
                           type="button"
                           onClick={() => setShowAdvancedCoa((prev) => !prev)}
-                          className="text-[11px] font-bold text-accent-strong hover:underline cursor-pointer"
                         >
                           {showAdvancedCoa
                             ? "Sembunyikan Override COA"
@@ -2478,47 +2404,45 @@ export default function ApprovalView({
                   {showAdvancedCoa && (
                     <>
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                        <label className="block text-[11px] font-bold text-ink-muted mb-1">
                           Akun Debit (Aset / Beban)
                         </label>
                         {isPurchaseCategory(selectedDetailItem.category) ? (
-                          <div className="h-9 px-3 flex items-center rounded-xl border border-slate-300 bg-slate-100 text-slate-700 font-mono font-bold">
+                          <div className="h-9 px-3 flex items-center rounded-xl border border-line-strong bg-soft text-ink-muted font-mono font-bold">
                             1114 — Piutang dalam Barang (Terkunci, Non-HPP)
                           </div>
                         ) : (
-                          <select
+                          <Select wrapperClassName="w-full"
                             value={revDebit}
                             onChange={(e) => setRevDebit(e.target.value)}
-                            className="w-full h-9 px-2.5 text-xs border border-slate-300 rounded-xl bg-white"
                           >
                             {postableAccounts.map((a) => (
                               <option key={a.code} value={a.code}>
                                 {a.code} — {a.name}
                               </option>
                             ))}
-                          </select>
+                          </Select>
                         )}
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                        <label className="block text-[11px] font-bold text-ink-muted mb-1">
                           Override Akun Kredit (Semua COA)
                         </label>
-                        <select
+                        <Select wrapperClassName="w-full"
                           value={revCredit}
                           onChange={(e) => setRevCredit(e.target.value)}
-                          className="w-full h-9 px-2.5 text-xs border border-slate-300 rounded-xl bg-white"
                         >
                           {postableAccounts.map((a) => (
                             <option key={a.code} value={a.code}>
                               {a.code} — {a.name}
                             </option>
                           ))}
-                        </select>
+                        </Select>
                       </div>
                     </>
                   )}
                   <div className="sm:col-span-2">
-                    <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                    <label className="block text-[11px] font-bold text-ink-muted mb-1">
                       Catatan Persetujuan / Penolakan
                     </label>
                     <Input unstyled
@@ -2526,12 +2450,12 @@ export default function ApprovalView({
                       value={revNotes}
                       onChange={(e) => setRevNotes(e.target.value)}
                       placeholder="Catatan review..."
-                      className="w-full h-9 px-3 text-xs border border-slate-300 rounded-xl bg-white"
+                      className="w-full h-9 px-3 text-xs border border-line-strong rounded-xl bg-surface"
                     />
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-emerald-200/80">
+                <div className="pt-2 border-t border-success/80">
                   <AttachmentDropzone
                     label="Lampiran Bukti Transfer Bank (Opsional, Bisa Ctrl+V)"
                     category="APPROVAL_PROOF"
@@ -2550,9 +2474,9 @@ export default function ApprovalView({
             )}
 
             {selectedDetailItem.status !== "pending" && (
-              <div className="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/40 space-y-2">
-                <div className="text-[11px] font-extrabold uppercase text-emerald-900 flex items-center gap-1.5">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
+              <div className="p-3.5 rounded-xl border border-success/30 bg-success-soft/40 space-y-2">
+                <div className="text-[11px] font-extrabold uppercase text-success flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-success" />
                   <span>Informasi Review &amp; Jurnal</span>
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-[11px]">
@@ -2587,13 +2511,13 @@ export default function ApprovalView({
                     <span className="text-ink-subtle block text-[10px]">
                       No Jurnal
                     </span>
-                    <span className="font-mono font-bold text-emerald-800">
+                    <span className="font-mono font-bold text-success">
                       {selectedDetailItem.journalTxId || "-"}
                     </span>
                   </div>
                 </div>
                 {selectedDetailItem.reviewNotes && (
-                  <p className="text-slate-700 italic pt-1 border-t border-emerald-200/60">
+                  <p className="text-ink-muted italic pt-1 border-t border-success/60">
                     {selectedDetailItem.reviewNotes}
                   </p>
                 )}

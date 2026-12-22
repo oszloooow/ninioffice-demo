@@ -191,7 +191,7 @@ export default function QuickShipModal({
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         {error && (
-          <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-start gap-2">
+          <div className="p-3 rounded-xl bg-danger-soft border border-danger/30 text-danger text-xs flex items-start gap-2">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{error}</span>
           </div>
@@ -207,8 +207,8 @@ export default function QuickShipModal({
               onClick={() => setPurchaseOrigin("LOKAL")}
               className={`px-3 py-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
                 purchaseOrigin === "LOKAL"
-                  ? "bg-accent-strong text-white border-blue-600"
-                  : "bg-white text-slate-700 border-slate-300 hover:bg-canvas"
+                  ? "bg-accent-strong text-white border-info"
+                  : "bg-surface text-ink-muted border-line-strong hover:bg-canvas"
               }`}
             >
               <Truck className="w-3.5 h-3.5" />
@@ -219,8 +219,8 @@ export default function QuickShipModal({
               onClick={() => setPurchaseOrigin("IMPOR")}
               className={`px-3 py-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
                 purchaseOrigin === "IMPOR"
-                  ? "bg-accent-strong text-white border-indigo-600"
-                  : "bg-white text-slate-700 border-slate-300 hover:bg-canvas"
+                  ? "bg-accent-strong text-white border-info"
+                  : "bg-surface text-ink-muted border-line-strong hover:bg-canvas"
               }`}
             >
               <Globe2 className="w-3.5 h-3.5" />
@@ -232,14 +232,14 @@ export default function QuickShipModal({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label className="block text-[11px] font-bold text-ink-muted uppercase mb-1">
-              Tgl Tiba Gudang / Kantor <span className="text-rose-500">*</span>
+              Tgl Tiba Gudang / Kantor <span className="text-danger">*</span>
             </label>
             <Input unstyled
               type="date"
               required
               value={arrivedAtOfficeDate}
               onChange={(e) => setArrivedAtOfficeDate(e.target.value)}
-              className="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white"
+              className="w-full px-3 py-2 text-xs border border-line-strong rounded-xl bg-surface"
             />
           </div>
           <div>
@@ -250,7 +250,7 @@ export default function QuickShipModal({
               type="date"
               value={sentToPlantDate}
               onChange={(e) => setSentToPlantDate(e.target.value)}
-              className="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white"
+              className="w-full px-3 py-2 text-xs border border-line-strong rounded-xl bg-surface"
             />
           </div>
         </div>
@@ -258,13 +258,12 @@ export default function QuickShipModal({
         {purchaseOrigin === "LOKAL" ? (
           <div className="space-y-3 p-3.5 rounded-xl bg-canvas border border-line">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-bold text-slate-700 uppercase">
+              <span className="text-[11px] font-bold text-ink-muted uppercase">
                 Ekspedisi &amp; Resi Pengiriman
               </span>
-              <Button variant="unstyled"
+              <Button variant="soft" size="sm"
                 type="button"
                 onClick={handleApplyInternalCourier}
-                className="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
               >
                 <PackageCheck className="w-3.5 h-3.5" />
                 <span>Kurir Internal / Antar Langsung</span>
@@ -273,7 +272,7 @@ export default function QuickShipModal({
 
             <div>
               <label className="block text-[11px] font-bold text-ink-muted mb-1">
-                Ekspedisi / Kurir <span className="text-rose-500">*</span>
+                Ekspedisi / Kurir <span className="text-danger">*</span>
               </label>
               <ShippingSelect
                 value={shippingCourier}
@@ -286,7 +285,7 @@ export default function QuickShipModal({
             <div>
               <label className="block text-[11px] font-bold text-ink-muted mb-1">
                 Nomor Resi / Referensi Kirim{" "}
-                <span className="text-rose-500">*</span>
+                <span className="text-danger">*</span>
               </label>
               <Input unstyled
                 type="text"
@@ -294,21 +293,21 @@ export default function QuickShipModal({
                 value={trackingNumber}
                 onChange={(e) => setTrackingNumber(e.target.value)}
                 placeholder="Contoh: JNE123456789 atau ANTAR-LANGSUNG-20261125"
-                className="w-full px-3 py-2 text-xs font-mono border border-slate-300 rounded-xl bg-white"
+                className="w-full px-3 py-2 text-xs font-mono border border-line-strong rounded-xl bg-surface"
               />
             </div>
           </div>
         ) : (
           <div className="space-y-3 p-3.5 rounded-xl bg-accent-soft/60 border border-accent/30">
-            <div className="text-[11px] font-bold text-indigo-800 uppercase">
+            <div className="text-[11px] font-bold text-info uppercase">
               Identitas Pengiriman Impor
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[11px] font-bold text-ink-muted mb-1">
                   Tracking Code Negara Asal{" "}
-                  <span className="text-rose-500">*</span>
+                  <span className="text-danger">*</span>
                 </label>
                 <Input unstyled
                   type="text"
@@ -316,12 +315,12 @@ export default function QuickShipModal({
                   value={originTrackingCode}
                   onChange={(e) => setOriginTrackingCode(e.target.value)}
                   placeholder="Misal: SF1234567890"
-                  className="w-full px-3 py-2 text-xs font-mono border border-slate-300 rounded-xl bg-white"
+                  className="w-full px-3 py-2 text-xs font-mono border border-line-strong rounded-xl bg-surface"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
-                  Marking Code Gudang <span className="text-rose-500">*</span>
+                <label className="block text-[11px] font-bold text-ink-muted mb-1">
+                  Marking Code Gudang <span className="text-danger">*</span>
                 </label>
                 <Input unstyled
                   type="text"
@@ -329,7 +328,7 @@ export default function QuickShipModal({
                   value={markingCode}
                   onChange={(e) => setMarkingCode(e.target.value)}
                   placeholder="Misal: DEMO-IMP-042"
-                  className="w-full px-3 py-2 text-xs font-mono border border-slate-300 rounded-xl bg-white"
+                  className="w-full px-3 py-2 text-xs font-mono border border-line-strong rounded-xl bg-surface"
                 />
               </div>
             </div>
@@ -355,7 +354,7 @@ export default function QuickShipModal({
                   value={trackingNumber}
                   onChange={(e) => setTrackingNumber(e.target.value)}
                   placeholder="Opsional"
-                  className="w-full px-3 py-2 text-xs font-mono border border-slate-300 rounded-xl bg-white"
+                  className="w-full px-3 py-2 text-xs font-mono border border-line-strong rounded-xl bg-surface"
                 />
               </div>
             </div>
@@ -368,10 +367,10 @@ export default function QuickShipModal({
               type="checkbox"
               checked={applyToSiblings}
               onChange={(e) => setApplyToSiblings(e.target.checked)}
-              className="mt-0.5 w-4 h-4 rounded border-slate-300 text-accent-strong cursor-pointer"
+              className="mt-0.5 w-4 h-4 rounded border-line-strong text-accent-strong cursor-pointer"
             />
-            <div className="text-xs text-slate-700">
-              <div className="font-bold text-blue-900">
+            <div className="text-xs text-ink-muted">
+              <div className="font-bold text-info">
                 Terapkan sekaligus ke {siblingUnshippedItems.length} item lain
                 yang belum dikirim di PO ini
               </div>
@@ -389,18 +388,16 @@ export default function QuickShipModal({
         )}
 
         <div className="flex items-center justify-end gap-2 pt-2 border-t border-line">
-          <Button variant="unstyled"
+          <Button variant="ghost" size="sm"
             type="button"
             onClick={onClose}
             disabled={submitting}
-            className="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-canvas cursor-pointer"
           >
             Batal
           </Button>
-          <Button variant="unstyled"
+          <Button variant="secondary" size="sm"
             type="submit"
             disabled={submitting}
-            className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             {submitting ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />

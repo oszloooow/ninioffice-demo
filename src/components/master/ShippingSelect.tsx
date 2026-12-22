@@ -1,5 +1,6 @@
 "use client";
 
+import { ActionButton, Badge } from "@/ui/niniworks";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -205,10 +206,10 @@ export default function ShippingSelect({
         }}
         className={`w-full min-h-[36px] px-3 py-1.5 text-xs rounded-xl border flex items-center justify-between gap-2 transition-colors select-none ${
           disabled
-            ? "bg-slate-100 text-ink-subtle border-line cursor-not-allowed"
+            ? "bg-soft text-ink-subtle border-line cursor-not-allowed"
             : isOpen
-              ? "border-cyan-500 ring-1 ring-cyan-500 bg-white cursor-pointer"
-              : "border-slate-300 hover:border-slate-400 bg-white text-ink cursor-pointer"
+              ? "border-info ring-1 ring-accent bg-surface cursor-pointer"
+              : "border-line-strong hover:border-line-strong bg-surface text-ink cursor-pointer"
         }`}
       >
         <div className="flex items-center gap-1.5 min-w-0 truncate">
@@ -231,25 +232,17 @@ export default function ShippingSelect({
               onClick={(e) => e.stopPropagation()}
               title="Buka portal tracking ekspedisi"
               aria-label="Buka portal tracking ekspedisi"
-              className="p-0.5 text-cyan-600 hover:text-cyan-800 rounded hover:bg-cyan-50"
+              className="p-0.5 text-info hover:text-info rounded hover:bg-info-soft"
             >
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           )}
           {value && !disabled && (
-            <Button variant="unstyled"
-              type="button"
-              onClick={handleClear}
-              className="p-0.5 text-ink-subtle hover:text-ink-muted rounded-md hover:bg-slate-100 cursor-pointer"
-              title="Hapus pilihan"
-              aria-label="Hapus pilihan ekspedisi"
-            >
-              <X className="w-3.5 h-3.5" />
-            </Button>
+            <ActionButton label="Hapus pilihan" icon={<X />} tone="neutral" onClick={handleClear} />
           )}
           <ChevronDown
             className={`w-3.5 h-3.5 text-ink-subtle transition-transform ${
-              isOpen ? "rotate-180 text-cyan-600" : ""
+              isOpen ? "rotate-180 text-info" : ""
             }`}
           />
         </div>
@@ -267,8 +260,8 @@ export default function ShippingSelect({
       )}
 
       {isOpen && (
-        <div className="absolute left-0 right-0 top-full mt-1 bg-white border border-line rounded-xl shadow-xl z-50 overflow-hidden text-xs animate-in fade-in zoom-in-95 duration-100">
-          <div className="p-2 border-b border-slate-100 bg-canvas/70">
+        <div className="absolute left-0 right-0 top-full mt-1 bg-surface border border-line rounded-xl shadow-xl z-50 overflow-hidden text-xs animate-in fade-in zoom-in-95 duration-100">
+          <div className="p-2 border-b border-line bg-canvas/70">
             <div className="relative">
               <Search className="w-3.5 h-3.5 text-ink-subtle absolute left-2.5 top-1/2 -translate-y-1/2" />
               <Input unstyled
@@ -277,7 +270,7 @@ export default function ShippingSelect({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Cari nama ekspedisi..."
-                className="w-full pl-8 pr-2.5 py-1.5 text-xs bg-white border border-line rounded-lg focus:outline-hidden focus:ring-1 focus:ring-cyan-500 text-ink placeholder:text-ink-subtle"
+                className="w-full pl-8 pr-2.5 py-1.5 text-xs bg-surface border border-line rounded-lg focus:outline-hidden focus:ring-1 focus:ring-accent text-ink placeholder:text-ink-subtle"
                 onKeyDown={(e) => {
                   if (e.key === "Escape") {
                     setIsOpen(false);
@@ -296,7 +289,7 @@ export default function ShippingSelect({
             </div>
           </div>
 
-          <div className="max-h-52 overflow-y-auto divide-y divide-slate-50">
+          <div className="max-h-52 overflow-y-auto divide-y divide-line">
             {filtered.length > 0 ? (
               filtered.map((item) => {
                 const isSelected =
@@ -316,25 +309,25 @@ export default function ShippingSelect({
                     }}
                     className={`w-full px-3 py-2 text-left flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                       isSelected
-                        ? "bg-cyan-50/80 text-cyan-800 font-semibold"
-                        : "hover:bg-canvas text-slate-700"
+                        ? "bg-info-soft/80 text-info font-semibold"
+                        : "hover:bg-canvas text-ink-muted"
                     }`}
                   >
                     <div className="flex items-center gap-2 min-w-0">
                       <Truck
                         className={`w-3.5 h-3.5 shrink-0 ${
-                          isSelected ? "text-cyan-600" : "text-ink-subtle"
+                          isSelected ? "text-info" : "text-ink-subtle"
                         }`}
                       />
                       <span className="truncate">{item.name}</span>
                       {safeUrl && (
-                        <span className="text-[10px] text-cyan-700 bg-cyan-50 border border-cyan-200 px-1.5 py-0.5 rounded font-medium shrink-0">
+                        <Badge tone="info" dot={false} className="shrink-0">
                           Tracking Web
-                        </span>
+                        </Badge>
                       )}
                     </div>
                     {isSelected && (
-                      <Check className="w-3.5 h-3.5 text-cyan-600 shrink-0" />
+                      <Check className="w-3.5 h-3.5 text-info shrink-0" />
                     )}
                   </div>
                 );
@@ -347,18 +340,18 @@ export default function ShippingSelect({
           </div>
 
           {quickAddError && (
-            <div className="px-3 py-1.5 text-[11px] bg-rose-50 text-rose-700 border-t border-rose-100">
+            <div className="px-3 py-1.5 text-[11px] bg-danger-soft text-danger border-t border-danger/30">
               {quickAddError}
             </div>
           )}
 
           {onQuickAdd && query.trim() && !exactMatch && (
-            <div className="p-2 border-t border-slate-100 bg-cyan-50/40">
-              <Button variant="unstyled"
+            <div className="p-2 border-t border-line bg-info-soft/40">
+              <Button variant="secondary" size="sm"
                 type="button"
                 onClick={() => void handleQuickAdd(query)}
                 disabled={isAdding}
-                className="w-full py-1.5 px-3 rounded-lg bg-cyan-600 hover:bg-cyan-700 text-white font-medium text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+                className="w-full"
               >
                 {isAdding ? (
                   <>

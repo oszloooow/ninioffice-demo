@@ -21,8 +21,8 @@ export default function QuotationPreview({ data }: QuotationPreviewProps) {
     : "";
 
   return (
-    <div className="bg-slate-200 p-2.5 sm:p-4 rounded-2xl overflow-x-auto">
-      <div className="w-full min-w-[520px] max-w-[700px] mx-auto bg-white text-ink shadow-md rounded-sm border border-slate-300 flex flex-col justify-between min-h-[850px] p-5 sm:p-8 text-xs relative font-sans leading-relaxed overflow-hidden">
+    <div className="bg-soft p-2.5 sm:p-4 rounded-2xl overflow-x-auto">
+      <div className="w-full min-w-[520px] max-w-[700px] mx-auto bg-surface text-ink shadow-md rounded-sm border border-line-strong flex flex-col justify-between min-h-[850px] p-5 sm:p-8 text-xs relative font-sans leading-relaxed overflow-hidden">
         <div className="-mx-6 sm:-mx-8 -mt-6 sm:-mt-8 mb-5">
           {headerUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -37,11 +37,11 @@ export default function QuotationPreview({ data }: QuotationPreviewProps) {
                 <div className="font-black text-sm tracking-tight">
                   {data.companyName}
                 </div>
-                <div className="text-[10px] text-slate-300">
+                <div className="text-[10px] text-ink-subtle">
                   Dokumen Penawaran Resmi
                 </div>
               </div>
-              <div className="text-right text-[10px] uppercase font-bold tracking-wider text-slate-300">
+              <div className="text-right text-[10px] uppercase font-bold tracking-wider text-ink-subtle">
                 Quotation
               </div>
             </div>
@@ -54,7 +54,7 @@ export default function QuotationPreview({ data }: QuotationPreviewProps) {
               No :{" "}
               <span className="font-mono">{data.quotationNumber || "-"}</span>
             </div>
-            <div className="text-slate-700 font-medium">
+            <div className="text-ink-muted font-medium">
               {data.dateFormatted}
             </div>
           </div>
@@ -65,9 +65,9 @@ export default function QuotationPreview({ data }: QuotationPreviewProps) {
               {data.clientName || "PT. SOLUSI BANGUN INDONESIA"}
             </div>
             {data.clientPic && (
-              <div className="text-slate-700">{data.clientPic}</div>
+              <div className="text-ink-muted">{data.clientPic}</div>
             )}
-            <div className="text-slate-700">
+            <div className="text-ink-muted">
               {data.clientAddressCity || "Di Tempat"}
             </div>
           </div>
@@ -76,38 +76,38 @@ export default function QuotationPreview({ data }: QuotationPreviewProps) {
             <div className="font-bold text-ink">
               {data.openingGreeting || "Dengan Hormat,"}
             </div>
-            <div className="text-slate-700 leading-normal">
+            <div className="text-ink-muted leading-normal">
               {data.openingText ||
                 "Berikut penawaran harga untuk part/kebutuhan yang diminta sebagai berikut :"}
             </div>
           </div>
 
-          <div className="overflow-x-auto border border-slate-400 rounded-xs">
+          <div className="overflow-x-auto border border-line-strong rounded-xs">
             <table className="w-full text-[11px] border-collapse">
               <thead>
-                <tr className="bg-slate-100 border-b border-slate-400 font-bold text-ink text-[10px] uppercase tracking-wider">
-                  <th className="py-1.5 px-2 text-center border-r border-slate-300 w-8">
+                <tr className="bg-soft border-b border-line-strong font-bold text-ink text-[10px] uppercase tracking-wider">
+                  <th className="py-1.5 px-2 text-center border-r border-line-strong w-8">
                     No
                   </th>
-                  <th className="py-1.5 px-2 text-left border-r border-slate-300">
+                  <th className="py-1.5 px-2 text-left border-r border-line-strong">
                     NAMA PART / BARANG
                   </th>
-                  <th className="py-1.5 px-2 text-left border-r border-slate-300">
+                  <th className="py-1.5 px-2 text-left border-r border-line-strong">
                     MERK &amp; TIPE
                   </th>
-                  <th className="py-1.5 px-2 text-center border-r border-slate-300 w-16">
+                  <th className="py-1.5 px-2 text-center border-r border-line-strong w-16">
                     QTY
                   </th>
-                  <th className="py-1.5 px-2 text-right border-r border-slate-300 w-24">
+                  <th className="py-1.5 px-2 text-right border-r border-line-strong w-24">
                     HARGA
                   </th>
-                  <th className="py-1.5 px-2 text-right border-r border-slate-300 w-24">
+                  <th className="py-1.5 px-2 text-right border-r border-line-strong w-24">
                     TOTAL
                   </th>
                   <th className="py-1.5 px-2 text-left w-24">KETERANGAN</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200">
+              <tbody className="divide-y divide-line">
                 {data.items.length === 0 ? (
                   <tr>
                     <td
@@ -126,7 +126,7 @@ export default function QuotationPreview({ data }: QuotationPreviewProps) {
                       <td className="py-1.5 px-2 text-left border-r border-line font-medium text-ink">
                         {it.partName || "-"}
                       </td>
-                      <td className="py-1.5 px-2 text-left border-r border-line text-slate-700">
+                      <td className="py-1.5 px-2 text-left border-r border-line text-ink-muted">
                         {it.typeBrand || "-"}
                       </td>
                       <td className="py-1.5 px-2 text-center border-r border-line text-ink whitespace-nowrap">
@@ -145,55 +145,55 @@ export default function QuotationPreview({ data }: QuotationPreviewProps) {
                   ))
                 )}
 
-                <tr className="bg-canvas font-bold border-t border-slate-400">
+                <tr className="bg-canvas font-bold border-t border-line-strong">
                   <td
                     colSpan={5}
-                    className="py-1.5 px-3 text-right border-r border-slate-300"
+                    className="py-1.5 px-3 text-right border-r border-line-strong"
                   >
                     {data.ppnMode !== "NONE" ? "Jumlah Subtotal" : "Jumlah"}
                   </td>
-                  <td className="py-1.5 px-2 text-right font-mono text-ink border-r border-slate-300">
+                  <td className="py-1.5 px-2 text-right font-mono text-ink border-r border-line-strong">
                     {formatDocumentIDR(data.subtotal)}
                   </td>
-                  <td className="bg-slate-100"></td>
+                  <td className="bg-soft"></td>
                 </tr>
 
                 {data.ppnMode !== "NONE" && data.ppn > 0 && (
                   <tr className="bg-canvas text-[10.5px]">
                     <td
                       colSpan={5}
-                      className="py-1 px-3 text-right text-slate-700 border-r border-slate-300"
+                      className="py-1 px-3 text-right text-ink-muted border-r border-line-strong"
                     >
                       {data.ppnMode === "INCLUDE_12"
                         ? "PPN 12% (Termasuk)"
                         : "PPN 12% (Ditambahkan)"}
                     </td>
-                    <td className="py-1 px-2 text-right font-mono text-ink border-r border-slate-300">
+                    <td className="py-1 px-2 text-right font-mono text-ink border-r border-line-strong">
                       {formatDocumentIDR(data.ppn)}
                     </td>
-                    <td className="bg-slate-100"></td>
+                    <td className="bg-soft"></td>
                   </tr>
                 )}
 
                 {data.ppnMode === "ADD_12" && (
-                  <tr className="bg-slate-100 font-extrabold border-t border-slate-300">
+                  <tr className="bg-soft font-extrabold border-t border-line-strong">
                     <td
                       colSpan={5}
-                      className="py-1.5 px-3 text-right text-ink border-r border-slate-300"
+                      className="py-1.5 px-3 text-right text-ink border-r border-line-strong"
                     >
                       Total Penawaran
                     </td>
-                    <td className="py-1.5 px-2 text-right font-mono text-ink border-r border-slate-300">
+                    <td className="py-1.5 px-2 text-right font-mono text-ink border-r border-line-strong">
                       {formatDocumentIDR(data.total)}
                     </td>
-                    <td className="bg-slate-200"></td>
+                    <td className="bg-soft"></td>
                   </tr>
                 )}
               </tbody>
             </table>
           </div>
 
-          <div className="pt-2 text-slate-700">
+          <div className="pt-2 text-ink-muted">
             {data.closingText ||
               "Demikian penawaran dari kami, atas kerjasamanya kami ucapkan terimakasih."}
           </div>

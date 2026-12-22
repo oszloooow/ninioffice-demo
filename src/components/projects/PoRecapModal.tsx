@@ -1,5 +1,7 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
+import { Select, Textarea } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -358,18 +360,16 @@ export default function PoRecapModal({
         footer={
           viewMode === "BAST_SJ" ? (
             <div className="flex flex-wrap items-center justify-between gap-2 w-full">
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={() => setViewMode("DOSSIER")}
-                className="px-3.5 py-2 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Kembali ke Dossier PO</span>
               </Button>
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 text-xs font-bold text-ink-muted hover:bg-slate-100 rounded-xl border border-line cursor-pointer"
               >
                 Tutup
               </Button>
@@ -378,24 +378,22 @@ export default function PoRecapModal({
             <div className="flex flex-wrap items-center justify-between gap-2 w-full">
               <div className="flex items-center gap-2">
                 {canDelete && (
-                  <Button variant="unstyled"
+                  <Button variant="soft" size="sm"
                     type="button"
                     disabled={saving || deletingPo}
                     onClick={() => setConfirmDeleteOpen(true)}
-                    className="px-3.5 py-2 text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 rounded-xl inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>Hapus PO</span>
                   </Button>
                 )}
                 {onEditPo && aggregate.status === "PO_BARU" && canUpdate && (
-                  <Button variant="unstyled"
+                  <Button variant="soft" size="sm"
                     type="button"
                     onClick={() => {
                       onClose();
                       onEditPo(poData);
                     }}
-                    className="px-3.5 py-2 text-xs font-bold text-accent-strong bg-accent-soft hover:bg-blue-100 rounded-xl inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Edit3 className="w-3.5 h-3.5" />
                     <span>Edit Item &amp; Harga PO</span>
@@ -409,7 +407,7 @@ export default function PoRecapModal({
                     <Link
                       href={`/approvals?poId=${encodeURIComponent(po.id)}`}
                       onClick={onClose}
-                      className="px-3.5 py-2 text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-xl inline-flex items-center gap-1.5"
+                      className="px-3.5 py-2 text-xs font-bold text-warning bg-warning-soft hover:bg-warning-soft border border-warning/30 rounded-xl inline-flex items-center gap-1.5"
                     >
                       <CheckSquare className="w-3.5 h-3.5" />
                       <span>Ajukan Pembelian PO</span>
@@ -422,7 +420,7 @@ export default function PoRecapModal({
                     <Link
                       href={`/invoicing?poId=${encodeURIComponent(po.id)}`}
                       onClick={onClose}
-                      className="px-3.5 py-2 text-xs font-bold text-indigo-800 bg-accent-soft hover:bg-indigo-100 border border-accent/30 rounded-xl inline-flex items-center gap-1.5"
+                      className="px-3.5 py-2 text-xs font-bold text-info bg-accent-soft hover:bg-info-soft border border-accent/30 rounded-xl inline-flex items-center gap-1.5"
                     >
                       <ReceiptText className="w-3.5 h-3.5" />
                       <span>Terbitkan Invoice PO</span>
@@ -435,7 +433,7 @@ export default function PoRecapModal({
                     <Link
                       href={`/disbursements?poId=${encodeURIComponent(po.id)}`}
                       onClick={onClose}
-                      className="px-3.5 py-2 text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl inline-flex items-center gap-1.5"
+                      className="px-3.5 py-2 text-xs font-bold text-success bg-success-soft hover:bg-success-soft border border-success/30 rounded-xl inline-flex items-center gap-1.5"
                     >
                       <Banknote className="w-3.5 h-3.5" />
                       <span>Cairkan Pelunasan PO</span>
@@ -444,20 +442,18 @@ export default function PoRecapModal({
                   )}
               </div>
               <div className="flex items-center gap-2">
-                <Button variant="unstyled"
+                <Button variant="ghost" size="sm"
                   type="button"
                   disabled={saving}
                   onClick={onClose}
-                  className="px-4 py-2 text-xs font-bold text-ink-muted hover:bg-slate-100 rounded-xl border border-line cursor-pointer"
                 >
                   Tutup
                 </Button>
                 {canUpdate && (
-                  <Button variant="unstyled"
+                  <Button variant="primary" size="sm"
                     type="button"
                     disabled={saving}
                     onClick={handleSave}
-                    className="px-5 py-2 text-xs font-bold text-white bg-accent-strong hover:bg-accent-strong-hover rounded-xl shadow-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
                   >
                     {saving ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -474,14 +470,14 @@ export default function PoRecapModal({
       >
         <div className="space-y-4">
           {canReadDocs && company && aggregate.status !== "DIBATALKAN" && (
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
-              <div className="inline-flex bg-slate-100 p-1 rounded-xl gap-1">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-line">
+              <div className="inline-flex bg-soft p-1 rounded-xl gap-1">
                 <Button variant="unstyled"
                   type="button"
                   onClick={() => setViewMode("DOSSIER")}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer ${
                     viewMode === "DOSSIER"
-                      ? "bg-white text-ink shadow-2xs"
+                      ? "bg-surface text-ink shadow-2xs"
                       : "text-ink-muted hover:text-ink"
                   }`}
                 >
@@ -493,7 +489,7 @@ export default function PoRecapModal({
                   onClick={() => setViewMode("BAST_SJ")}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer ${
                     viewMode === "BAST_SJ"
-                      ? "bg-emerald-600 text-white shadow-2xs"
+                      ? "bg-success text-white shadow-2xs"
                       : "text-ink-muted hover:text-ink"
                   }`}
                 >
@@ -502,8 +498,8 @@ export default function PoRecapModal({
                 </Button>
               </div>
               {bastBanner && (
-                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-success-soft border border-success/30 text-success text-xs font-medium">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-success shrink-0" />
                   <span>{bastBanner}</span>
                 </div>
               )}
@@ -511,8 +507,8 @@ export default function PoRecapModal({
           )}
 
           {modalError && (
-            <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2">
-              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+            <div className="p-3 rounded-xl bg-danger-soft border border-danger/30 text-danger text-xs flex items-start gap-2">
+              <AlertCircle className="w-4 h-4 text-danger shrink-0 mt-0.5" />
               <span>{modalError}</span>
             </div>
           )}
@@ -545,13 +541,13 @@ export default function PoRecapModal({
             <>
 
           {/* Mobile Tab Switcher */}
-          <div className="lg:hidden flex bg-slate-100 p-1 rounded-xl gap-1">
+          <div className="lg:hidden flex bg-soft p-1 rounded-xl gap-1">
             <Button variant="unstyled"
               type="button"
               onClick={() => setMobileTab("data")}
               className={`flex-1 py-1.5 text-xs font-bold rounded-lg cursor-pointer ${
                 mobileTab === "data"
-                  ? "bg-white text-ink shadow-2xs"
+                  ? "bg-surface text-ink shadow-2xs"
                   : "text-ink-muted"
               }`}
             >
@@ -562,7 +558,7 @@ export default function PoRecapModal({
               onClick={() => setMobileTab("docs")}
               className={`flex-1 py-1.5 text-xs font-bold rounded-lg cursor-pointer ${
                 mobileTab === "docs"
-                  ? "bg-white text-ink shadow-2xs"
+                  ? "bg-surface text-ink shadow-2xs"
                   : "text-ink-muted"
               }`}
             >
@@ -603,16 +599,16 @@ export default function PoRecapModal({
                   </div>
                 </div>
                 <div>
-                  <div className="text-[10px] font-bold text-emerald-700 uppercase">
+                  <div className="text-[10px] font-bold text-success uppercase">
                     Margin Bersih
                   </div>
-                  <div className="text-xs font-mono font-extrabold text-emerald-700 mt-0.5">
+                  <div className="text-xs font-mono font-extrabold text-success mt-0.5">
                     {formatIDR(aggregate.netMargin)} ({aggregate.netMarginPercent}%)
                   </div>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-xl border border-line bg-white">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-xl border border-line bg-surface">
                 <div>
                   <label className="block text-[11px] font-semibold text-ink-muted mb-1">
                     Nomor VSO / Platform
@@ -622,7 +618,7 @@ export default function PoRecapModal({
                     disabled={!canUpdate}
                     value={vsoNumber}
                     onChange={(e) => setVsoNumber(e.target.value)}
-                    className="w-full px-3 py-1.5 text-xs font-mono border border-slate-300 rounded-lg bg-white disabled:bg-slate-100"
+                    className="w-full px-3 py-1.5 text-xs font-mono border border-line-strong rounded-lg bg-surface disabled:bg-soft"
                   />
                 </div>
                 <div>
@@ -633,7 +629,7 @@ export default function PoRecapModal({
                     type="text"
                     disabled
                     value={po.disbursementStatus}
-                    className="w-full px-3 py-1.5 text-xs font-bold border border-line rounded-lg bg-slate-100 text-slate-700 cursor-not-allowed"
+                    className="w-full px-3 py-1.5 text-xs font-bold border border-line rounded-lg bg-soft text-ink-muted cursor-not-allowed"
                   />
                 </div>
                 <div>
@@ -645,7 +641,7 @@ export default function PoRecapModal({
                     disabled={!canUpdate}
                     value={bastNumber}
                     onChange={(e) => setBastNumber(e.target.value)}
-                    className="w-full px-3 py-1.5 text-xs font-mono border border-slate-300 rounded-lg bg-white disabled:bg-slate-100"
+                    className="w-full px-3 py-1.5 text-xs font-mono border border-line-strong rounded-lg bg-surface disabled:bg-soft"
                   />
                 </div>
                 <div>
@@ -657,29 +653,28 @@ export default function PoRecapModal({
                     disabled={!canUpdate}
                     value={bastDate}
                     onChange={(e) => setBastDate(e.target.value)}
-                    className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white disabled:bg-slate-100"
+                    className="w-full px-3 py-1.5 text-xs border border-line-strong rounded-lg bg-surface disabled:bg-soft"
                   />
                 </div>
                 <div className="sm:col-span-2">
                   <label className="block text-[11px] font-semibold text-ink-muted mb-1">
                     Catatan PO
                   </label>
-                  <textarea
+                  <Textarea wrapperClassName="w-full"
                     rows={2}
                     disabled={!canUpdate}
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white disabled:bg-slate-100"
                   />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <div className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+                <div className="text-xs font-bold text-ink-muted uppercase tracking-wider flex items-center gap-1.5">
                   <Package className="w-3.5 h-3.5 text-accent-strong" />
                   <span>Daftar Item dalam PO ({items.length})</span>
                 </div>
-                <div className="divide-y divide-slate-100 border border-line rounded-xl overflow-hidden bg-white">
+                <div className="divide-y divide-line border border-line rounded-xl overflow-hidden bg-surface">
                   {items.map((item) => (
                     <div
                       key={item.code}
@@ -696,7 +691,7 @@ export default function PoRecapModal({
                           <span className="font-mono font-bold text-xs text-accent-strong">
                             {item.code}
                           </span>
-                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold">
+                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-soft text-ink-muted font-semibold">
                             {item.statusLabel}
                           </span>
                         </div>
@@ -725,31 +720,30 @@ export default function PoRecapModal({
               }`}
             >
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5 text-xs font-bold uppercase text-slate-700">
-                  <FolderOpen className="w-4 h-4 text-amber-600" />
+                <div className="flex items-center gap-1.5 text-xs font-bold uppercase text-ink-muted">
+                  <FolderOpen className="w-4 h-4 text-warning" />
                   <span>Berkas Digital PO</span>
                 </div>
-                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-soft text-ink-muted">
                   {attachedDocs.length} Berkas
                 </span>
               </div>
 
               {canUpdate && (
-                <div className="p-3 bg-white rounded-xl border border-dashed border-slate-300 space-y-2">
+                <div className="p-3 bg-surface rounded-xl border border-dashed border-line-strong space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] font-semibold text-ink-muted">
                       Lampirkan Berkas:
                     </span>
-                    <select
+                    <Select
                       value={uploadTarget}
                       onChange={(e) =>
                         setUploadTarget(e.target.value as "PO" | "BAST")
                       }
-                      className="text-xs px-2 py-1 rounded-lg border border-slate-300 bg-canvas"
                     >
                       <option value="PO">PO Klien Resmi</option>
                       <option value="BAST">BAST / Cap Basah</option>
-                    </select>
+                    </Select>
                   </div>
                   <input
                     ref={fileInputRef}
@@ -758,10 +752,10 @@ export default function PoRecapModal({
                     onChange={handleFileUpload}
                     className="hidden"
                   />
-                  <Button variant="unstyled"
+                  <Button variant="soft" size="sm"
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="w-full py-2 px-3 rounded-xl bg-accent-soft hover:bg-blue-100 border border-accent/30 text-accent-strong text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="w-full"
                   >
                     <Upload className="w-3.5 h-3.5" />
                     <span>Pilih File PDF / Gambar</span>
@@ -771,14 +765,14 @@ export default function PoRecapModal({
 
               <div className="space-y-2">
                 {attachedDocs.length === 0 ? (
-                  <div className="p-5 bg-white rounded-xl border border-line text-center text-xs text-ink-subtle">
+                  <div className="p-5 bg-surface rounded-xl border border-line text-center text-xs text-ink-subtle">
                     Belum ada berkas terlampir pada PO ini.
                   </div>
                 ) : (
                   attachedDocs.map((doc) => (
                     <div
                       key={doc.key}
-                      className="p-2.5 bg-white rounded-xl border border-line flex items-center justify-between gap-2"
+                      className="p-2.5 bg-surface rounded-xl border border-line flex items-center justify-between gap-2"
                     >
                       <div className="flex items-center gap-2 min-w-0">
                         <FileText className="w-4 h-4 text-ink-muted shrink-0" />
@@ -792,20 +786,11 @@ export default function PoRecapModal({
                         </div>
                       </div>
                       <div className="flex items-center gap-1 shrink-0">
-                        <Button variant="unstyled"
-                          type="button"
-                          onClick={() =>
-                            setPreviewDoc({ url: doc.url, name: doc.name })
-                          }
-                          className="p-1.5 text-ink-muted hover:text-accent-strong rounded-lg hover:bg-accent-soft cursor-pointer"
-                          title="Pratinjau"
-                        >
-                          <Eye className="w-3.5 h-3.5" />
-                        </Button>
+                        <ActionButton label="Pratinjau" icon={<Eye />} tone="accent" onClick={() => setPreviewDoc({ url: doc.url, name: doc.name }) } />
                         <a
                           href={doc.url}
                           download={doc.name}
-                          className="p-1.5 text-ink-muted hover:text-emerald-600 rounded-lg hover:bg-emerald-50"
+                          className="p-1.5 text-ink-muted hover:text-success rounded-lg hover:bg-success-soft"
                           title="Unduh"
                         >
                           <Download className="w-3.5 h-3.5" />

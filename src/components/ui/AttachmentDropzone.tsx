@@ -1,5 +1,6 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
 import { Button } from "@/ui/niniworks/button";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -145,7 +146,7 @@ export default function AttachmentDropzone({
   return (
     <div className="space-y-1.5">
       {label && (
-        <label className="block text-[11px] font-bold text-slate-700">
+        <label className="block text-[11px] font-bold text-ink-muted">
           {label}
         </label>
       )}
@@ -164,29 +165,22 @@ export default function AttachmentDropzone({
       />
 
       {hasSafeFile ? (
-        <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-emerald-200 bg-emerald-50/70 text-xs">
+        <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-success/30 bg-success-soft/70 text-xs">
           <div className="flex items-center gap-2 min-w-0">
-            <FileText className="w-4 h-4 text-emerald-700 shrink-0" />
-            <span className="font-semibold text-emerald-950 truncate">
+            <FileText className="w-4 h-4 text-success shrink-0" />
+            <span className="font-semibold text-success truncate">
               {valueName || "Lampiran tersimpan"}
             </span>
           </div>
           <div className="flex items-center gap-1 shrink-0">
-            <Button variant="unstyled"
-              type="button"
-              onClick={() => setPreviewOpen(true)}
-              className="p-1.5 rounded-lg bg-white hover:bg-accent-soft text-accent-strong border border-emerald-200 cursor-pointer"
-              title="Pratinjau lampiran"
-            >
-              <Eye className="w-3.5 h-3.5" />
-            </Button>
+            <ActionButton label="Pratinjau lampiran" icon={<Eye />} tone="accent" onClick={() => setPreviewOpen(true)} />
             {!disabled && (
               <>
                 <Button variant="unstyled"
                   type="button"
                   disabled={uploading}
                   onClick={() => inputRef.current?.click()}
-                  className="p-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-emerald-200 cursor-pointer"
+                  className="p-1.5 rounded-lg bg-surface hover:bg-soft text-ink-muted border border-success/30 cursor-pointer"
                   title="Ganti berkas"
                 >
                   {uploading ? (
@@ -195,15 +189,7 @@ export default function AttachmentDropzone({
                     <Upload className="w-3.5 h-3.5" />
                   )}
                 </Button>
-                <Button variant="unstyled"
-                  type="button"
-                  disabled={uploading}
-                  onClick={() => onChange("", "")}
-                  className="p-1.5 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-emerald-200 cursor-pointer"
-                  title="Hapus lampiran"
-                >
-                  <Trash2 className="w-3.5 h-3.5" />
-                </Button>
+                <ActionButton label="Hapus lampiran" icon={<Trash2 />} tone="danger" disabled={uploading} onClick={() => onChange("", "")} />
               </>
             )}
           </div>
@@ -228,14 +214,14 @@ export default function AttachmentDropzone({
               inputRef.current?.click();
             }
           }}
-          className={`rounded-xl border-2 border-dashed transition text-center focus:outline-none focus:ring-2 focus:ring-blue-500/40 ${
+          className={`rounded-xl border-2 border-dashed transition text-center focus:outline-none focus:ring-2 focus:ring-accent/40 ${
             compact ? "px-3 py-2.5" : "px-4 py-4"
           } ${
             disabled
               ? "border-line bg-canvas text-ink-subtle cursor-not-allowed"
               : dragOver
-                ? "border-blue-500 bg-accent-soft/70 text-accent-strong cursor-pointer"
-                : "border-slate-300 hover:border-blue-400 bg-canvas/60 hover:bg-accent-soft/30 text-ink-muted cursor-pointer"
+                ? "border-info bg-accent-soft/70 text-accent-strong cursor-pointer"
+                : "border-line-strong hover:border-info bg-canvas/60 hover:bg-accent-soft/30 text-ink-muted cursor-pointer"
           }`}
         >
           <div className="flex items-center justify-center gap-2 text-xs font-semibold">
@@ -286,7 +272,7 @@ export default function AttachmentDropzone({
             ) : (
               <div className="p-6 text-center space-y-3">
                 <FileText className="w-10 h-10 text-ink-subtle mx-auto" />
-                <div className="text-xs font-semibold text-slate-700">
+                <div className="text-xs font-semibold text-ink-muted">
                   Berkas non-gambar tidak dapat dipratinjau langsung di browser.
                 </div>
                 <a

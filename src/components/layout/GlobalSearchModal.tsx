@@ -1,5 +1,6 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -191,23 +192,23 @@ export default function GlobalSearchModal({
 
   function renderIcon(kind: FlatResultItem["kind"]) {
     if (kind === "po") return <FolderKanban className="w-4 h-4 text-accent-strong" />;
-    if (kind === "project") return <Package className="w-4 h-4 text-cyan-600" />;
+    if (kind === "project") return <Package className="w-4 h-4 text-info" />;
     if (kind === "invoice")
-      return <ReceiptText className="w-4 h-4 text-emerald-600" />;
-    return <CheckSquare className="w-4 h-4 text-amber-600" />;
+      return <ReceiptText className="w-4 h-4 text-success" />;
+    return <CheckSquare className="w-4 h-4 text-warning" />;
   }
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-start justify-center pt-[10vh] px-4 no-print"
+      className="fixed inset-0 z-50 bg-ink/60 backdrop-blur-xs flex items-start justify-center pt-[10vh] px-4 no-print"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-line dark:border-slate-700 overflow-hidden"
+        className="w-full max-w-xl bg-surface rounded-2xl shadow-2xl border border-line overflow-hidden"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleKeyDown}
       >
-        <div className="flex items-center gap-2.5 px-4 py-3 border-b border-line dark:border-slate-800">
+        <div className="flex items-center gap-2.5 px-4 py-3 border-b border-line">
           <Search className="w-4 h-4 text-ink-subtle shrink-0" />
           <Input unstyled
             ref={inputRef}
@@ -215,17 +216,10 @@ export default function GlobalSearchModal({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cari Nomor PO, Item Proyek, Invoice, Resi, atau Pengajuan..."
-            className="flex-1 bg-transparent text-sm text-ink dark:text-slate-100 placeholder:text-ink-subtle focus:outline-none"
+            className="flex-1 bg-transparent text-sm text-ink placeholder:text-ink-subtle focus:outline-none"
           />
           {loading && <Loader2 className="w-4 h-4 text-accent-strong animate-spin" />}
-          <Button variant="unstyled"
-            type="button"
-            onClick={onClose}
-            aria-label="Tutup pencarian"
-            className="p-1 rounded-lg text-ink-subtle hover:text-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-          >
-            <X className="w-4 h-4" />
-          </Button>
+          <ActionButton label="Tutup pencarian" icon={<X />} tone="neutral" onClick={onClose} />
         </div>
 
         <div className="max-h-[60vh] overflow-y-auto p-2">
@@ -250,11 +244,11 @@ export default function GlobalSearchModal({
                     onClick={() => handleSelect(item)}
                     className={`w-full text-left px-3 py-2.5 rounded-xl flex items-center gap-3 transition cursor-pointer ${
                       isSelected
-                        ? "bg-accent-soft dark:bg-slate-800 text-ink dark:text-white"
-                        : "hover:bg-canvas dark:hover:bg-slate-800/60 text-slate-700 dark:text-slate-200"
+                        ? "bg-accent-soft text-ink"
+                        : "hover:bg-canvas text-ink-muted"
                     }`}
                   >
-                    <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-lg bg-soft flex items-center justify-center shrink-0">
                       {renderIcon(item.kind)}
                     </div>
                     <div className="min-w-0 flex-1">
@@ -263,7 +257,7 @@ export default function GlobalSearchModal({
                           {item.groupLabel}
                         </span>
                         {item.badge && (
-                          <span className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-[9px] font-bold text-ink-muted dark:text-slate-300">
+                          <span className="px-1.5 py-0.5 rounded bg-soft text-[9px] font-bold text-ink-muted">
                             {item.badge}
                           </span>
                         )}
@@ -272,7 +266,7 @@ export default function GlobalSearchModal({
                         {item.title}
                       </div>
                       {item.subtitle && (
-                        <div className="text-[11px] text-ink-muted dark:text-ink-subtle truncate">
+                        <div className="text-[11px] text-ink-muted truncate">
                           {item.subtitle}
                         </div>
                       )}
@@ -284,7 +278,7 @@ export default function GlobalSearchModal({
           )}
         </div>
 
-        <div className="px-4 py-2 bg-canvas dark:bg-slate-800/60 border-t border-line dark:border-slate-800 flex items-center justify-between text-[10px] text-ink-muted">
+        <div className="px-4 py-2 bg-canvas border-t border-line flex items-center justify-between text-[10px] text-ink-muted">
           <span>Gunakan panah atas/bawah &amp; Enter untuk membuka</span>
           <span>ESC untuk tutup</span>
         </div>

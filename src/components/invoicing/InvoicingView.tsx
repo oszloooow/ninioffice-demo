@@ -1,5 +1,7 @@
 "use client";
 
+import { Badge, Card } from "@/ui/niniworks";
+import { Select } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
@@ -536,11 +538,11 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
   return (
     <div className="space-y-5">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-line shadow-xs">
+      <Card className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-start gap-3">
-          <span className="p-2.5 rounded-xl bg-accent-soft text-accent-strong shrink-0">
+          <Badge tone="accent" dot={false} className="shrink-0">
             <ReceiptText className="w-5 h-5" />
-          </span>
+          </Badge>
           <div>
             <h1 className="text-lg font-extrabold tracking-tight text-ink">
               Invoicing PO &amp; Faktur Pajak Coretax
@@ -554,30 +556,28 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <Button variant="unstyled"
+          <Button variant="ghost" size="sm"
             type="button"
             onClick={refreshQueue}
             disabled={refreshing}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer disabled:opacity-60"
           >
             <RefreshCw
               className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`}
             />
             <span>Refresh</span>
           </Button>
-          <Button variant="unstyled"
+          <Button variant="ghost" size="sm"
             type="button"
             onClick={handleExportCsv}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export Excel</span>
           </Button>
         </div>
-      </div>
+      </Card>
 
       {pageError && (
-        <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2">
+        <div className="p-3.5 rounded-xl bg-danger-soft border border-danger/30 text-danger text-xs font-semibold flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{pageError}</span>
         </div>
@@ -590,17 +590,17 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
           onClick={() => setActiveTab("READY_TO_INVOICE")}
           className={`p-4 rounded-2xl border text-left transition cursor-pointer ${
             activeTab === "READY_TO_INVOICE"
-              ? "bg-accent-soft/70 border-blue-400 ring-2 ring-blue-500/20"
-              : "bg-white border-line hover:border-slate-300"
+              ? "bg-accent-soft/70 border-info ring-2 ring-accent/20"
+              : "bg-surface border-line hover:border-line-strong"
           }`}
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-ink-muted uppercase tracking-wider">
               Siap Tagih (Belum Invoice)
             </span>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800">
+            <Badge tone="warning" dot={false}>
               {readyList.length} PO
-            </span>
+            </Badge>
           </div>
           <div className="mt-2 text-lg font-black text-ink font-mono">
             {formatIDR(
@@ -618,17 +618,17 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
           onClick={() => setActiveTab("INVOICED")}
           className={`p-4 rounded-2xl border text-left transition cursor-pointer ${
             activeTab === "INVOICED"
-              ? "bg-accent-soft/70 border-blue-400 ring-2 ring-blue-500/20"
-              : "bg-white border-line hover:border-slate-300"
+              ? "bg-accent-soft/70 border-info ring-2 ring-accent/20"
+              : "bg-surface border-line hover:border-line-strong"
           }`}
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-ink-muted uppercase tracking-wider">
               Sudah Terbit Invoice (Menunggu Cair)
             </span>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-blue-100 text-blue-800">
+            <Badge tone="info" dot={false}>
               {data.alreadyInvoiced.length} PO
-            </span>
+            </Badge>
           </div>
           <div className="mt-2 text-lg font-black text-ink font-mono">
             {formatIDR(data.totals.invoicedContractTotal)}
@@ -641,7 +641,7 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
       </div>
 
       {/* Filter Bar */}
-      <div className="bg-white p-3.5 rounded-2xl border border-line shadow-xs flex flex-wrap items-center gap-3">
+      <Card className="flex flex-wrap items-center gap-3">
         <div className="flex-1 min-w-[220px] relative">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-ink-subtle" />
           <Input unstyled
@@ -649,14 +649,13 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari No PO, Klien, No Invoice, atau nama barang..."
-            className="w-full pl-9 pr-3 py-2 text-xs border border-line rounded-xl bg-canvas focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-accent focus:outline-hidden"
+            className="w-full pl-9 pr-3 py-2 text-xs border border-line rounded-xl bg-canvas focus:bg-surface focus:ring-2 focus:ring-accent/20 focus:border-accent focus:outline-hidden"
           />
         </div>
 
-        <select
+        <Select
           value={plantFilter}
           onChange={(e) => setPlantFilter(e.target.value)}
-          className="px-3 py-2 text-xs font-semibold border border-line rounded-xl bg-canvas focus:bg-white focus:outline-hidden"
         >
           <option value="ALL">Semua Plant</option>
           {data.plants.map((pl) => (
@@ -664,19 +663,18 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
               {pl}
             </option>
           ))}
-        </select>
+        </Select>
 
-        <select
+        <Select
           value={categoryFilter}
           onChange={(e) =>
             setCategoryFilter(e.target.value as "ALL" | "BARANG" | "JASA")
           }
-          className="px-3 py-2 text-xs font-semibold border border-line rounded-xl bg-canvas focus:bg-white focus:outline-hidden"
         >
           <option value="ALL">Semua Kategori</option>
           <option value="BARANG">Barang</option>
           <option value="JASA">Jasa</option>
-        </select>
+        </Select>
 
         {activeTab === "READY_TO_INVOICE" &&
           data.unshippedPreInvoice.length > 0 && (
@@ -685,8 +683,8 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
               onClick={() => setShowUnshippedInReadyTab((v) => !v)}
               className={`px-3 py-2 text-xs font-bold rounded-xl border transition cursor-pointer ${
                 showUnshippedInReadyTab
-                  ? "bg-amber-100 text-amber-800 border-amber-300"
-                  : "bg-canvas text-ink-muted border-line hover:bg-slate-100"
+                  ? "bg-warning-soft text-warning border-warning/30"
+                  : "bg-canvas text-ink-muted border-line hover:bg-soft"
               }`}
             >
               {showUnshippedInReadyTab
@@ -704,8 +702,8 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
               }
               className={`px-3 py-2 text-xs font-bold rounded-xl border transition inline-flex items-center gap-1.5 cursor-pointer ${
                 agingFilter === "GTE_15"
-                  ? "bg-amber-600 text-white border-amber-600"
-                  : "bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100"
+                  ? "bg-warning text-white border-warning"
+                  : "bg-warning-soft text-warning border-warning/30 hover:bg-warning-soft"
               }`}
             >
               <Clock className="w-3.5 h-3.5" />
@@ -718,8 +716,8 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
               }
               className={`px-3 py-2 text-xs font-bold rounded-xl border transition inline-flex items-center gap-1.5 cursor-pointer ${
                 agingFilter === "GT_30"
-                  ? "bg-rose-600 text-white border-rose-600"
-                  : "bg-rose-50 text-rose-800 border-rose-200 hover:bg-rose-100"
+                  ? "bg-danger text-white border-danger"
+                  : "bg-danger-soft text-danger border-danger/30 hover:bg-danger-soft"
               }`}
             >
               <Clock className="w-3.5 h-3.5" />
@@ -727,14 +725,14 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
             </Button>
           </div>
         )}
-      </div>
+      </Card>
 
       {/* PO Queue Table */}
-      <div className="bg-white border border-line rounded-2xl overflow-hidden shadow-xs">
+      <div className="bg-surface border border-line rounded-2xl overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-xs border-collapse">
             <thead>
-              <tr className="bg-slate-100 text-slate-700 uppercase font-bold text-[10px] tracking-wider">
+              <tr className="bg-soft text-ink-muted uppercase font-bold text-[10px] tracking-wider">
                 <th className="py-3 px-4 text-left">PO &amp; Klien</th>
                 <th className="py-3 px-3 text-left">Rincian Item</th>
                 <th className="py-3 px-3 text-right">DPP (11/12)</th>
@@ -744,7 +742,7 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
                 <th className="py-3 px-4 text-center">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-line">
               {filteredList.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="py-12 text-center text-ink-subtle">
@@ -760,21 +758,21 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
                           {g.po.poNumber}
                         </span>
                         {g.isLegacyInvoice && (
-                          <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">
+                          <Badge tone="warning" dot={false}>
                             Legacy Cut-Off
-                          </span>
+                          </Badge>
                         )}
                       </div>
                       <div className="text-xs text-ink-muted font-semibold mt-0.5">
                         {g.po.clientName}
                       </div>
                       <div className="flex items-center gap-2 mt-1">
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-soft text-ink-muted">
                           {g.po.plant || "-"}
                         </span>
-                        <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-accent-soft text-accent-strong">
+                        <Badge tone="accent" dot={false}>
                           {g.po.orderCategory}
-                        </span>
+                        </Badge>
                       </div>
                     </td>
 
@@ -787,7 +785,7 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
                       </div>
                     </td>
 
-                    <td className="py-3.5 px-3 align-top text-right font-mono text-slate-700">
+                    <td className="py-3.5 px-3 align-top text-right font-mono text-ink-muted">
                       {formatIDR(g.aggregate.dppAmount)}
                     </td>
 
@@ -802,7 +800,7 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
                     <td className="py-3.5 px-4 align-top">
                       {g.po.invoiceNumber ? (
                         <div className="space-y-1">
-                          <div className="flex items-center gap-1.5 text-emerald-700 font-bold text-xs">
+                          <div className="flex items-center gap-1.5 text-success font-bold text-xs">
                             <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                             <span className="font-mono">
                               {g.po.invoiceNumber}
@@ -828,10 +826,10 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
                               <span
                                 className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${
                                   aging.level === "OVERDUE_30"
-                                    ? "bg-rose-100 text-rose-800 border border-rose-200"
+                                    ? "bg-danger-soft text-danger border border-danger/30"
                                     : aging.level === "WATCH_15_30"
-                                      ? "bg-amber-100 text-amber-800 border border-amber-200"
-                                      : "bg-slate-100 text-ink-muted border border-line"
+                                      ? "bg-warning-soft text-warning border border-warning/30"
+                                      : "bg-soft text-ink-muted border border-line"
                                 }`}
                               >
                                 <Clock className="w-2.5 h-2.5" />
@@ -842,9 +840,9 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
                         </div>
                       ) : (
                         <div className="space-y-0.5">
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
+                          <Badge tone="warning" dot={false}>
                             {g.aggregate.statusLabel}
-                          </span>
+                          </Badge>
                           <div className="text-[10px] text-ink-muted font-medium">
                             {g.aggregate.statusSubLabel}
                           </div>
@@ -869,7 +867,7 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
                           }
                           className={`p-2 rounded-xl inline-flex items-center justify-center transition cursor-pointer ${
                             g.po.invoiceNumber
-                              ? "bg-slate-100 hover:bg-slate-200 text-slate-700"
+                              ? "bg-soft hover:bg-soft text-ink-muted"
                               : "bg-accent-strong hover:bg-accent-strong-hover text-white shadow-xs"
                           }`}
                         >
@@ -902,19 +900,17 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
           size="lg"
           footer={
             <div className="flex items-center justify-end gap-2 w-full">
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={() => setSelectedGroup(null)}
-                className="px-4 py-2 border border-slate-300 rounded-xl text-xs font-bold text-ink-muted hover:bg-canvas cursor-pointer"
               >
                 Batal
               </Button>
               {previewDocumentData && (
-                <Button variant="unstyled"
+                <Button variant="secondary" size="sm"
                   type="button"
                   disabled={generatingPdf}
                   onClick={handleDownloadPreviewPdf}
-                  className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white text-xs font-bold rounded-xl cursor-pointer inline-flex items-center gap-1.5"
                 >
                   {generatingPdf ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -924,11 +920,10 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
                   <span>Download PDF</span>
                 </Button>
               )}
-              <Button variant="unstyled"
+              <Button variant="primary" size="sm"
                 type="submit"
                 form="po-invoice-form"
                 disabled={submitting || generatingPdf}
-                className="px-5 py-2 bg-accent-strong hover:bg-accent-strong-hover disabled:opacity-50 text-white text-xs font-bold rounded-xl cursor-pointer shadow-xs inline-flex items-center gap-1.5"
               >
                 {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 <span>
@@ -940,14 +935,14 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
             </div>
           }
         >
-          <div className="mb-4 flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
-            <div className="inline-flex bg-slate-100 p-1 rounded-xl gap-1">
+          <div className="mb-4 flex items-center justify-between gap-2 pb-2 border-b border-line">
+            <div className="inline-flex bg-soft p-1 rounded-xl gap-1">
               <Button variant="unstyled"
                 type="button"
                 onClick={() => setModalViewMode("FORM")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
                   modalViewMode === "FORM"
-                    ? "bg-white text-ink shadow-2xs"
+                    ? "bg-surface text-ink shadow-2xs"
                     : "text-ink-muted hover:text-ink"
                 }`}
               >
@@ -1002,7 +997,7 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
             className={`space-y-4 ${modalViewMode === "PREVIEW" ? "hidden" : ""}`}
           >
             {modalError && (
-              <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-start gap-2">
+              <div className="p-3 rounded-xl bg-danger-soft border border-danger/30 text-danger text-xs font-semibold flex items-start gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{modalError}</span>
               </div>
@@ -1043,7 +1038,7 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-ink-muted mb-1">
                   Nomor Invoice Resmi *
                 </label>
                 <Input unstyled
@@ -1055,11 +1050,11 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
                     setInvoiceNumberInput(e.target.value);
                   }}
                   placeholder="Contoh: 101/DEMO/XI/2026"
-                  className="w-full px-3 py-2 text-xs font-mono font-bold border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-accent focus:outline-hidden"
+                  className="w-full px-3 py-2 text-xs font-mono font-bold border border-line-strong rounded-xl bg-surface focus:ring-2 focus:ring-accent/20 focus:border-accent focus:outline-hidden"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-ink-muted mb-1">
                   Tanggal Invoice *
                 </label>
                 <Input unstyled
@@ -1075,14 +1070,14 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
                       );
                     }
                   }}
-                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-accent focus:outline-hidden"
+                  className="w-full px-3 py-2 text-xs border border-line-strong rounded-xl bg-surface focus:ring-2 focus:ring-accent/20 focus:border-accent focus:outline-hidden"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-ink-muted mb-1">
                   Nomor Faktur Pajak Coretax
                 </label>
                 <Input unstyled
@@ -1090,18 +1085,18 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
                   value={taxInvoiceNumberInput}
                   onChange={(e) => setTaxInvoiceNumberInput(e.target.value)}
                   placeholder="Contoh: 04002600000000001"
-                  className="w-full px-3 py-2 text-xs font-mono border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-accent focus:outline-hidden"
+                  className="w-full px-3 py-2 text-xs font-mono border border-line-strong rounded-xl bg-surface focus:ring-2 focus:ring-accent/20 focus:border-accent focus:outline-hidden"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-ink-muted mb-1">
                   Tanggal Faktur Pajak Coretax
                 </label>
                 <Input unstyled
                   type="date"
                   value={taxInvoiceDateInput}
                   onChange={(e) => setTaxInvoiceDateInput(e.target.value)}
-                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-accent focus:outline-hidden"
+                  className="w-full px-3 py-2 text-xs border border-line-strong rounded-xl bg-surface focus:ring-2 focus:ring-accent/20 focus:border-accent focus:outline-hidden"
                 />
               </div>
             </div>
@@ -1137,8 +1132,8 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
             </div>
 
             {selectedGroup.isLegacyInvoice ? (
-              <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900 leading-relaxed flex items-start gap-2">
-                <FileCheck2 className="w-4 h-4 shrink-0 mt-0.5 text-amber-700" />
+              <div className="p-3 rounded-xl bg-warning-soft border border-warning/30 text-[11px] text-warning leading-relaxed flex items-start gap-2">
+                <FileCheck2 className="w-4 h-4 shrink-0 mt-0.5 text-warning" />
                 <span>
                   <strong>Mode Legacy Cut-Off:</strong> PO ini bertanda
                   pra-cutoff. Sistem hanya menyimpan arsip nomor dan berkas
@@ -1147,7 +1142,7 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
                 </span>
               </div>
             ) : (
-              <div className="p-3 rounded-xl bg-accent-soft/70 border border-accent/30 text-[11px] text-blue-900 leading-relaxed flex items-start gap-2">
+              <div className="p-3 rounded-xl bg-accent-soft/70 border border-accent/30 text-[11px] text-info leading-relaxed flex items-start gap-2">
                 <FileCheck2 className="w-4 h-4 shrink-0 mt-0.5 text-accent-strong" />
                 <span>
                   <strong>Otomatisasi Akuntansi:</strong> Menyimpan invoice ini

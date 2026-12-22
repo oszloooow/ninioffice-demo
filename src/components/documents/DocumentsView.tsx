@@ -1,5 +1,6 @@
 "use client";
 
+import { ActionButton, Badge, Card } from "@/ui/niniworks";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useMemo, useState } from "react";
@@ -273,9 +274,9 @@ export default function DocumentsView({
       label: "Kategori",
       sortable: true,
       render: (doc) => (
-        <span className="inline-flex px-2.5 py-0.5 rounded-full bg-accent-soft text-accent-strong text-[11px] font-bold whitespace-nowrap">
+        <Badge tone="accent" dot={false}>
           {doc.category}
-        </span>
+        </Badge>
       ),
     },
     {
@@ -300,7 +301,7 @@ export default function DocumentsView({
       sortValue: (doc) => doc.uploadedAt ?? "",
       render: (doc) => (
         <div className="text-xs whitespace-nowrap">
-          <div className="font-medium text-slate-700">
+          <div className="font-medium text-ink-muted">
             {doc.uploadedByName || "-"}
           </div>
           <div className="text-[10px] text-ink-subtle">
@@ -319,33 +320,12 @@ export default function DocumentsView({
           <div className="inline-flex items-center justify-end gap-1">
             {safe && (
               <>
-                <Button variant="unstyled"
-                  type="button"
-                  title="Pratinjau"
-                  onClick={() => setPreviewDoc(doc)}
-                  className="p-1.5 rounded-lg text-ink-muted hover:bg-slate-100 hover:text-ink cursor-pointer transition"
-                >
-                  <Eye className="w-4 h-4" />
-                </Button>
-                <Button variant="unstyled"
-                  type="button"
-                  title="Unduh"
-                  onClick={() => downloadFile(doc.fileUrl, doc.fileName)}
-                  className="p-1.5 rounded-lg text-ink-muted hover:bg-slate-100 hover:text-accent-strong cursor-pointer transition"
-                >
-                  <Download className="w-4 h-4" />
-                </Button>
+                <ActionButton label="Pratinjau" icon={<Eye />} tone="neutral" onClick={() => setPreviewDoc(doc)} />
+                <ActionButton label="Unduh" icon={<Download />} tone="accent" onClick={() => downloadFile(doc.fileUrl, doc.fileName)} />
               </>
             )}
             {canDelete && (
-              <Button variant="unstyled"
-                type="button"
-                title="Hapus Dokumen"
-                onClick={() => setDeleteTarget(doc)}
-                className="p-1.5 rounded-lg text-ink-muted hover:bg-rose-50 hover:text-rose-600 cursor-pointer transition"
-              >
-                <Trash2 className="w-4 h-4" />
-              </Button>
+              <ActionButton label="Hapus Dokumen" icon={<Trash2 />} tone="danger" onClick={() => setDeleteTarget(doc)} />
             )}
           </div>
         );
@@ -354,7 +334,7 @@ export default function DocumentsView({
   ];
 
   const inputClass =
-    "w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white text-ink focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-accent";
+    "w-full px-3 py-2 text-xs border border-line-strong rounded-xl bg-surface text-ink focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent";
 
   return (
     <div className="space-y-4">
@@ -372,10 +352,9 @@ export default function DocumentsView({
 
         <div className="flex flex-wrap items-center gap-2">
           {canCreate && (
-            <Button variant="unstyled"
+            <Button variant="primary" size="sm"
               type="button"
               onClick={openUploadModal}
-              className="px-3.5 py-2 rounded-xl bg-accent-strong hover:bg-accent-strong-hover text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-2xs transition"
             >
               <Plus className="w-4 h-4" />
               <span>Unggah Dokumen</span>
@@ -385,24 +364,17 @@ export default function DocumentsView({
       </div>
 
       {pageError && (
-        <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-700 flex items-center justify-between gap-2">
+        <div className="rounded-xl border border-danger/30 bg-danger-soft px-4 py-3 text-xs text-danger flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{pageError}</span>
           </div>
-          <Button variant="unstyled"
-            type="button"
-            onClick={() => setPageError(null)}
-            className="p-1 rounded-lg hover:bg-rose-100 cursor-pointer"
-            aria-label="Tutup pesan error"
-          >
-            <X className="w-3.5 h-3.5" />
-          </Button>
+          <ActionButton label="Tutup pesan error" icon={<X />} tone="danger" onClick={() => setPageError(null)} />
         </div>
       )}
 
       {/* Filter Bar */}
-      <div className="bg-white border border-line rounded-2xl p-3.5 space-y-3 shadow-2xs">
+      <Card className="space-y-3">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-2.5">
           <div className="relative md:col-span-2">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-ink-subtle" />
@@ -411,7 +383,7 @@ export default function DocumentsView({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari judul, nama berkas, PO, proyek, atau catatan..."
-              className="w-full pl-9 pr-3 py-2 text-xs border border-slate-300 rounded-xl bg-white"
+              className="w-full pl-9 pr-3 py-2 text-xs border border-line-strong rounded-xl bg-surface"
             />
           </div>
 
@@ -452,15 +424,15 @@ export default function DocumentsView({
               onClick={() => setCategoryFilter(cat)}
               className={`px-3 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap cursor-pointer border transition ${
                 categoryFilter === cat
-                  ? "bg-slate-900 text-white border-slate-900"
-                  : "bg-white text-ink-muted border-line hover:bg-canvas"
+                  ? "bg-ink text-white border-ink"
+                  : "bg-surface text-ink-muted border-line hover:bg-canvas"
               }`}
             >
               {cat === "ALL" ? "Semua Kategori" : cat}
             </Button>
           ))}
         </div>
-      </div>
+      </Card>
 
       {/* Document Table */}
       <DataTable
@@ -483,19 +455,17 @@ export default function DocumentsView({
           size="md"
           footer={
             <>
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 disabled={saving}
                 onClick={() => setUploadOpen(false)}
-                className="px-4 py-2 rounded-xl border border-slate-300 text-ink-muted text-xs font-semibold hover:bg-canvas cursor-pointer disabled:opacity-50"
               >
                 Batal
               </Button>
-              <Button variant="unstyled"
+              <Button variant="primary" size="sm"
                 type="submit"
                 form="upload-document-form"
                 disabled={saving || !formFileUrl}
-                className="px-5 py-2 rounded-xl bg-accent-strong hover:bg-accent-strong-hover text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition"
               >
                 {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 <span>Simpan Dokumen</span>
@@ -509,7 +479,7 @@ export default function DocumentsView({
             className="space-y-3.5 text-xs"
           >
             {modalError && (
-              <div className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs text-rose-700 flex items-start gap-2">
+              <div className="rounded-xl border border-danger/30 bg-danger-soft px-3 py-2.5 text-xs text-danger flex items-start gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{modalError}</span>
               </div>
@@ -535,7 +505,7 @@ export default function DocumentsView({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block font-bold text-slate-700 mb-1">
+                <label className="block font-bold text-ink-muted mb-1">
                   Kategori Dokumen
                 </label>
                 <select
@@ -553,7 +523,7 @@ export default function DocumentsView({
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">
+                <label className="block font-bold text-ink-muted mb-1">
                   Judul Dokumen
                 </label>
                 <Input unstyled
@@ -569,7 +539,7 @@ export default function DocumentsView({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block font-bold text-slate-700 mb-1">
+                <label className="block font-bold text-ink-muted mb-1">
                   Project (Opsional)
                 </label>
                 <select
@@ -589,7 +559,7 @@ export default function DocumentsView({
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">
+                <label className="block font-bold text-ink-muted mb-1">
                   Nomor PO (Opsional)
                 </label>
                 <Input unstyled
@@ -603,7 +573,7 @@ export default function DocumentsView({
             </div>
 
             <div>
-              <label className="block font-bold text-slate-700 mb-1">
+              <label className="block font-bold text-ink-muted mb-1">
                 Catatan (Opsional)
               </label>
               <textarea

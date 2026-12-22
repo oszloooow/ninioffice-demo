@@ -1,5 +1,7 @@
 "use client";
 
+import { ActionButton, Card } from "@/ui/niniworks";
+import { Select } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useCallback, useMemo, useState } from "react";
@@ -232,9 +234,9 @@ export default function TaxCalculatorPanel({
     : 0;
 
   return (
-    <div className="bg-white border border-line rounded-2xl p-5 sm:p-6 shadow-xs space-y-5">
+    <Card className="space-y-5">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line pb-4">
         <div className="flex items-start gap-3">
           <div className="w-9 h-9 rounded-xl bg-accent-soft text-accent-strong flex items-center justify-center shrink-0">
             <ReceiptText className="w-5 h-5" />
@@ -254,12 +256,11 @@ export default function TaxCalculatorPanel({
         </div>
 
         <div className="flex items-center gap-2 no-print">
-          <div className="flex items-center gap-1.5 bg-canvas border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs">
+          <div className="flex items-center gap-1.5 bg-canvas border border-line-strong rounded-xl px-2.5 py-1.5 text-xs">
             <Calendar className="w-3.5 h-3.5 text-ink-muted" />
-            <select
+            <Select
               value={selectedYear}
               onChange={(e) => handleYearChange(Number(e.target.value))}
-              className="bg-transparent font-bold text-ink focus:outline-hidden cursor-pointer"
               aria-label="Pilih tahun pajak"
             >
               {yearOptions.map((y) => (
@@ -267,13 +268,12 @@ export default function TaxCalculatorPanel({
                   Tahun {y}
                 </option>
               ))}
-            </select>
+            </Select>
           </div>
 
-          <Button variant="unstyled"
+          <Button variant="secondary" size="sm"
             type="button"
             onClick={handleExportCsv}
-            className="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-canvas text-slate-700 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export Excel</span>
@@ -286,8 +286,8 @@ export default function TaxCalculatorPanel({
           role="alert"
           className={`p-3 rounded-xl border text-xs font-semibold flex items-center gap-2 ${
             banner.type === "success"
-              ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-              : "bg-rose-50 border-rose-200 text-rose-800"
+              ? "bg-success-soft border-success/30 text-success"
+              : "bg-danger-soft border-danger/30 text-danger"
           }`}
         >
           {banner.type === "success" ? (
@@ -310,10 +310,10 @@ export default function TaxCalculatorPanel({
           </div>
         </div>
         <div className="p-3.5 rounded-xl bg-accent-soft/70 border border-accent/30">
-          <div className="text-[10px] font-bold uppercase text-blue-800">
+          <div className="text-[10px] font-bold uppercase text-info">
             Total PPN Keluaran
           </div>
-          <div className="text-base font-mono font-extrabold text-blue-950 mt-1">
+          <div className="text-base font-mono font-extrabold text-info mt-1">
             {formatIDR(summary.totals.ppnKeluaranTotal)}
           </div>
           <div className="text-[10px] text-accent-strong mt-0.5">
@@ -321,22 +321,22 @@ export default function TaxCalculatorPanel({
             {formatIDR(summary.totals.ppnBelumCair)}
           </div>
         </div>
-        <div className="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
-          <div className="text-[10px] font-bold uppercase text-emerald-800">
+        <div className="p-3.5 rounded-xl bg-success-soft/70 border border-success/30">
+          <div className="text-[10px] font-bold uppercase text-success">
             Total Pajak Masukan
           </div>
-          <div className="text-base font-mono font-extrabold text-emerald-900 mt-1">
+          <div className="text-base font-mono font-extrabold text-success mt-1">
             {formatIDR(summary.totals.pajakMasukan)}
           </div>
         </div>
-        <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200">
-          <div className="text-[10px] font-bold uppercase text-amber-800">
+        <div className="p-3.5 rounded-xl bg-warning-soft/70 border border-warning/30">
+          <div className="text-[10px] font-bold uppercase text-warning">
             Total PPN Wajib Bayar
           </div>
-          <div className="text-base font-mono font-extrabold text-amber-950 mt-1">
+          <div className="text-base font-mono font-extrabold text-warning mt-1">
             {formatIDR(summary.totals.ppnWajibBayar)}
           </div>
-          <div className="text-[10px] text-amber-800 mt-0.5">
+          <div className="text-[10px] text-warning mt-0.5">
             {summary.totals.paidCount} Lunas / {summary.totals.pendingCount}{" "}
             Belum Lunas
           </div>
@@ -353,7 +353,7 @@ export default function TaxCalculatorPanel({
         ) : (
           <table className="w-full text-xs border-collapse">
             <thead>
-              <tr className="bg-slate-100 text-slate-700 uppercase font-bold text-[10px]">
+              <tr className="bg-soft text-ink-muted uppercase font-bold text-[10px]">
                 <th className="py-2.5 px-3 text-left">Masa Pajak</th>
                 <th className="py-2.5 px-3 text-right">DPP (11/12)</th>
                 <th className="py-2.5 px-3 text-right">PPN Keluaran</th>
@@ -367,7 +367,7 @@ export default function TaxCalculatorPanel({
                 <th className="py-2.5 px-3 text-center no-print">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 font-mono">
+            <tbody className="divide-y divide-line font-mono">
               {summary.months.map((row) => (
                 <tr key={row.id} className="hover:bg-canvas">
                   <td className="py-2.5 px-3 font-sans font-bold text-ink">
@@ -375,7 +375,7 @@ export default function TaxCalculatorPanel({
                       <span>{row.monthLabel}</span>
                       {row.isHistoricalLocked && (
                         <span
-                          className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-slate-100 text-ink-muted text-[9px] font-semibold"
+                          className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-soft text-ink-muted text-[9px] font-semibold"
                           title="Masa pajak historis terkunci (LUNAS)"
                         >
                           <Lock className="w-2.5 h-2.5" />
@@ -389,7 +389,7 @@ export default function TaxCalculatorPanel({
                       </div>
                     )}
                   </td>
-                  <td className="py-2.5 px-3 text-right text-slate-700">
+                  <td className="py-2.5 px-3 text-right text-ink-muted">
                     {formatIDR(row.omset)}
                   </td>
                   <td className="py-2.5 px-3 text-right font-bold text-ink">
@@ -398,13 +398,13 @@ export default function TaxCalculatorPanel({
                   <td className="py-2.5 px-3 text-right text-[10px] font-sans">
                     {row.invoiceCount > 0 ? (
                       <div className="space-y-0.5">
-                        <div className="text-emerald-700 font-semibold">
+                        <div className="text-success font-semibold">
                           Cair:{" "}
                           <span className="font-mono">
                             {formatIDR(row.ppnSudahCair)}
                           </span>
                         </div>
-                        <div className="text-amber-700 font-semibold">
+                        <div className="text-warning font-semibold">
                           Belum:{" "}
                           <span className="font-mono">
                             {formatIDR(row.ppnBelumCair)}
@@ -415,7 +415,7 @@ export default function TaxCalculatorPanel({
                       <span className="text-ink-subtle">-</span>
                     )}
                   </td>
-                  <td className="py-2.5 px-3 text-right text-emerald-700 font-semibold">
+                  <td className="py-2.5 px-3 text-right text-success font-semibold">
                     {row.pajakMasukan > 0
                       ? `(${formatIDR(row.pajakMasukan)})`
                       : formatIDR(0)}
@@ -427,8 +427,8 @@ export default function TaxCalculatorPanel({
                     <span
                       className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                         row.status === "LUNAS"
-                          ? "bg-emerald-100 text-emerald-800"
-                          : "bg-amber-100 text-amber-800"
+                          ? "bg-success-soft text-success"
+                          : "bg-warning-soft text-warning"
                       }`}
                     >
                       {row.status === "LUNAS" ? "LUNAS" : "PENDING"}
@@ -457,17 +457,9 @@ export default function TaxCalculatorPanel({
                   </td>
                   <td className="py-2.5 px-3 text-center no-print">
                     {canUpdateTax ? (
-                      <Button variant="unstyled"
-                        type="button"
-                        onClick={() => openEditModal(row)}
-                        className="p-1.5 rounded-lg bg-accent-soft hover:bg-blue-100 text-accent-strong inline-flex items-center justify-center cursor-pointer"
-                        title="Atur Pajak Masukan / Catat Setoran NTPN"
-                        aria-label="Atur Pajak Masukan / Catat Setoran NTPN"
-                      >
-                        <Edit3 className="w-3.5 h-3.5" />
-                      </Button>
+                      <ActionButton label="Atur Pajak Masukan / Catat Setoran NTPN" icon={<Edit3 />} tone="info" onClick={() => openEditModal(row)} />
                     ) : (
-                      <span className="text-slate-300">-</span>
+                      <span className="text-ink-subtle">-</span>
                     )}
                   </td>
                 </tr>
@@ -489,7 +481,7 @@ export default function TaxCalculatorPanel({
             {modalError && (
               <div
                 role="alert"
-                className="p-3 rounded-xl border bg-rose-50 border-rose-200 text-rose-800 font-semibold flex items-center gap-2"
+                className="p-3 rounded-xl border bg-danger-soft border-danger/30 text-danger font-semibold flex items-center gap-2"
               >
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{modalError}</span>
@@ -514,10 +506,10 @@ export default function TaxCalculatorPanel({
               </div>
               {editingRow.invoiceCount > 0 && (
                 <div className="flex justify-between text-[11px] pt-1 border-t border-line/70">
-                  <span className="text-emerald-700 font-semibold">
+                  <span className="text-success font-semibold">
                     PO Sudah Cair: {formatIDR(editingRow.ppnSudahCair)}
                   </span>
-                  <span className="text-amber-700 font-semibold">
+                  <span className="text-warning font-semibold">
                     PO Belum Cair: {formatIDR(editingRow.ppnBelumCair)}
                   </span>
                 </div>
@@ -533,7 +525,7 @@ export default function TaxCalculatorPanel({
             </div>
 
             <div>
-              <label className="block font-bold text-slate-700 mb-1">
+              <label className="block font-bold text-ink-muted mb-1">
                 Pajak Masukan (Pengurang PPN)
               </label>
               <CurrencyInput
@@ -541,41 +533,40 @@ export default function TaxCalculatorPanel({
                 onChange={setPajakMasukanInput}
                 placeholder="Rp 0"
                 disabled={editingRow.isHistoricalLocked}
-                className="w-full h-10 px-3 border border-slate-300 rounded-xl bg-white font-mono font-bold disabled:bg-slate-100"
+                className="w-full h-10 px-3 border border-line-strong rounded-xl bg-surface font-mono font-bold disabled:bg-soft"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block font-bold text-slate-700 mb-1">
+                <label className="block font-bold text-ink-muted mb-1">
                   Status Masa Pajak
                 </label>
-                <select
+                <Select wrapperClassName="w-full"
                   value={statusInput}
                   onChange={(e) =>
                     setStatusInput(e.target.value as "PENDING" | "LUNAS")
                   }
-                  className="w-full h-10 px-3 border border-slate-300 rounded-xl bg-white font-bold"
                 >
                   <option value="PENDING">PENDING (Belum Lunas)</option>
                   <option value="LUNAS">LUNAS</option>
-                </select>
+                </Select>
               </div>
               <div>
-                <label className="block font-bold text-slate-700 mb-1">
+                <label className="block font-bold text-ink-muted mb-1">
                   Tanggal Setor / Bayar
                 </label>
                 <Input unstyled
                   type="date"
                   value={paidDateInput}
                   onChange={(e) => setPaidDateInput(e.target.value)}
-                  className="w-full h-10 px-3 border border-slate-300 rounded-xl bg-white font-mono"
+                  className="w-full h-10 px-3 border border-line-strong rounded-xl bg-surface font-mono"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block font-bold text-slate-700 mb-1">
+              <label className="block font-bold text-ink-muted mb-1">
                 Nomor Transaksi Penerimaan Negara (NTPN)
               </label>
               <Input unstyled
@@ -583,7 +574,7 @@ export default function TaxCalculatorPanel({
                 value={ntpnInput}
                 onChange={(e) => setNtpnInput(e.target.value.toUpperCase())}
                 placeholder="Contoh: A463574IL2G4R4LI"
-                className="w-full h-10 px-3 border border-slate-300 rounded-xl bg-white font-mono uppercase tracking-wider"
+                className="w-full h-10 px-3 border border-line-strong rounded-xl bg-surface font-mono uppercase tracking-wider"
               />
             </div>
 
@@ -593,13 +584,13 @@ export default function TaxCalculatorPanel({
                   type="checkbox"
                   checked={recordPaymentJournal}
                   onChange={(e) => setRecordPaymentJournal(e.target.checked)}
-                  className="mt-0.5 rounded border-slate-300 cursor-pointer"
+                  className="mt-0.5 rounded border-line-strong cursor-pointer"
                 />
                 <div>
-                  <span className="font-bold text-blue-950 block">
+                  <span className="font-bold text-info block">
                     Posting Jurnal Pelunasan PPN Otomatis (Anti Double-PPN)
                   </span>
-                  <span className="text-[11px] text-blue-800 block mt-0.5">
+                  <span className="text-[11px] text-info block mt-0.5">
                     Mencatat{" "}
                     <code>Debit 2400 (Hutang Pajak PPN) / Kredit Bank</code>{" "}
                     sebesar <b>{formatIDR(previewPayable)}</b> tanpa mendebit
@@ -611,20 +602,19 @@ export default function TaxCalculatorPanel({
               {recordPaymentJournal && (
                 <div className="pl-6 space-y-2.5">
                   <div>
-                    <label className="block text-[11px] font-bold text-blue-900 mb-1">
+                    <label className="block text-[11px] font-bold text-info mb-1">
                       Rekening Pembayar (Kredit)
                     </label>
-                    <select
+                    <Select wrapperClassName="w-full"
                       value={bankAccountInput}
                       onChange={(e) => setBankAccountInput(e.target.value)}
-                      className="w-full h-9 px-3 border border-blue-300 rounded-lg bg-white font-semibold"
                     >
                       {bankAccounts.map((acc) => (
                         <option key={acc.code} value={acc.code}>
                           {acc.code} - {acc.name}
                         </option>
                       ))}
-                    </select>
+                    </Select>
                   </div>
 
                   {pajakMasukanInput > 0 && (
@@ -635,9 +625,9 @@ export default function TaxCalculatorPanel({
                         onChange={(e) =>
                           setAdjustPajakMasukanJournal(e.target.checked)
                         }
-                        className="mt-0.5 rounded border-slate-300 cursor-pointer"
+                        className="mt-0.5 rounded border-line-strong cursor-pointer"
                       />
-                      <span className="text-[11px] text-blue-900">
+                      <span className="text-[11px] text-info">
                         Sesuaikan Kredit Pajak Masukan (
                         <code>Debit 2400 / Kredit 5180</code> sebesar{" "}
                         {formatIDR(pajakMasukanInput)})
@@ -648,18 +638,16 @@ export default function TaxCalculatorPanel({
               )}
             </div>
 
-            <div className="pt-2 flex justify-end gap-2 border-t border-slate-100">
-              <Button variant="unstyled"
+            <div className="pt-2 flex justify-end gap-2 border-t border-line">
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={() => setEditingRow(null)}
-                className="px-4 py-2 rounded-xl border border-slate-300 text-ink-muted font-bold hover:bg-canvas cursor-pointer"
               >
                 Batal
               </Button>
-              <Button variant="unstyled"
+              <Button variant="primary" size="sm"
                 type="submit"
                 disabled={saving}
-                className="px-5 py-2 rounded-xl bg-accent-strong hover:bg-accent-strong-hover text-white font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 {saving ? (
                   <>
@@ -674,6 +662,6 @@ export default function TaxCalculatorPanel({
           </form>
         </ModalShell>
       )}
-    </div>
+    </Card>
   );
 }
