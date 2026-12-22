@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 80" role="img" aria-label="Kaki surat demo">
+  <rect width="1200" height="80" fill="#ffffff"/>
+  <rect x="40" y="10" width="1120" height="3" fill="#0f172a"/>
+  <text x="600" y="46" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#475569">Jl. Contoh Raya No. 1, Jakarta · 021-5550100 · kontak@demo.niniworks.com</text>
+  <text x="600" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#94a3b8">Dokumen contoh demo, bukan dokumen resmi</text>
+</svg>

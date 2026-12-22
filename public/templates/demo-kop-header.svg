@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 160" role="img" aria-label="Kop surat demo">
+  <rect width="1200" height="160" fill="#ffffff"/>
+  <rect x="40" y="38" width="84" height="84" rx="16" fill="#0f172a"/>
+  <path d="M64 82l14 14 28-32" stroke="#38bdf8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="148" y="76" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#0f172a">PT DEMO NINIWORKS</text>
+  <text x="148" y="108" font-family="Arial, sans-serif" font-size="18" fill="#475569">Perusahaan contoh untuk demo Niniworks Office</text>
+  <rect x="40" y="144" width="1120" height="4" fill="#0f172a"/>
+</svg>
