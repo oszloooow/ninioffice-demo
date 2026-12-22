@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionButton } from "@/ui/niniworks";
+import { ActionButton, Badge, DataTable } from "@/ui/niniworks";
 import { Select, Textarea } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
@@ -321,87 +321,68 @@ export default function PeriodClosingPanel({
             <p>Belum ada arsip tutup buku periode.</p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-xs text-left">
-              <thead className="bg-soft text-ink-muted font-bold uppercase text-[10px] border-b border-line">
-                <tr>
-                  <th className="py-3 px-4">Periode</th>
-                  <th className="py-3 px-3">Tanggal Tutup</th>
-                  <th className="py-3 px-3">Pelaksana</th>
-                  <th className="py-3 px-3 text-right">Pendapatan</th>
-                  <th className="py-3 px-3 text-right">Laba Bersih</th>
-                  <th className="py-3 px-3 text-right">Total Aset</th>
-                  <th className="py-3 px-3 text-center">Jurnal Penutup</th>
-                  <th className="py-3 px-3 text-center">Status</th>
-                  <th className="py-3 px-4 text-center">Aksi</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-line">
-                {periods.map((c) => (
-                  <tr key={c.id} className="hover:bg-canvas">
-                    <td className="py-3 px-4">
-                      <div className="font-bold text-ink flex items-center gap-1.5">
-                        <span
-                          className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${
-                            c.periodType === "YEARLY"
-                              ? "bg-info-soft text-info"
-                              : "bg-info-soft text-info"
-                          }`}
-                        >
+          <div className="p-4">
+            <DataTable
+              rows={periods}
+              rowKey={(c) => c.id}
+              caption="Arsip tutup buku periode"
+              searchPlaceholder="Cari periode atau pelaksana..."
+              allowDensityToggle={false}
+              columns={[
+                {
+                  key: "period",
+                  header: "Periode",
+                  priority: 1,
+                  accessor: (c) => `${c.periodLabel} ${c.notes ?? ""} ${c.closedByName || c.closedBy}`,
+                  cell: (c) => (
+                    <div>
+                      <div className="flex items-center gap-1.5 font-bold text-ink">
+                        <Badge tone="info" dot={false} className="font-mono">
                           {c.periodType === "YEARLY" ? "TAHUNAN" : "BULANAN"}
-                        </span>
+                        </Badge>
                         <span>{c.periodLabel}</span>
                       </div>
-                      {c.notes && (
-                        <div className="text-[11px] text-ink-subtle italic mt-0.5">
-                          {c.notes}
-                        </div>
-                      )}
-                    </td>
-                    <td className="py-3 px-3 font-mono text-ink-muted whitespace-nowrap">
-                      {c.closedAt.slice(0, 10)}
-                    </td>
-                    <td className="py-3 px-3 font-semibold text-ink-muted whitespace-nowrap">
-                      {c.closedByName || c.closedBy}
-                    </td>
-                    <td className="py-3 px-3 text-right font-mono font-semibold text-ink whitespace-nowrap">
-                      {formatIDR(c.totalRevenue)}
-                    </td>
-                    <td className="py-3 px-3 text-right font-mono font-extrabold text-success whitespace-nowrap">
-                      {formatIDR(c.netProfit)}
-                    </td>
-                    <td className="py-3 px-3 text-right font-mono font-bold text-ink whitespace-nowrap">
-                      {formatIDR(c.totalAssets)}
-                    </td>
-                    <td className="py-3 px-3 text-center font-mono text-[11px]">
-                      {c.journalTxId || "-"}
-                    </td>
-                    <td className="py-3 px-3 text-center whitespace-nowrap">
-                      {c.status === "CLOSED" ? (
-                        <span className="px-2.5 py-1 rounded-full bg-success-soft text-success font-bold text-[10px] inline-flex items-center gap-1">
-                          <CheckCircle2 className="w-3 h-3" />
-                          <span>CLOSED</span>
-                        </span>
-                      ) : (
-                        <span className="px-2.5 py-1 rounded-full bg-warning-soft text-warning font-bold text-[10px] inline-flex items-center gap-1">
-                          <RotateCcw className="w-3 h-3" />
-                          <span>REOPENED</span>
-                        </span>
-                      )}
-                    </td>
-                    <td className="py-3 px-4 text-center whitespace-nowrap">
-                      <div className="inline-flex items-center gap-1.5">
-                        <ActionButton label="Lihat Snapshot Saldo" icon={<Eye />} tone="info" onClick={() => { setSnapshotSearch(""); setSelectedSnapshot(c); }} />
-                        <ActionButton label="Unduh CSV Snapshot" icon={<Download />} tone="neutral" onClick={() => handleExportSnapshot(c)} />
-                        {c.status === "CLOSED" && canReopen && (
-                          <ActionButton label="Buka Kembali Periode" icon={<RotateCcw />} tone="danger" onClick={() => setReopenTarget(c)} />
-                        )}
+                      <div className="mt-0.5 text-xs text-ink-muted">
+                        <span className="font-mono">{c.closedAt.slice(0, 10)}</span> · {c.closedByName || c.closedBy} · Jurnal: <span className="font-mono">{c.journalTxId || "-"}</span>
                       </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                      {c.notes && <div className="mt-0.5 text-xs italic text-ink-subtle">{c.notes}</div>}
+                    </div>
+                  ),
+                },
+                { key: "rev", header: "Pendapatan", priority: 2, align: "right", accessor: (c) => c.totalRevenue, cell: (c) => <span className="font-mono font-semibold text-ink">{formatIDR(c.totalRevenue)}</span> },
+                { key: "profit", header: "Laba Bersih", priority: 1, align: "right", accessor: (c) => c.netProfit, cell: (c) => <span className="font-mono font-extrabold text-success">{formatIDR(c.netProfit)}</span> },
+                { key: "assets", header: "Total Aset", priority: 2, align: "right", accessor: (c) => c.totalAssets, cell: (c) => <span className="font-mono font-bold text-ink">{formatIDR(c.totalAssets)}</span> },
+                {
+                  key: "status",
+                  header: "Status",
+                  priority: 1,
+                  align: "center",
+                  accessor: (c) => c.status,
+                  cell: (c) =>
+                    c.status === "CLOSED" ? (
+                      <Badge tone="success" dot={false}><CheckCircle2 className="h-3 w-3" />CLOSED</Badge>
+                    ) : (
+                      <Badge tone="warning" dot={false}><RotateCcw className="h-3 w-3" />REOPENED</Badge>
+                    ),
+                },
+                {
+                  key: "actions",
+                  header: "Aksi",
+                  priority: 1,
+                  align: "center",
+                  sortable: false,
+                  cell: (c) => (
+                    <div className="inline-flex items-center gap-1.5">
+                      <ActionButton label="Lihat Snapshot Saldo" icon={<Eye />} tone="info" onClick={() => { setSnapshotSearch(""); setSelectedSnapshot(c); }} />
+                      <ActionButton label="Unduh CSV Snapshot" icon={<Download />} tone="neutral" onClick={() => handleExportSnapshot(c)} />
+                      {c.status === "CLOSED" && canReopen && (
+                        <ActionButton label="Buka Kembali Periode" icon={<RotateCcw />} tone="danger" onClick={() => setReopenTarget(c)} />
+                      )}
+                    </div>
+                  ),
+                },
+              ]}
+            />
           </div>
         )}
       </div>

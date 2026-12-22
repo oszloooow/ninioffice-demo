@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionButton, Card } from "@/ui/niniworks";
+import { ActionButton, Card, DataTable } from "@/ui/niniworks";
 import { Select, Textarea } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
@@ -594,51 +594,45 @@ export default function PettyCashView({
               Belum ada pencairan Top-Up Kas Kecil yang disetujui pada periode ini.
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-xs text-left">
-                <thead className="bg-canvas border-b border-line text-[10px] font-bold uppercase text-ink-muted">
-                  <tr>
-                    <th className="py-2.5 px-3">Tanggal</th>
-                    <th className="py-2.5 px-3">Kode</th>
-                    <th className="py-2.5 px-3">Judul &amp; Keterangan</th>
-                    <th className="py-2.5 px-3">Jurnal</th>
-                    <th className="py-2.5 px-3 text-right">Nominal Top-Up</th>
-                    <th className="py-2.5 px-3 text-center">Bukti</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-line">
-                  {filteredTopups.map((t) => (
-                    <tr key={t.id} className="hover:bg-canvas/70">
-                      <td className="py-2.5 px-3 font-mono whitespace-nowrap">
-                        {t.date}
-                      </td>
-                      <td className="py-2.5 px-3 font-mono font-bold text-ink-muted">
-                        {t.id}
-                      </td>
-                      <td className="py-2.5 px-3">
+            <div className="p-4">
+              <DataTable
+                rows={filteredTopups}
+                rowKey={(t) => t.id}
+                caption="Riwayat pencairan uang muka kas kecil"
+                searchPlaceholder="Cari kode atau judul..."
+                allowDensityToggle={false}
+                columns={[
+                  { key: "date", header: "Tanggal", priority: 1, accessor: (t) => t.date, cell: (t) => <span className="font-mono">{t.date}</span> },
+                  { key: "id", header: "Kode", priority: 2, accessor: (t) => t.id, cell: (t) => <span className="font-mono font-bold text-ink-muted">{t.id}</span> },
+                  {
+                    key: "title",
+                    header: "Judul & Keterangan",
+                    priority: 1,
+                    accessor: (t) => `${t.title} ${t.description ?? ""}`,
+                    cell: (t) => (
+                      <div>
                         <div className="font-semibold text-ink">{t.title}</div>
-                        {t.description && (
-                          <div className="text-[11px] text-ink-muted">{t.description}</div>
-                        )}
-                      </td>
-                      <td className="py-2.5 px-3 font-mono text-[11px] text-ink-muted">
-                        D:{t.debitAccount} / K:{t.creditAccount}
-                      </td>
-                      <td className="py-2.5 px-3 text-right font-mono font-bold text-success">
-                        {formatIDR(t.amount)}
-                      </td>
-                      <td className="py-2.5 px-3 text-center">
-                        {t.transferProofUrl &&
-                        isSafeAssetUrl(t.transferProofUrl, { allowPdfDataUri: true }) ? (
-                          <ActionButton label="Lihat bukti transfer" icon={<Eye />} tone="info" onClick={() => setPreviewDoc({ url: t.transferProofUrl!, name: t.transferProofName || `${t.id}.pdf`, }) } />
-                        ) : (
-                          <span className="text-ink-subtle">-</span>
-                        )}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+                        {t.description && <div className="text-xs text-ink-muted">{t.description}</div>}
+                      </div>
+                    ),
+                  },
+                  { key: "journal", header: "Jurnal", priority: 3, sortable: false, cell: (t) => <span className="font-mono text-xs text-ink-muted">D:{t.debitAccount} / K:{t.creditAccount}</span> },
+                  { key: "amount", header: "Nominal Top-Up", priority: 1, align: "right", accessor: (t) => t.amount, cell: (t) => <span className="font-mono font-bold text-success">{formatIDR(t.amount)}</span> },
+                  {
+                    key: "proof",
+                    header: "Bukti",
+                    priority: 2,
+                    align: "center",
+                    sortable: false,
+                    cell: (t) =>
+                      t.transferProofUrl && isSafeAssetUrl(t.transferProofUrl, { allowPdfDataUri: true }) ? (
+                        <ActionButton label="Lihat bukti transfer" icon={<Eye />} tone="info" onClick={() => setPreviewDoc({ url: t.transferProofUrl!, name: t.transferProofName || `${t.id}.pdf` })} />
+                      ) : (
+                        <span className="text-ink-subtle">-</span>
+                      ),
+                  },
+                ]}
+              />
             </div>
           )}
         </div>
