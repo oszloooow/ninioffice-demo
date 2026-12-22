@@ -14,6 +14,7 @@ const PUBLIC_PATHS = [
   "/_next",
   "/favicon.ico",
   "/robots.txt",
+  "/brand",
   "/uploads",
   "/templates",
 ];
@@ -83,6 +84,6 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|robots.txt|uploads/|templates/).*)",
+    "/((?!_next/static|_next/image|favicon.ico|robots.txt|brand/|uploads/|templates/).*)",
   ],
 };
