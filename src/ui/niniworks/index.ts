@@ -20,17 +20,11 @@ export {
 } from "./table-logic";
 export {
   Button,
-  buttonClass,
-  ActionGroup,
+  buttonClass, ActionGroup,
   type ButtonProps,
   type ButtonVariant,
   type ButtonSize,
 } from "./button";
-export {
-  ActionButton,
-  type ActionButtonProps,
-  type ActionTone,
-} from "./action-button";
 export { Badge, type BadgeTone } from "./badge";
 export { Card, CardHeader, StatCard, PageHeader } from "./card";
 export { EmptyState, Skeleton } from "./states";

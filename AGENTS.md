@@ -15,3 +15,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Aturan demo (office)
+
+- Repo ini demo mandiri, klon 1:1 aplikasi keuangan klien. Dilarang memasukkan nama, data, atau rahasia klien, dan dilarang path atau symlink ke repo klien.
+- Database hanya PGlite per pengunjung (`src/db/demo-sessions.ts`); tidak ada `DATABASE_URL` Postgres. Service tetap memakai `db` global yang me-resolve database pengunjung.
+- Perubahan data awal ada di `src/db/seed-demo.ts` dan `src/db/seed-operasional.ts` (lewat service, bukan SQL langsung). Label seed memakai peran, bukan nama orang.
+- Semua gateway luar (email, S3, backup, OAuth) harus tunduk pada `isDemoMode()` di `src/lib/demo-mode.ts`.
+- Next `serverExternalPackages` wajib memuat `@electric-sql/pglite`.

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Stempel demo">
+  <circle cx="100" cy="100" r="92" fill="none" stroke="#1d4ed8" stroke-width="6"/>
+  <circle cx="100" cy="100" r="70" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="100" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#1d4ed8">PT DEMO</text>
+  <text x="100" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#1d4ed8">NINIWORKS</text>
+</svg>

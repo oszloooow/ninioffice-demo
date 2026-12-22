@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="100" viewBox="0 0 280 100">
+  <path d="M24 68 C45 20, 62 20, 70 60 C78 88, 95 28, 118 46 C132 58, 130 72, 152 54 C172 38, 198 62, 246 48" fill="none" stroke="#1f1a14" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+  <path d="M36 78 L236 70" fill="none" stroke="#1f1a14" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+  <text x="140" y="94" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#5c534a" text-anchor="middle" letter-spacing="2">CONTOH TANDA TANGAN</text>
+</svg>

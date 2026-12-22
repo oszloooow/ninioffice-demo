@@ -2,7 +2,7 @@ import type { ButtonHTMLAttributes, ReactNode, Ref } from "react";
 import { Loader2 } from "lucide-react";
 import { cn } from "./cn";
 
-export type ButtonVariant = "primary" | "secondary" | "soft" | "ghost" | "danger";
+export type ButtonVariant = "primary" | "secondary" | "soft" | "ghost" | "danger" | "unstyled";
 export type ButtonSize = "sm" | "md" | "lg";
 
 const base =
@@ -18,6 +18,7 @@ const variants: Record<ButtonVariant, string> = {
   soft: "bg-accent-soft text-accent-strong hover:bg-accent-tint hover:text-accent-strong-hover",
   ghost: "text-ink-muted hover:bg-soft hover:text-ink",
   danger: "border-[1.5px] border-line-strong bg-danger text-white hover:bg-danger/90",
+  unstyled: "",
 };
 
 // Satu tinggi (44px) di semua layar. Label satu baris: wadahnya yang turun baris, bukan teksnya.
@@ -33,27 +34,17 @@ export function buttonClass(
   size: ButtonSize = "md",
   className?: string,
 ) {
+  if (variant === "unstyled") return cn(className);
   return cn(base, variants[variant], sizes[size], className);
 }
 
 /**
- * Kumpulan tombol aksi per baris data (disarankan berisi <ActionButton /> berbasis ikon).
- * Tersusun sejajar horizontal dan rata kanan agar baris tabel tetap ringkas.
+ * Kumpulan tombol aksi per baris data. Semua tombol sama lebar:
+ * di HP dua kolom penuh (sisa ganjil melebar), di tabel ditumpuk selebar label terpanjang.
  */
-export function ActionGroup({
-  children,
-  className,
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
+export function ActionGroup({ children }: { children: ReactNode }) {
   return (
-    <div
-      className={cn(
-        "inline-flex flex-wrap items-center justify-end gap-1.5",
-        className,
-      )}
-    >
+    <div className="grid w-full grid-cols-2 gap-2 @max-2xl:[&>:last-child:nth-child(odd)]:col-span-2 @2xl:ml-auto @2xl:w-max @2xl:grid-cols-1">
       {children}
     </div>
   );

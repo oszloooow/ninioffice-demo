@@ -7,6 +7,7 @@ import {
   useState,
   type InputHTMLAttributes,
   type ReactNode,
+  type Ref,
   type SelectHTMLAttributes,
   type TextareaHTMLAttributes,
 } from "react";
@@ -79,6 +80,8 @@ export interface InputProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, "size">,
     FieldMeta {
   wrapperClassName?: string;
+  unstyled?: boolean;
+  ref?: Ref<HTMLInputElement>;
 }
 
 export function Input({
@@ -89,10 +92,23 @@ export function Input({
   className,
   id,
   required,
+  unstyled,
   ...props
 }: InputProps) {
   const auto = useId();
   const fid = id ?? auto;
+  if (unstyled) {
+    return (
+      <input
+        id={fid}
+        required={required}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={describedBy(fid, { hint, error })}
+        className={className}
+        {...props}
+      />
+    );
+  }
   return (
     <FieldShell
       id={fid}
