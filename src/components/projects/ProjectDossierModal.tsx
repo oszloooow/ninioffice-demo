@@ -1,5 +1,7 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
+import { Select } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -1006,17 +1008,16 @@ export default function ProjectDossierModal({
                         <label className="block text-[11px] font-semibold text-ink-muted mb-1">
                           Status Terima {locationLabel}
                         </label>
-                        <select
+                        <Select wrapperClassName="w-full"
                           disabled={!canUpdate}
                           value={plantReceiveStatus}
                           onChange={(e) =>
                             setPlantReceiveStatus(e.target.value)
                           }
-                          className="w-full px-2.5 py-1.5 text-xs border border-line-strong rounded-lg bg-surface disabled:bg-soft"
                         >
                           <option value="BELUM">BELUM</option>
                           <option value="DITERIMA">DITERIMA</option>
-                        </select>
+                        </Select>
                       </div>
                       <div>
                         <label className="block text-[11px] font-semibold text-ink-muted mb-1">
@@ -1165,17 +1166,16 @@ export default function ProjectDossierModal({
 
                   {canUpdate && (
                     <div className="p-3 bg-surface rounded-xl border-2 border-dashed border-line-strong space-y-2.5">
-                      <select
+                      <Select wrapperClassName="w-full"
                         value={selectedCategory}
                         onChange={(e) => setSelectedCategory(e.target.value)}
-                        className="w-full px-2.5 py-1.5 text-xs font-semibold border border-line-strong rounded-lg bg-canvas"
                       >
                         {DOSSIER_CATEGORIES.map((c) => (
                           <option key={c.id} value={c.id}>
                             {c.label}
                           </option>
                         ))}
-                      </select>
+                      </Select>
                       <input
                         ref={fileInputRef}
                         type="file"
@@ -1252,19 +1252,7 @@ export default function ProjectDossierModal({
                                     </div>
                                   </div>
                                   <div className="flex items-center gap-1 shrink-0">
-                                    <Button variant="unstyled"
-                                      type="button"
-                                      onClick={() =>
-                                        setPreviewDoc({
-                                          url: doc.fileUrl,
-                                          name: doc.fileName,
-                                        })
-                                      }
-                                      className="p-1 text-ink-muted hover:text-accent-strong rounded hover:bg-accent-soft cursor-pointer"
-                                      title="Pratinjau"
-                                    >
-                                      <Eye className="w-3.5 h-3.5" />
-                                    </Button>
+                                    <ActionButton label="Pratinjau" icon={<Eye />} tone="accent" onClick={() => setPreviewDoc({ url: doc.fileUrl, name: doc.fileName, }) } />
                                     <a
                                       href={doc.fileUrl}
                                       download={doc.fileName}
@@ -1276,16 +1264,7 @@ export default function ProjectDossierModal({
                                     {canUpdate &&
                                       (doc.source === "documents" ||
                                         Boolean(doc.directFieldKey)) && (
-                                        <Button variant="unstyled"
-                                          type="button"
-                                          onClick={() =>
-                                            setConfirmDocDelete(doc)
-                                          }
-                                          className="p-1 text-ink-subtle hover:text-danger rounded hover:bg-danger-soft cursor-pointer"
-                                          title="Hapus berkas"
-                                        >
-                                          <Trash2 className="w-3.5 h-3.5" />
-                                        </Button>
+                                        <ActionButton label="Hapus berkas" icon={<Trash2 />} tone="danger" onClick={() => setConfirmDocDelete(doc) } />
                                       )}
                                   </div>
                                 </div>

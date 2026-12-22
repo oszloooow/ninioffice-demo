@@ -1,5 +1,6 @@
 "use client";
 
+import { Select } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import React, { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
@@ -89,11 +90,10 @@ export default function PhoneInput({
       } ${className}`}
     >
       <div className="relative shrink-0 w-[90px] sm:w-[100px] border-r border-line bg-canvas">
-        <select
+        <Select wrapperClassName="w-full"
           value={selectedCountry}
           onChange={(e) => handleCountryChange(e.target.value)}
           disabled={disabled}
-          className="w-full h-full px-2 py-2 text-xs font-bold text-ink-muted bg-transparent border-0 cursor-pointer focus:outline-none pr-5 truncate appearance-none"
           title="Pilih Kode Negara"
         >
           {COUNTRY_CODES.map((c) => (
@@ -105,7 +105,7 @@ export default function PhoneInput({
               {c.iso} {c.code} · {c.name}
             </option>
           ))}
-        </select>
+        </Select>
         <div className="pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 text-ink-subtle">
           <ChevronDown className="w-3 h-3" />
         </div>

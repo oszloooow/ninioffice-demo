@@ -1,5 +1,6 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
 import { Button } from "@/ui/niniworks/button";
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
@@ -148,14 +149,7 @@ export default function MobileBottomNav() {
               <span className="text-xs font-black uppercase tracking-wider text-ink-muted">
                 Menu Lainnya
               </span>
-              <Button variant="unstyled"
-                type="button"
-                onClick={() => setMoreOpen(false)}
-                aria-label="Tutup menu lainnya"
-                className="p-1.5 rounded-lg text-ink-muted hover:bg-soft cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </Button>
+              <ActionButton label="Tutup menu lainnya" icon={<X />} tone="neutral" onClick={() => setMoreOpen(false)} />
             </div>
 
             <div className="space-y-4 mt-4">

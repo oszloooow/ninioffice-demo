@@ -1,5 +1,6 @@
 "use client";
 
+import { Select } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useEffect, useRef, useState } from "react";
@@ -440,10 +441,9 @@ export default function UserProfileModal({
                         Nama Bank
                       </label>
                       {banks.length > 0 ? (
-                        <select
+                        <Select wrapperClassName="w-full"
                           value={bankName}
                           onChange={(e) => setBankName(e.target.value)}
-                          className="w-full px-2.5 py-2 border border-line-strong rounded-lg bg-surface text-ink font-semibold cursor-pointer"
                         >
                           <option value="">-- Pilih Bank --</option>
                           {!hasCurrentBankInOptions && (
@@ -454,7 +454,7 @@ export default function UserProfileModal({
                               {b.name} {b.code ? `(${b.code})` : ""}
                             </option>
                           ))}
-                        </select>
+                        </Select>
                       ) : (
                         <Input unstyled
                           type="text"

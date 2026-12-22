@@ -1,5 +1,6 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useState } from "react";
@@ -441,14 +442,7 @@ export default function LoginForm({ company }: LoginFormProps) {
                   </p>
                 </div>
               </div>
-              <Button variant="unstyled"
-                type="button"
-                aria-label="Tutup modal pemulihan password"
-                onClick={() => setShowForgotModal(false)}
-                className="p-1.5 text-ink-subtle hover:text-ink-muted rounded-lg cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </Button>
+              <ActionButton label="Tutup modal pemulihan password" icon={<X />} tone="neutral" onClick={() => setShowForgotModal(false)} />
             </div>
 
             {forgotError && (

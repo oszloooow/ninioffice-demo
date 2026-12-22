@@ -1,5 +1,6 @@
 "use client";
 
+import { Select } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useCallback, useMemo, useState } from "react";
 import Link from "next/link";
@@ -311,12 +312,11 @@ export default function DashboardView({
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center gap-1.5 bg-surface border border-line rounded-xl px-2.5 py-1.5 shadow-2xs">
             <Calendar className="w-3.5 h-3.5 text-ink-muted" />
-            <select
+            <Select
               aria-label="Filter Tahun"
               value={selectedYear}
               onChange={(e) => handleYearChange(e.target.value)}
               disabled={loading}
-              className="text-xs font-semibold text-ink-muted bg-transparent focus:outline-none cursor-pointer"
             >
               <option value="ALL">Semua Tahun</option>
               {yearOptions.map((yr) => (
@@ -324,21 +324,20 @@ export default function DashboardView({
                   Tahun {yr}
                 </option>
               ))}
-            </select>
+            </Select>
             <span className="text-ink-subtle">|</span>
-            <select
+            <Select
               aria-label="Filter Bulan"
               value={selectedMonth}
               onChange={(e) => handleMonthChange(e.target.value)}
               disabled={loading}
-              className="text-xs font-semibold text-ink-muted bg-transparent focus:outline-none cursor-pointer"
             >
               {MONTH_OPTIONS.map((m) => (
                 <option key={m.value} value={m.value}>
                   {m.label}
                 </option>
               ))}
-            </select>
+            </Select>
           </div>
 
           <Button variant="secondary" size="sm"

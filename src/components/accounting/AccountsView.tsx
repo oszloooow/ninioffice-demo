@@ -1,5 +1,7 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
+import { Select } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useMemo, useState } from "react";
@@ -411,14 +413,7 @@ export default function AccountsView({ initialAccounts }: AccountsViewProps) {
             )}
             <span className="font-medium">{banner.text}</span>
           </div>
-          <Button variant="unstyled"
-            type="button"
-            onClick={() => setBanner(null)}
-            className="p-1 rounded hover:bg-ink/5 cursor-pointer"
-            aria-label="Tutup notifikasi"
-          >
-            <X className="w-3.5 h-3.5" />
-          </Button>
+          <ActionButton label="Tutup notifikasi" icon={<X />} tone="neutral" onClick={() => setBanner(null)} />
         </div>
       )}
 
@@ -470,14 +465,7 @@ export default function AccountsView({ initialAccounts }: AccountsViewProps) {
             className="pl-8 pr-8 py-1.5 text-xs border border-line-strong rounded-xl w-full focus:outline-hidden focus:ring-1 focus:ring-accent"
           />
           {search && (
-            <Button variant="unstyled"
-              type="button"
-              onClick={() => setSearch("")}
-              className="absolute right-2.5 top-2 text-ink-subtle hover:text-ink-muted cursor-pointer"
-              aria-label="Hapus pencarian"
-            >
-              <X className="w-3.5 h-3.5" />
-            </Button>
+            <Button variant="ghost" aria-label="Hapus pencarian" onClick={() => setSearch("")} className="absolute right-0 top-0 px-3"><X className="h-4 w-4" /></Button>
           )}
         </div>
       </div>
@@ -635,26 +623,10 @@ export default function AccountsView({ initialAccounts }: AccountsViewProps) {
                         <td className="py-2.5 px-3 text-right whitespace-nowrap">
                           <div className="inline-flex items-center gap-1">
                             {canUpdate && (
-                              <Button variant="unstyled"
-                                type="button"
-                                onClick={() => openEditModal(acc)}
-                                className="p-1.5 text-ink-muted hover:text-accent-strong rounded-lg hover:bg-accent-soft cursor-pointer transition"
-                                title="Edit Akun"
-                                aria-label={`Edit akun ${acc.code}`}
-                              >
-                                <Edit3 className="w-3.5 h-3.5" />
-                              </Button>
+                              <ActionButton label="Edit Akun" icon={<Edit3 />} tone="accent" onClick={() => openEditModal(acc)} aria-label={`Edit akun ${acc.code}`} />
                             )}
                             {!acc.isHeader && canDelete && (
-                              <Button variant="unstyled"
-                                type="button"
-                                onClick={() => setDeleteTarget(acc)}
-                                className="p-1.5 text-ink-muted hover:text-danger rounded-lg hover:bg-danger-soft cursor-pointer transition"
-                                title="Hapus Akun"
-                                aria-label={`Hapus akun ${acc.code}`}
-                              >
-                                <Trash2 className="w-3.5 h-3.5" />
-                              </Button>
+                              <ActionButton label="Hapus Akun" icon={<Trash2 />} tone="danger" onClick={() => setDeleteTarget(acc)} aria-label={`Hapus akun ${acc.code}`} />
                             )}
                           </div>
                         </td>
@@ -744,49 +716,46 @@ export default function AccountsView({ initialAccounts }: AccountsViewProps) {
               <label className="block font-bold text-ink-muted mb-1">
                 Posisi Laporan
               </label>
-              <select
+              <Select wrapperClassName="w-full"
                 value={position}
                 onChange={(e) =>
                   setPosition(e.target.value as "NERACA" | "LABA RUGI")
                 }
-                className="w-full px-3 py-2 border border-line-strong rounded-xl bg-surface"
               >
                 <option value="NERACA">NERACA</option>
                 <option value="LABA RUGI">LABA RUGI</option>
-              </select>
+              </Select>
             </div>
 
             <div>
               <label className="block font-bold text-ink-muted mb-1">
                 Kategori Kelompok
               </label>
-              <select
+              <Select wrapperClassName="w-full"
                 value={category}
                 onChange={(e) => setCategory(e.target.value as AccountCategory)}
-                className="w-full px-3 py-2 border border-line-strong rounded-xl bg-surface"
               >
                 {CATEGORY_OPTIONS.map((k) => (
                   <option key={k} value={k}>
                     {CATEGORY_LABELS[k]}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
 
             <div>
               <label className="block font-bold text-ink-muted mb-1">
                 Saldo Normal
               </label>
-              <select
+              <Select wrapperClassName="w-full"
                 value={normalBalance}
                 onChange={(e) =>
                   setNormalBalance(e.target.value as NormalBalance)
                 }
-                className="w-full px-3 py-2 border border-line-strong rounded-xl bg-surface"
               >
                 <option value="DEBIT">DEBIT</option>
                 <option value="CREDIT">CREDIT</option>
-              </select>
+              </Select>
             </div>
 
             <div className="flex items-center pt-4">

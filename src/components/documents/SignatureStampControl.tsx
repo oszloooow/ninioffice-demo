@@ -1,5 +1,6 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
 import { Button } from "@/ui/niniworks/button";
 import React from "react";
 import { RotateCcw, Stamp, Trash2, Upload } from "lucide-react";
@@ -150,15 +151,7 @@ export default function SignatureStampControl({
                       </Button>
                     )}
                     {slot.url && (
-                      <Button variant="unstyled"
-                        type="button"
-                        onClick={() => slot.onChange("")}
-                        className="text-danger hover:text-danger p-0.5 cursor-pointer"
-                        title="Hapus gambar"
-                        aria-label={`Hapus ${slot.label}`}
-                      >
-                        <Trash2 className="w-3 h-3" />
-                      </Button>
+                      <ActionButton label="Hapus gambar" icon={<Trash2 />} tone="danger" onClick={() => slot.onChange("")} aria-label={`Hapus ${slot.label}`} />
                     )}
                   </div>
                 </div>

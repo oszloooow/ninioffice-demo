@@ -1,5 +1,7 @@
 "use client";
 
+import { ActionButton, StatCard } from "@/ui/niniworks";
+import { Select, Textarea } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -663,51 +665,26 @@ export default function JournalView({
             )}
             <span className="font-medium">{banner.text}</span>
           </div>
-          <Button variant="unstyled"
-            type="button"
-            onClick={() => setBanner(null)}
-            className="p-1 rounded hover:bg-ink/5 cursor-pointer"
-            aria-label="Tutup notifikasi"
-          >
-            <X className="w-3.5 h-3.5" />
-          </Button>
+          <ActionButton label="Tutup notifikasi" icon={<X />} tone="neutral" onClick={() => setBanner(null)} />
         </div>
       )}
 
       {/* Summary Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="bg-surface border border-line rounded-2xl p-4 shadow-2xs">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-ink-muted block">
-            Total Transaksi Cocok
-          </span>
-          <span className="text-xl font-extrabold text-ink mt-1 block font-mono">
-            {ledger.total.toLocaleString("id-ID")} baris
-          </span>
-        </div>
-
-        <div className="bg-surface border border-line rounded-2xl p-4 shadow-2xs">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-ink-muted block">
-            Akumulasi Nominal Filter
-          </span>
-          <span
-            className="text-xl font-extrabold text-accent-strong mt-1 block font-mono"
-            title={formatRealIDR(ledger.totalAmount)}
-          >
-            {formatIDR(ledger.totalAmount)}
-          </span>
-        </div>
-
-        <div className="bg-surface border border-line rounded-2xl p-4 shadow-2xs">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-ink-muted block">
-            Status Keseimbangan
-          </span>
-          <div className="flex items-center gap-2 mt-1">
-            <ArrowLeftRight className="w-4 h-4 text-success" />
-            <span className="text-sm font-bold text-success">
-              BALANCE (Debit = Kredit)
-            </span>
-          </div>
-        </div>
+        <StatCard
+          label="Total Transaksi Cocok"
+          value={`${ledger.total.toLocaleString("id-ID")} baris`}
+        />
+        <StatCard
+          label="Akumulasi Nominal Filter"
+          value={<span title={formatRealIDR(ledger.totalAmount)}>{formatIDR(ledger.totalAmount)}</span>}
+        />
+        <StatCard
+          label="Status Keseimbangan"
+          value="BALANCE (Debit = Kredit)"
+          icon={<ArrowLeftRight />}
+          tone="success"
+        />
       </div>
 
       {/* Server Filter Controls */}
@@ -723,22 +700,14 @@ export default function JournalView({
               className="pl-8 pr-8 py-1.5 text-xs border border-line-strong rounded-xl w-full focus:outline-hidden focus:ring-1 focus:ring-accent"
             />
             {searchInput && (
-              <Button variant="unstyled"
-                type="button"
-                onClick={() => setSearchInput("")}
-                className="absolute right-2.5 top-2 text-ink-subtle hover:text-ink-muted cursor-pointer"
-                aria-label="Hapus pencarian"
-              >
-                <X className="w-3.5 h-3.5" />
-              </Button>
+              <Button variant="ghost" aria-label="Hapus pencarian" onClick={() => setSearchInput("")} className="absolute right-0 top-0 px-3"><X className="h-4 w-4" /></Button>
             )}
           </div>
 
-          <select
+          <Select
             value={filters.year}
             onChange={(e) => updateFilter("year", e.target.value)}
             aria-label="Filter tahun"
-            className="px-3 py-1.5 text-xs border border-line-strong rounded-xl bg-surface"
           >
             <option value="ALL">Semua Tahun</option>
             {availableYears.map((y) => (
@@ -746,13 +715,12 @@ export default function JournalView({
                 Tahun: {y}
               </option>
             ))}
-          </select>
+          </Select>
 
-          <select
+          <Select
             value={filters.month}
             onChange={(e) => updateFilter("month", e.target.value)}
             aria-label="Filter bulan"
-            className="px-3 py-1.5 text-xs border border-line-strong rounded-xl bg-surface"
           >
             <option value="ALL">Semua Bulan</option>
             {MONTH_OPTIONS.map((m) => (
@@ -760,15 +728,14 @@ export default function JournalView({
                 Bulan: {m.label}
               </option>
             ))}
-          </select>
+          </Select>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs items-center">
-          <select
+          <Select
             value={filters.accountCode}
             onChange={(e) => updateFilter("accountCode", e.target.value)}
             aria-label="Filter akun COA"
-            className="px-3 py-1.5 text-xs border border-line-strong rounded-xl bg-surface"
           >
             <option value="ALL">Semua Akun COA</option>
             {postableAccounts.map((a) => (
@@ -776,13 +743,12 @@ export default function JournalView({
                 {a.code} — {a.name}
               </option>
             ))}
-          </select>
+          </Select>
 
-          <select
+          <Select
             value={filters.projectCode}
             onChange={(e) => updateFilter("projectCode", e.target.value)}
             aria-label="Filter kode project"
-            className="px-3 py-1.5 text-xs border border-line-strong rounded-xl bg-surface"
           >
             <option value="ALL">Semua Kode Project</option>
             {projects.map((p) => (
@@ -790,13 +756,12 @@ export default function JournalView({
                 {p.code} — {p.name}
               </option>
             ))}
-          </select>
+          </Select>
 
-          <select
+          <Select
             value={filters.debtCode}
             onChange={(e) => updateFilter("debtCode", e.target.value)}
             aria-label="Filter kode hutang piutang"
-            className="px-3 py-1.5 text-xs border border-line-strong rounded-xl bg-surface"
           >
             <option value="ALL">Semua Kode H&amp;P</option>
             {debtCodes.map((d) => (
@@ -804,7 +769,7 @@ export default function JournalView({
                 {d.code} — {d.ownerName}
               </option>
             ))}
-          </select>
+          </Select>
 
           <div className="flex items-center gap-1.5">
             <Calendar className="w-3.5 h-3.5 text-ink-subtle shrink-0" />
@@ -1072,26 +1037,10 @@ export default function JournalView({
                         {canUpdate || canDelete ? (
                           <div className="inline-flex items-center gap-1">
                             {canUpdate && (
-                              <Button variant="unstyled"
-                                type="button"
-                                onClick={() => openEditModal(tx)}
-                                className="p-1.5 text-ink-subtle hover:text-accent-strong rounded-lg hover:bg-accent-soft cursor-pointer transition"
-                                title="Edit Jurnal"
-                                aria-label={`Edit jurnal ${tx.voucherNo}`}
-                              >
-                                <Edit3 className="w-3.5 h-3.5" />
-                              </Button>
+                              <ActionButton label="Edit Jurnal" icon={<Edit3 />} tone="accent" onClick={() => openEditModal(tx)} aria-label={`Edit jurnal ${tx.voucherNo}`} />
                             )}
                             {canDelete && (
-                              <Button variant="unstyled"
-                                type="button"
-                                onClick={() => setDeleteTarget(tx)}
-                                className="p-1.5 text-ink-subtle hover:text-danger rounded-lg hover:bg-danger-soft cursor-pointer transition"
-                                title="Hapus Jurnal"
-                                aria-label={`Hapus jurnal ${tx.voucherNo}`}
-                              >
-                                <Trash2 className="w-3.5 h-3.5" />
-                              </Button>
+                              <ActionButton label="Hapus Jurnal" icon={<Trash2 />} tone="danger" onClick={() => setDeleteTarget(tx)} aria-label={`Hapus jurnal ${tx.voucherNo}`} />
                             )}
                           </div>
                         ) : (
@@ -1116,15 +1065,14 @@ export default function JournalView({
         <div className="px-4 py-3 border-t border-line bg-canvas/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2 text-ink-muted">
             <span>Baris per halaman:</span>
-            <select
+            <Select
               value={filters.pageSize}
               onChange={(e) => updateFilter("pageSize", Number(e.target.value))}
-              className="px-2 py-1 border border-line-strong rounded-lg bg-surface text-xs"
             >
               <option value={25}>25</option>
               <option value={50}>50</option>
               <option value={100}>100</option>
-            </select>
+            </Select>
           </div>
 
           <div className="flex items-center gap-2">
@@ -1240,34 +1188,32 @@ export default function JournalView({
               <label className="block font-bold text-ink-muted mb-1">
                 Akun Debit
               </label>
-              <select
+              <Select wrapperClassName="w-full"
                 value={formDebitAccount}
                 onChange={(e) => setFormDebitAccount(e.target.value)}
-                className="w-full px-3 py-2 border border-line-strong rounded-xl bg-surface"
               >
                 {postableAccounts.map((a) => (
                   <option key={a.code} value={a.code}>
                     {a.code} — {a.name}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
 
             <div>
               <label className="block font-bold text-ink-muted mb-1">
                 Akun Kredit
               </label>
-              <select
+              <Select wrapperClassName="w-full"
                 value={formCreditAccount}
                 onChange={(e) => setFormCreditAccount(e.target.value)}
-                className="w-full px-3 py-2 border border-line-strong rounded-xl bg-surface"
               >
                 {postableAccounts.map((a) => (
                   <option key={a.code} value={a.code}>
                     {a.code} — {a.name}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
 
             <div>
@@ -1287,10 +1233,9 @@ export default function JournalView({
               <label className="block font-bold text-ink-muted mb-1">
                 Kode Hutang / Piutang (Opsional)
               </label>
-              <select
+              <Select wrapperClassName="w-full"
                 value={formDebtCode}
                 onChange={(e) => setFormDebtCode(e.target.value)}
-                className="w-full px-3 py-2 border border-line-strong rounded-xl bg-surface"
               >
                 <option value="">— Tidak Ada —</option>
                 {debtCodes.map((d) => (
@@ -1298,7 +1243,7 @@ export default function JournalView({
                     {d.code} — {d.ownerName} ({d.type})
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
 
             <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1306,10 +1251,9 @@ export default function JournalView({
                 <label className="block font-bold text-ink-muted mb-1">
                   Kode Project (Opsional)
                 </label>
-                <select
+                <Select wrapperClassName="w-full"
                   value={formProjectCode}
                   onChange={(e) => setFormProjectCode(e.target.value)}
-                  className="w-full px-3 py-2 border border-line-strong rounded-xl bg-surface"
                 >
                   <option value="">— Umum / Non-Project —</option>
                   {projects.map((p) => (
@@ -1321,7 +1265,7 @@ export default function JournalView({
                   <option value="__CUSTOM__">
                     Input Kode Kustom (PAJAK, CLOSING, dll.)
                   </option>
-                </select>
+                </Select>
               </div>
 
               {formProjectCode === "__CUSTOM__" && (
@@ -1380,12 +1324,11 @@ export default function JournalView({
               <label className="block font-bold text-ink-muted mb-1">
                 Catatan Tambahan (Opsional)
               </label>
-              <textarea
+              <Textarea wrapperClassName="w-full"
                 rows={2}
                 value={formNotes}
                 onChange={(e) => setFormNotes(e.target.value)}
                 placeholder="Catatan internal akuntansi..."
-                className="w-full px-3 py-2 border border-line-strong rounded-xl"
               />
             </div>
           </form>

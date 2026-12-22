@@ -1,5 +1,6 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useMemo, useState } from "react";
@@ -720,14 +721,7 @@ export default function MasterDataView({
             )}
             <span className="truncate">{banner.text}</span>
           </div>
-          <Button variant="unstyled"
-            type="button"
-            onClick={() => setBanner(null)}
-            className="p-1 rounded-lg hover:bg-ink/5 cursor-pointer shrink-0"
-            aria-label="Tutup notifikasi"
-          >
-            <X className="w-3.5 h-3.5" />
-          </Button>
+          <ActionButton label="Tutup notifikasi" icon={<X />} tone="neutral" onClick={() => setBanner(null)} />
         </div>
       )}
 
@@ -818,26 +812,10 @@ export default function MasterDataView({
                     {(canUpdate || canDelete) && (
                       <td className="px-4 py-3 text-right whitespace-nowrap">
                         {canUpdate && (
-                          <Button variant="unstyled"
-                            type="button"
-                            onClick={() => openEditDebtCode(d)}
-                            title="Edit"
-                            aria-label={`Edit ${d.code}`}
-                            className="p-1.5 rounded-lg text-ink-muted hover:bg-soft cursor-pointer inline-flex"
-                          >
-                            <Pencil className="w-3.5 h-3.5" />
-                          </Button>
+                          <ActionButton label="Edit" icon={<Pencil />} tone="neutral" onClick={() => openEditDebtCode(d)} aria-label={`Edit ${d.code}`} />
                         )}
                         {canDelete && (
-                          <Button variant="unstyled"
-                            type="button"
-                            onClick={() => requestDeleteDebtCode(d)}
-                            title="Hapus"
-                            aria-label={`Hapus ${d.code}`}
-                            className="p-1.5 rounded-lg text-ink-muted hover:bg-danger-soft hover:text-danger cursor-pointer inline-flex ml-1"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </Button>
+                          <ActionButton label="Hapus" icon={<Trash2 />} tone="danger" onClick={() => requestDeleteDebtCode(d)} aria-label={`Hapus ${d.code}`} />
                         )}
                       </td>
                     )}
@@ -893,26 +871,10 @@ export default function MasterDataView({
                 </div>
               </div>
               {canUpdate && (
-                <Button variant="unstyled"
-                  type="button"
-                  onClick={() => openEditPic(p)}
-                  title="Edit"
-                  aria-label={`Edit ${p.name}`}
-                  className="p-1.5 rounded-lg text-ink-muted hover:bg-soft cursor-pointer"
-                >
-                  <Pencil className="w-4 h-4" />
-                </Button>
+                <ActionButton label="Edit" icon={<Pencil />} tone="neutral" onClick={() => openEditPic(p)} aria-label={`Edit ${p.name}`} />
               )}
               {canDelete && (
-                <Button variant="unstyled"
-                  type="button"
-                  onClick={() => requestDeletePic(p)}
-                  title="Hapus"
-                  aria-label={`Hapus ${p.name}`}
-                  className="p-1.5 rounded-lg text-ink-muted hover:bg-danger-soft hover:text-danger cursor-pointer"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </Button>
+                <ActionButton label="Hapus" icon={<Trash2 />} tone="danger" onClick={() => requestDeletePic(p)} aria-label={`Hapus ${p.name}`} />
               )}
             </div>
           ))}
@@ -983,26 +945,10 @@ export default function MasterDataView({
                   )}
                 </div>
                 {canUpdate && (
-                  <Button variant="unstyled"
-                    type="button"
-                    onClick={() => openEditMaster(m)}
-                    title="Edit"
-                    aria-label={`Edit ${m.name}`}
-                    className="p-1.5 rounded-lg text-ink-muted hover:bg-soft cursor-pointer"
-                  >
-                    <Pencil className="w-4 h-4" />
-                  </Button>
+                  <ActionButton label="Edit" icon={<Pencil />} tone="neutral" onClick={() => openEditMaster(m)} aria-label={`Edit ${m.name}`} />
                 )}
                 {canDelete && (
-                  <Button variant="unstyled"
-                    type="button"
-                    onClick={() => requestDeleteMaster(m)}
-                    title="Hapus"
-                    aria-label={`Hapus ${m.name}`}
-                    className="p-1.5 rounded-lg text-ink-muted hover:bg-danger-soft hover:text-danger cursor-pointer"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </Button>
+                  <ActionButton label="Hapus" icon={<Trash2 />} tone="danger" onClick={() => requestDeleteMaster(m)} aria-label={`Hapus ${m.name}`} />
                 )}
               </div>
             );

@@ -1,5 +1,7 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
+import { Textarea } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -1027,14 +1029,13 @@ export default function QuickPoModal({
                 </Button>
               </div>
 
-              <textarea
+              <Textarea wrapperClassName="w-full"
                 rows={4}
                 value={excelPasteRaw}
                 onChange={(e) => setExcelPasteRaw(e.target.value)}
                 placeholder={
                   "Valve DN50 Stainless\t2\tEA\t1.250.000\nGasket Spiral Wound\t10\tPCS\t75.000"
                 }
-                className="w-full px-3 py-2 text-xs font-mono border border-info/30 rounded-xl bg-surface focus:outline-hidden focus:ring-2 focus:ring-accent/20"
               />
 
               {parsedPasteRows.length > 0 && (
@@ -1164,14 +1165,7 @@ export default function QuickPoModal({
                         </span>
                       )}
                       {items.length > 1 && (
-                        <Button variant="unstyled"
-                          type="button"
-                          onClick={() => handleRemoveRow(it.rowId)}
-                          className="p-1 text-ink-subtle hover:text-danger rounded-lg hover:bg-danger-soft cursor-pointer"
-                          title="Hapus baris item"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </Button>
+                        <ActionButton label="Hapus baris item" icon={<Trash2 />} tone="danger" onClick={() => handleRemoveRow(it.rowId)} />
                       )}
                     </div>
                   </div>

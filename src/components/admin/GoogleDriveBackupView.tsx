@@ -1,5 +1,6 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useCallback, useEffect, useState } from "react";
@@ -375,14 +376,7 @@ export default function GoogleDriveBackupView({
             )}
             <span>{banner.text}</span>
           </div>
-          <Button variant="unstyled"
-            type="button"
-            onClick={() => setBanner(null)}
-            className="text-ink-subtle hover:text-ink-muted p-0.5 cursor-pointer"
-            aria-label="Tutup pesan"
-          >
-            <X className="w-3.5 h-3.5" />
-          </Button>
+          <ActionButton label="Tutup pesan" icon={<X />} tone="neutral" onClick={() => setBanner(null)} />
         </div>
       )}
 

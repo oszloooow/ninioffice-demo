@@ -1,5 +1,7 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
+import { Select, Textarea } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useEffect, useMemo, useState } from "react";
@@ -568,17 +570,16 @@ export default function ProjectDisbursementView({
                   <label className="block text-[11px] font-bold text-ink-muted mb-1">
                     Rekening Penerima
                   </label>
-                  <select
+                  <Select wrapperClassName="w-full"
                     value={bankAccount}
                     onChange={(e) => setBankAccount(e.target.value)}
-                    className="w-full h-10 px-3 text-xs border border-line-strong rounded-xl bg-surface focus:outline-hidden focus:ring-2 focus:ring-accent/20 focus:border-accent"
                   >
                     {data.bankAccounts.map((b) => (
                       <option key={b.code} value={b.code}>
                         {b.code} - {b.name}
                       </option>
                     ))}
-                  </select>
+                  </Select>
                 </div>
               </div>
 
@@ -635,12 +636,11 @@ export default function ProjectDisbursementView({
                 <label className="block text-[11px] font-bold text-ink-muted mb-1">
                   Catatan Rekonsiliasi (Opsional)
                 </label>
-                <textarea
+                <Textarea wrapperClassName="w-full"
                   rows={2}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Keterangan tambahan untuk audit akuntansi..."
-                  className="w-full px-3 py-2 text-xs border border-line-strong rounded-xl bg-surface focus:outline-hidden focus:ring-2 focus:ring-accent/20 focus:border-accent"
                 />
               </div>
 
@@ -1080,15 +1080,7 @@ export default function ProjectDisbursementView({
                       </span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <Button variant="unstyled"
-                        type="button"
-                        onClick={() => setViewDetailRecord(d)}
-                        className="p-2 text-accent-strong bg-accent-soft hover:bg-info-soft rounded-lg transition cursor-pointer"
-                        title="Lihat 6-Poin Rincian Detail Pencairan"
-                        aria-label="Lihat Rincian Detail Pencairan"
-                      >
-                        <Eye className="w-4 h-4" />
-                      </Button>
+                      <ActionButton label="Lihat 6-Poin Rincian Detail Pencairan" icon={<Eye />} tone="info" onClick={() => setViewDetailRecord(d)} />
                       {d.transferProofUrl &&
                         isSafeAssetUrl(d.transferProofUrl, {
                           allowPdfDataUri: true,
@@ -1105,18 +1097,7 @@ export default function ProjectDisbursementView({
                           </a>
                         )}
                       {canDelete && (
-                        <Button variant="unstyled"
-                          type="button"
-                          onClick={() => {
-                            setDeleteModalError(null);
-                            setDeleteRecord(d);
-                          }}
-                          className="p-2 text-ink-subtle hover:text-danger hover:bg-danger-soft rounded-lg transition cursor-pointer"
-                          title="Batalkan Pencairan"
-                          aria-label="Batalkan Pencairan"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </Button>
+                        <ActionButton label="Batalkan Pencairan" icon={<Trash2 />} tone="danger" onClick={() => { setDeleteModalError(null); setDeleteRecord(d); }} />
                       )}
                     </div>
                   </div>
@@ -1162,14 +1143,7 @@ export default function ProjectDisbursementView({
                         {g.po.clientName} ({formatIDR(g.breakdown.netCair)})
                       </span>
                     </div>
-                    <Button variant="unstyled"
-                      type="button"
-                      onClick={() => toggleSelectPo(g.po.id)}
-                      className="text-ink-subtle hover:text-danger p-1 rounded-md hover:bg-ink transition shrink-0 cursor-pointer"
-                      title="Hapus dari pilihan"
-                    >
-                      <X className="w-3.5 h-3.5" />
-                    </Button>
+                    <ActionButton label="Hapus dari pilihan" icon={<X />} tone="danger" onClick={() => toggleSelectPo(g.po.id)} />
                   </div>
                 ))}
               </div>
@@ -1210,17 +1184,7 @@ export default function ProjectDisbursementView({
               <span>Cairkan Sekarang</span>
             </Button>
 
-            <Button variant="unstyled"
-              type="button"
-              onClick={() => {
-                setSelectedPoIds([]);
-                setShowFloatingList(false);
-              }}
-              className="p-1.5 text-ink-subtle hover:text-white rounded-lg transition cursor-pointer"
-              title="Batal Pilih"
-            >
-              <X className="w-4 h-4" />
-            </Button>
+            <ActionButton label="Batal Pilih" icon={<X />} tone="neutral" onClick={() => { setSelectedPoIds([]); setShowFloatingList(false); }} />
           </div>
         </>
       )}

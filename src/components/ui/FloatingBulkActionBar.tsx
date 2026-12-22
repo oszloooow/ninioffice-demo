@@ -1,5 +1,7 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
+import { Select } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useState } from "react";
@@ -154,14 +156,7 @@ export default function FloatingBulkActionBar({
                     </span>
                   </div>
                   {onToggleCode && (
-                    <Button variant="unstyled"
-                      type="button"
-                      onClick={() => onToggleCode(code)}
-                      className="text-ink-muted hover:text-danger p-1 rounded-md hover:bg-ink transition shrink-0 cursor-pointer"
-                      title="Hapus dari checklist"
-                    >
-                      <X className="w-3.5 h-3.5" />
-                    </Button>
+                    <ActionButton label="Hapus dari checklist" icon={<X />} tone="danger" onClick={() => onToggleCode(code)} />
                   )}
                 </div>
               );
@@ -222,14 +217,7 @@ export default function FloatingBulkActionBar({
             <span>Pencairan Project</span>
           </Button>
 
-          <Button variant="unstyled"
-            type="button"
-            onClick={onClear}
-            className="p-1.5 text-ink-subtle hover:text-white rounded-lg transition ml-1 cursor-pointer"
-            title="Batal Pilih"
-          >
-            <X className="w-4 h-4" />
-          </Button>
+          <ActionButton label="Batal Pilih" icon={<X />} tone="neutral" onClick={onClear} />
         </div>
       </div>
 
@@ -245,10 +233,9 @@ export default function FloatingBulkActionBar({
               <label className="block text-xs font-bold text-ink-muted mb-1">
                 Ekspedisi / Kurir
               </label>
-              <select
+              <Select wrapperClassName="w-full"
                 value={effectiveCourier}
                 onChange={(e) => setShippingCourier(e.target.value)}
-                className="w-full h-10 px-3 text-xs border border-line-strong rounded-xl bg-surface focus:outline-hidden focus:ring-2 focus:ring-accent/20 focus:border-accent"
               >
                 {shippingCouriers.length > 0 ? (
                   shippingCouriers.map((name) => (
@@ -272,7 +259,7 @@ export default function FloatingBulkActionBar({
                     <option value="Lainnya">Lainnya</option>
                   </>
                 )}
-              </select>
+              </Select>
             </div>
 
             <div>

@@ -1,5 +1,7 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
+import { Select } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useState } from "react";
@@ -1504,7 +1506,7 @@ export default function CompanyProfileView({
                     Tarif Platform Fee (%)
                   </label>
                   <div className="relative">
-                    <input
+                    <Input wrapperClassName="w-full"
                       type="text"
                       // nini-ignore: input persen desimal tarif platform fee
                       inputMode="decimal"
@@ -1512,7 +1514,6 @@ export default function CompanyProfileView({
                       value={platformFeeRatePct}
                       onChange={(e) => setPlatformFeeRatePct(e.target.value)}
                       placeholder="1.5"
-                      className="w-full px-3 py-2 pr-8 text-xs font-mono font-bold border border-line-strong rounded-lg bg-surface disabled:bg-soft"
                     />
                     <span className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-subtle font-bold">
                       %
@@ -1720,10 +1721,9 @@ export default function CompanyProfileView({
               <label className="block font-bold text-ink-muted mb-1">
                 Jenis Dokumen
               </label>
-              <select
+              <Select wrapperClassName="w-full"
                 value={docType}
                 onChange={(e) => setDocType(e.target.value)}
-                className="w-full px-3 py-2 text-base sm:text-xs border border-line-strong rounded-lg bg-surface font-semibold"
               >
                 <option value="NIB">NIB</option>
                 <option value="SIUP">SIUP</option>
@@ -1731,7 +1731,7 @@ export default function CompanyProfileView({
                 <option value="NPWP & SKT PKP">NPWP &amp; SKT PKP</option>
                 <option value="Akta Perusahaan">Akta Perusahaan</option>
                 <option value="Lainnya">Lainnya</option>
-              </select>
+              </Select>
             </div>
             <div>
               <label className="block font-bold text-ink-muted mb-1">
@@ -1892,22 +1892,8 @@ export default function CompanyProfileView({
                     )}
                   {canUpdate && (
                     <>
-                      <Button variant="unstyled"
-                        type="button"
-                        onClick={() => openEditDocForm(d)}
-                        title="Edit dokumen"
-                        className="p-1.5 text-ink-subtle hover:text-accent-strong cursor-pointer"
-                      >
-                        <Edit3 className="w-3.5 h-3.5" />
-                      </Button>
-                      <Button variant="unstyled"
-                        type="button"
-                        onClick={() => setDeleteTarget(d)}
-                        title="Hapus dokumen"
-                        className="p-1.5 text-ink-subtle hover:text-danger cursor-pointer"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </Button>
+                      <ActionButton label="Edit dokumen" icon={<Edit3 />} tone="accent" onClick={() => openEditDocForm(d)} />
+                      <ActionButton label="Hapus dokumen" icon={<Trash2 />} tone="danger" onClick={() => setDeleteTarget(d)} />
                     </>
                   )}
                 </div>

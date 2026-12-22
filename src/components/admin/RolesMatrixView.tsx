@@ -1,5 +1,6 @@
 "use client";
 
+import { Select, Textarea } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useMemo, useState } from "react";
@@ -795,12 +796,11 @@ export default function RolesMatrixView({
                 <label className="block font-bold text-ink-muted mb-1">
                   Deskripsi Role (Opsional)
                 </label>
-                <textarea
+                <Textarea wrapperClassName="w-full"
                   rows={2}
                   value={newDesc}
                   onChange={(e) => setNewDesc(e.target.value)}
                   placeholder="Deskripsi tanggung jawab dan wewenang..."
-                  className="w-full px-3 py-2 border border-line-strong rounded-xl text-xs text-ink"
                 />
               </div>
 
@@ -808,10 +808,9 @@ export default function RolesMatrixView({
                 <label className="block font-bold text-ink-muted mb-1">
                   Salin Izin Awal dari Role (Opsional)
                 </label>
-                <select
+                <Select wrapperClassName="w-full"
                   value={templateRoleId}
                   onChange={(e) => setTemplateRoleId(e.target.value)}
-                  className="w-full px-3 py-2 border border-line-strong rounded-xl bg-surface text-xs text-ink cursor-pointer"
                 >
                   <option value="">-- Mulai Kosong (0 Izin) --</option>
                   {roles
@@ -821,7 +820,7 @@ export default function RolesMatrixView({
                         {r.code} ({r.permissions.length} izin)
                       </option>
                     ))}
-                </select>
+                </Select>
               </div>
 
               <div>

@@ -1,5 +1,7 @@
 "use client";
 
+import { ActionButton, StatCard } from "@/ui/niniworks";
+import { Select } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -1203,50 +1205,15 @@ export default function ApprovalView({
 
       {/* Summary Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="bg-surface border border-line rounded-xl p-3 flex items-center justify-between">
-          <div>
-            <div className="text-[10px] font-bold text-ink-subtle uppercase">
-              Menunggu
-            </div>
-            <div className="text-lg font-extrabold text-warning">
-              {counts.pending}
-            </div>
-          </div>
-          <Clock className="w-6 h-6 text-warning/70" />
-        </div>
-        <div className="bg-surface border border-line rounded-xl p-3 flex items-center justify-between">
-          <div>
-            <div className="text-[10px] font-bold text-ink-subtle uppercase">
-              Nominal Pending
-            </div>
-            <div className="text-base font-extrabold text-ink font-mono">
-              {formatIDR(counts.pendingAmount)}
-            </div>
-          </div>
-          <CreditCard className="w-6 h-6 text-info/70" />
-        </div>
-        <div className="bg-surface border border-line rounded-xl p-3 flex items-center justify-between">
-          <div>
-            <div className="text-[10px] font-bold text-ink-subtle uppercase">
-              Disetujui
-            </div>
-            <div className="text-lg font-extrabold text-success">
-              {counts.approved}
-            </div>
-          </div>
-          <CheckCircle2 className="w-6 h-6 text-success/70" />
-        </div>
-        <div className="bg-surface border border-line rounded-xl p-3 flex items-center justify-between">
-          <div>
-            <div className="text-[10px] font-bold text-ink-subtle uppercase">
-              Ditolak
-            </div>
-            <div className="text-lg font-extrabold text-danger">
-              {counts.rejected}
-            </div>
-          </div>
-          <XCircle className="w-6 h-6 text-danger/70" />
-        </div>
+        <StatCard label="Menunggu" value={counts.pending} icon={<Clock />} tone="warning" />
+        <StatCard
+          label="Nominal Pending"
+          value={formatIDR(counts.pendingAmount)}
+          icon={<CreditCard />}
+          tone="info"
+        />
+        <StatCard label="Disetujui" value={counts.approved} icon={<CheckCircle2 />} tone="success" />
+        <StatCard label="Ditolak" value={counts.rejected} icon={<XCircle />} tone="danger" />
       </div>
 
       {/* Create Fund Request Form */}
@@ -1278,7 +1245,7 @@ export default function ApprovalView({
                 <label className="text-[11px] font-bold text-ink-muted mb-1">
                   Keperluan Pengajuan
                 </label>
-                <select
+                <Select wrapperClassName="w-full"
                   value={category}
                   onChange={(e) => {
                     const nextCat = e.target.value;
@@ -1288,14 +1255,13 @@ export default function ApprovalView({
                     setItemBreakdowns([]);
                     setFormError(null);
                   }}
-                  className="w-full h-10 px-3 py-2 text-xs border border-line-strong rounded-lg bg-surface font-bold"
                 >
                   {Object.entries(CATEGORY_MAP).map(([k, v]) => (
                     <option key={k} value={k}>
                       {v.label}
                     </option>
                   ))}
-                </select>
+                </Select>
               </div>
 
               <div className="flex flex-col justify-end">
@@ -1304,14 +1270,13 @@ export default function ApprovalView({
                     <label className="text-[11px] font-bold text-ink-muted mb-1">
                       Jenis Setoran Pajak
                     </label>
-                    <select
+                    <Select wrapperClassName="w-full"
                       value={taxPaymentType}
                       onChange={(e) =>
                         setTaxPaymentType(
                           e.target.value as "PPN_MASA_2400" | "PAJAK_LAIN_5180"
                         )
                       }
-                      className="w-full h-10 px-3 py-2 text-xs border border-info rounded-lg bg-accent-soft/50 font-bold text-info"
                     >
                       <option value="PPN_MASA_2400">
                         Pelunasan PPN Masa (Akun 2400)
@@ -1319,7 +1284,7 @@ export default function ApprovalView({
                       <option value="PAJAK_LAIN_5180">
                         Beban Pajak Lainnya / PPh (Akun 5180)
                       </option>
-                    </select>
+                    </Select>
                   </>
                 ) : category === "BIAYA_KIRIM_PROYEK" ? (
                   <>
@@ -1862,10 +1827,9 @@ export default function ApprovalView({
                   <label className="text-[11px] font-bold text-ink-muted mb-1 block">
                     Nama Bank (Prefill Perusahaan)
                   </label>
-                  <select
+                  <Select wrapperClassName="w-full"
                     value={targetBankName}
                     onChange={(e) => handleBankSelectChange(e.target.value)}
-                    className="w-full h-9 px-3 text-xs border border-line-strong rounded-xl bg-surface font-semibold"
                   >
                     <option value="">-- Pilih Bank --</option>
                     {companyProfile.bankName &&
@@ -1883,7 +1847,7 @@ export default function ApprovalView({
                         {b.name} {b.code ? `(${b.code})` : ""}
                       </option>
                     ))}
-                  </select>
+                  </Select>
                 </div>
                 <div>
                   <label className="text-[11px] font-bold text-ink-muted mb-1 block">
@@ -2151,15 +2115,7 @@ export default function ApprovalView({
                     </span>
                   </Button>
                   {canDelete && (
-                    <Button variant="unstyled"
-                      type="button"
-                      onClick={() => setDeleteTarget(req)}
-                      className="p-1.5 rounded-lg text-ink-subtle hover:text-danger hover:bg-danger-soft cursor-pointer"
-                      title="Hapus Pengajuan"
-                      aria-label="Hapus Pengajuan"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </Button>
+                    <ActionButton label="Hapus Pengajuan" icon={<Trash2 />} tone="danger" onClick={() => setDeleteTarget(req)} />
                   )}
                 </div>
               </div>
@@ -2425,10 +2381,9 @@ export default function ApprovalView({
                     <label className="block text-[11px] font-bold text-ink-muted mb-1">
                       Rekening Bank Sumber Pembayaran
                     </label>
-                    <select
+                    <Select wrapperClassName="w-full"
                       value={revCredit}
                       onChange={(e) => setRevCredit(e.target.value)}
-                      className="w-full h-9 px-2.5 text-xs font-semibold border border-line-strong rounded-xl bg-surface"
                     >
                       {(cashBankAccounts.length > 0
                         ? cashBankAccounts
@@ -2438,7 +2393,7 @@ export default function ApprovalView({
                           {a.code} — {a.name}
                         </option>
                       ))}
-                    </select>
+                    </Select>
                     <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
                       <span className="text-ink-muted">
                         Pos Jurnal Otomatis:{" "}
@@ -2473,34 +2428,32 @@ export default function ApprovalView({
                             1114 — Piutang dalam Barang (Terkunci, Non-HPP)
                           </div>
                         ) : (
-                          <select
+                          <Select wrapperClassName="w-full"
                             value={revDebit}
                             onChange={(e) => setRevDebit(e.target.value)}
-                            className="w-full h-9 px-2.5 text-xs border border-line-strong rounded-xl bg-surface"
                           >
                             {postableAccounts.map((a) => (
                               <option key={a.code} value={a.code}>
                                 {a.code} — {a.name}
                               </option>
                             ))}
-                          </select>
+                          </Select>
                         )}
                       </div>
                       <div>
                         <label className="block text-[11px] font-bold text-ink-muted mb-1">
                           Override Akun Kredit (Semua COA)
                         </label>
-                        <select
+                        <Select wrapperClassName="w-full"
                           value={revCredit}
                           onChange={(e) => setRevCredit(e.target.value)}
-                          className="w-full h-9 px-2.5 text-xs border border-line-strong rounded-xl bg-surface"
                         >
                           {postableAccounts.map((a) => (
                             <option key={a.code} value={a.code}>
                               {a.code} — {a.name}
                             </option>
                           ))}
-                        </select>
+                        </Select>
                       </div>
                     </>
                   )}

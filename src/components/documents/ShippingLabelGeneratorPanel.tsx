@@ -1,5 +1,7 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
+import { Select, Textarea } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useEffect, useMemo, useState } from "react";
@@ -500,26 +502,25 @@ export default function ShippingLabelGeneratorPanel({
                 <label className="block text-[11px] font-semibold text-ink-muted mb-1">
                   Ukuran Kertas
                 </label>
-                <select
+                <Select wrapperClassName="w-full"
                   value={settings.paperPreset}
                   onChange={(e) =>
                     updateSettings("paperPreset", e.target.value as LabelPaperPreset)
                   }
-                  className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-line-strong bg-surface text-ink"
                 >
                   {(Object.keys(LABEL_PAPER_PRESETS) as LabelPaperPreset[]).map((k) => (
                     <option key={k} value={k}>
                       {LABEL_PAPER_PRESETS[k].label}
                     </option>
                   ))}
-                </select>
+                </Select>
               </div>
 
               <div>
                 <label className="block text-[11px] font-semibold text-ink-muted mb-1">
                   Orientasi
                 </label>
-                <select
+                <Select wrapperClassName="w-full"
                   value={settings.orientation}
                   onChange={(e) =>
                     updateSettings(
@@ -527,18 +528,17 @@ export default function ShippingLabelGeneratorPanel({
                       e.target.value as "portrait" | "landscape"
                     )
                   }
-                  className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-line-strong bg-surface text-ink"
                 >
                   <option value="portrait">Portrait</option>
                   <option value="landscape">Landscape</option>
-                </select>
+                </Select>
               </div>
 
               <div>
                 <label className="block text-[11px] font-semibold text-ink-muted mb-1">
                   Mode Ukuran
                 </label>
-                <select
+                <Select wrapperClassName="w-full"
                   value={settings.layoutMode}
                   onChange={(e) =>
                     updateSettings(
@@ -546,11 +546,10 @@ export default function ShippingLabelGeneratorPanel({
                       e.target.value as "GRID" | "EXACT_MM"
                     )
                   }
-                  className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-line-strong bg-surface text-ink"
                 >
                   <option value="GRID">Bagi Grid</option>
                   <option value="EXACT_MM">Ukuran mm</option>
-                </select>
+                </Select>
               </div>
             </div>
 
@@ -834,41 +833,10 @@ export default function ShippingLabelGeneratorPanel({
                     </div>
 
                     <div className="flex items-center gap-1">
-                      <Button variant="unstyled"
-                        type="button"
-                        onClick={() => handleMoveCard(card.id, -1)}
-                        disabled={cardIdx === 0}
-                        title="Geser naik"
-                        className="p-1.5 rounded-lg hover:bg-soft text-ink-muted disabled:opacity-30 cursor-pointer"
-                      >
-                        <ArrowUp className="w-3.5 h-3.5" />
-                      </Button>
-                      <Button variant="unstyled"
-                        type="button"
-                        onClick={() => handleMoveCard(card.id, 1)}
-                        disabled={cardIdx === labels.length - 1}
-                        title="Geser turun"
-                        className="p-1.5 rounded-lg hover:bg-soft text-ink-muted disabled:opacity-30 cursor-pointer"
-                      >
-                        <ArrowDown className="w-3.5 h-3.5" />
-                      </Button>
-                      <Button variant="unstyled"
-                        type="button"
-                        onClick={() => handleDuplicateCard(card.id)}
-                        title="Duplikat label"
-                        className="p-1.5 rounded-lg hover:bg-soft text-ink-muted cursor-pointer"
-                      >
-                        <Copy className="w-3.5 h-3.5" />
-                      </Button>
-                      <Button variant="unstyled"
-                        type="button"
-                        onClick={() => handleDeleteCard(card.id)}
-                        disabled={labels.length <= 1}
-                        title="Hapus label"
-                        className="p-1.5 rounded-lg hover:bg-danger-soft text-danger disabled:opacity-30 cursor-pointer"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </Button>
+                      <ActionButton label="Geser naik" icon={<ArrowUp />} tone="neutral" onClick={() => handleMoveCard(card.id, -1)} disabled={cardIdx === 0} />
+                      <ActionButton label="Geser turun" icon={<ArrowDown />} tone="neutral" onClick={() => handleMoveCard(card.id, 1)} disabled={cardIdx === labels.length - 1} />
+                      <ActionButton label="Duplikat label" icon={<Copy />} tone="neutral" onClick={() => handleDuplicateCard(card.id)} />
+                      <ActionButton label="Hapus label" icon={<Trash2 />} tone="danger" onClick={() => handleDeleteCard(card.id)} disabled={labels.length <= 1} />
                     </div>
                   </div>
 
@@ -925,13 +893,12 @@ export default function ShippingLabelGeneratorPanel({
                   {(plantOptions.length > 0 || picOptions.length > 0) && (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {plantOptions.length > 0 && (
-                        <select
+                        <Select
                           defaultValue=""
                           onChange={(e) => {
                             handleSelectPlant(card.id, e.target.value);
                             e.target.value = "";
                           }}
-                          className="px-2.5 py-1.5 text-xs rounded-lg border border-line bg-canvas text-ink-muted"
                         >
                           <option value="">Isi cepat dari Plant / Klien...</option>
                           {plantOptions.map((m) => (
@@ -939,16 +906,15 @@ export default function ShippingLabelGeneratorPanel({
                               {m.name} {m.kind === "CLIENT" ? "(Klien)" : "(Plant)"}
                             </option>
                           ))}
-                        </select>
+                        </Select>
                       )}
                       {picOptions.length > 0 && (
-                        <select
+                        <Select
                           defaultValue=""
                           onChange={(e) => {
                             handleSelectPic(card.id, e.target.value);
                             e.target.value = "";
                           }}
-                          className="px-2.5 py-1.5 text-xs rounded-lg border border-line bg-canvas text-ink-muted"
                         >
                           <option value="">Isi cepat dari Kontak PIC...</option>
                           {picOptions.map((p) => (
@@ -956,7 +922,7 @@ export default function ShippingLabelGeneratorPanel({
                               {p.name} {p.plant ? `- ${p.plant}` : ""}
                             </option>
                           ))}
-                        </select>
+                        </Select>
                       )}
                     </div>
                   )}
@@ -1011,7 +977,7 @@ export default function ShippingLabelGeneratorPanel({
                       placeholder="Plant / Gedung (opsional)"
                       className="px-2.5 py-1.5 text-xs rounded-lg border border-line-strong bg-surface text-ink"
                     />
-                    <textarea
+                    <Textarea wrapperClassName="sm:col-span-2"
                       rows={2}
                       value={card.recipientAddress}
                       onChange={(e) =>
@@ -1021,7 +987,6 @@ export default function ShippingLabelGeneratorPanel({
                         }))
                       }
                       placeholder="Alamat lengkap tujuan pengiriman..."
-                      className="sm:col-span-2 px-2.5 py-1.5 text-xs rounded-lg border border-line-strong bg-surface text-ink resize-y"
                     />
                     <Input unstyled
                       type="text"
@@ -1080,13 +1045,12 @@ export default function ShippingLabelGeneratorPanel({
                             placeholder="Cari Nomor PO / MM / nama barang untuk ditambah..."
                             className="flex-1 px-2.5 py-1.5 text-xs rounded-lg border border-line-strong bg-surface text-ink"
                           />
-                          <select
+                          <Select wrapperClassName="w-44"
                             defaultValue=""
                             onChange={(e) => {
                               if (e.target.value) handleAddPoToCard(card.id, e.target.value);
                               e.target.value = "";
                             }}
-                            className="w-44 px-2 py-1.5 text-xs rounded-lg border border-info/30 bg-info-soft text-info font-semibold"
                           >
                             <option value="">+ Tambah PO...</option>
                             {filteredPos.map((po) => (
@@ -1094,7 +1058,7 @@ export default function ShippingLabelGeneratorPanel({
                                 {po.poNumber} ({po.items.length} item)
                               </option>
                             ))}
-                          </select>
+                          </Select>
                         </div>
 
                         {card.poGroups.length === 0 ? (
@@ -1191,7 +1155,7 @@ export default function ShippingLabelGeneratorPanel({
                         <label className="block text-[11px] font-semibold text-ink-muted mb-1">
                           Teks Isi Paket Custom (1 baris = 1 baris di label)
                         </label>
-                        <textarea
+                        <Textarea wrapperClassName="w-full"
                           rows={2}
                           value={card.customText}
                           onChange={(e) =>
@@ -1201,7 +1165,6 @@ export default function ShippingLabelGeneratorPanel({
                             }))
                           }
                           placeholder="Contoh: Dokumen Registrasi & Pakta Integritas"
-                          className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-line-strong bg-surface text-ink resize-y"
                         />
                       </div>
                     )}

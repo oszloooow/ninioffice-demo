@@ -1,5 +1,7 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
+import { Select, Textarea } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useMemo, useState } from "react";
@@ -1211,19 +1213,18 @@ export default function DocumentGeneratorView({
                     <label className="block text-[11px] font-bold text-ink-muted mb-1">
                       Mode PPN (Coretax 2-Tahap)
                     </label>
-                    <select
+                    <Select wrapperClassName="w-full"
                       value={qPpnMode}
                       onChange={(e) =>
                         setQPpnMode(e.target.value as QuotationPpnMode)
                       }
-                      className="w-full px-3 py-2 text-xs rounded-xl border border-line bg-surface"
                     >
                       <option value="NONE">Non-PPN</option>
                       <option value="ADD_12">Tambah PPN 12% (DPP 11/12)</option>
                       <option value="INCLUDE_12">
                         Sudah Termasuk PPN 12%
                       </option>
-                    </select>
+                    </Select>
                   </div>
                 </div>
 
@@ -1231,11 +1232,10 @@ export default function DocumentGeneratorView({
                   <label className="block text-[11px] font-bold text-ink-muted mb-1">
                     Teks Pembuka
                   </label>
-                  <textarea
+                  <Textarea wrapperClassName="w-full"
                     rows={2}
                     value={qOpeningText}
                     onChange={(e) => setQOpeningText(e.target.value)}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-line"
                   />
                 </div>
 
@@ -1288,23 +1288,9 @@ export default function DocumentGeneratorView({
                           Baris #{idx + 1}
                         </span>
                         <div className="flex items-center gap-1.5">
-                          <Button variant="unstyled"
-                            type="button"
-                            onClick={() => handleDuplicateQItem(idx)}
-                            className="text-ink-muted hover:text-ink p-1 cursor-pointer"
-                            title="Duplikat baris"
-                          >
-                            <Copy className="w-3.5 h-3.5" />
-                          </Button>
+                          <ActionButton label="Duplikat baris" icon={<Copy />} tone="neutral" onClick={() => handleDuplicateQItem(idx)} />
                           {qItems.length > 1 && (
-                            <Button variant="unstyled"
-                              type="button"
-                              onClick={() => handleDeleteQItem(idx)}
-                              className="text-danger hover:text-danger p-1 cursor-pointer"
-                              title="Hapus baris"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </Button>
+                            <ActionButton label="Hapus baris" icon={<Trash2 />} tone="danger" onClick={() => handleDeleteQItem(idx)} />
                           )}
                         </div>
                       </div>
@@ -1640,14 +1626,7 @@ export default function DocumentGeneratorView({
                           Item #{idx + 1}
                         </span>
                         {fItems.length > 1 && (
-                          <Button variant="unstyled"
-                            type="button"
-                            onClick={() => handleDeleteFItem(idx)}
-                            className="text-danger hover:text-danger p-1 cursor-pointer"
-                            title="Hapus item"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </Button>
+                          <ActionButton label="Hapus item" icon={<Trash2 />} tone="danger" onClick={() => handleDeleteFItem(idx)} />
                         )}
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-12 gap-2">
@@ -1818,7 +1797,7 @@ export default function DocumentGeneratorView({
                 />
               </div>
 
-              <select
+              <Select
                 value={typeFilter}
                 onChange={(e) =>
                   setTypeFilter(
@@ -1830,26 +1809,24 @@ export default function DocumentGeneratorView({
                       | "SHIPPING_LABEL"
                   )
                 }
-                className="px-3 py-2 text-xs rounded-xl border border-line bg-surface"
               >
                 <option value="ALL">Semua Jenis</option>
                 <option value="QUOTATION">Surat Penawaran</option>
                 <option value="FAKTUR_KWITANSI">Faktur &amp; Kwitansi</option>
                 <option value="BAST_SJ">BAST &amp; Surat Jalan</option>
                 <option value="SHIPPING_LABEL">Label Alamat Paket</option>
-              </select>
+              </Select>
 
-              <select
+              <Select
                 value={taxFilter}
                 onChange={(e) =>
                   setTaxFilter(e.target.value as "ALL" | "PPN" | "NON_PPN")
                 }
-                className="px-3 py-2 text-xs rounded-xl border border-line bg-surface"
               >
                 <option value="ALL">Semua Pajak</option>
                 <option value="PPN">PPN</option>
                 <option value="NON_PPN">Non-PPN</option>
-              </select>
+              </Select>
             </div>
 
             <Button variant="secondary" size="sm"
@@ -1915,24 +1892,9 @@ export default function DocumentGeneratorView({
                           >
                             Muat
                           </Button>
-                          <Button variant="unstyled"
-                            type="button"
-                            disabled={isGeneratingPdf}
-                            onClick={() => handleInstantDownload(doc)}
-                            className="p-1.5 rounded-lg border border-line hover:bg-soft text-ink-muted cursor-pointer"
-                            title="Unduh PDF"
-                          >
-                            <Download className="w-3.5 h-3.5" />
-                          </Button>
+                          <ActionButton label="Unduh PDF" icon={<Download />} tone="neutral" disabled={isGeneratingPdf} onClick={() => handleInstantDownload(doc)} />
                           {canDelete && (
-                            <Button variant="unstyled"
-                              type="button"
-                              onClick={() => setDeleteTarget(doc)}
-                              className="p-1.5 rounded-lg border border-danger/30 hover:bg-danger-soft text-danger cursor-pointer"
-                              title="Hapus Dokumen"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </Button>
+                            <ActionButton label="Hapus Dokumen" icon={<Trash2 />} tone="danger" onClick={() => setDeleteTarget(doc)} />
                           )}
                         </div>
                       </td>

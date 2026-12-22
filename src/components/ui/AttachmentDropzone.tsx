@@ -1,5 +1,6 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
 import { Button } from "@/ui/niniworks/button";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -172,14 +173,7 @@ export default function AttachmentDropzone({
             </span>
           </div>
           <div className="flex items-center gap-1 shrink-0">
-            <Button variant="unstyled"
-              type="button"
-              onClick={() => setPreviewOpen(true)}
-              className="p-1.5 rounded-lg bg-surface hover:bg-accent-soft text-accent-strong border border-success/30 cursor-pointer"
-              title="Pratinjau lampiran"
-            >
-              <Eye className="w-3.5 h-3.5" />
-            </Button>
+            <ActionButton label="Pratinjau lampiran" icon={<Eye />} tone="accent" onClick={() => setPreviewOpen(true)} />
             {!disabled && (
               <>
                 <Button variant="unstyled"
@@ -195,15 +189,7 @@ export default function AttachmentDropzone({
                     <Upload className="w-3.5 h-3.5" />
                   )}
                 </Button>
-                <Button variant="unstyled"
-                  type="button"
-                  disabled={uploading}
-                  onClick={() => onChange("", "")}
-                  className="p-1.5 rounded-lg bg-surface hover:bg-danger-soft text-danger border border-success/30 cursor-pointer"
-                  title="Hapus lampiran"
-                >
-                  <Trash2 className="w-3.5 h-3.5" />
-                </Button>
+                <ActionButton label="Hapus lampiran" icon={<Trash2 />} tone="danger" disabled={uploading} onClick={() => onChange("", "")} />
               </>
             )}
           </div>

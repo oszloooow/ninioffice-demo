@@ -1,5 +1,6 @@
 "use client";
 
+import { Select } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useCallback, useMemo, useRef, useState } from "react";
@@ -792,14 +793,13 @@ export default function ReportsView({
             <span>Periode Laporan:</span>
           </div>
 
-          <select
+          <Select
             aria-label="Filter Tahun Laporan"
             value={yearFilter}
             disabled={monthFilter === "CUSTOM"}
             onChange={(e) =>
               handlePeriodChange({ yearFilter: e.target.value })
             }
-            className="px-3 py-2 text-xs font-bold border border-line-strong rounded-xl bg-canvas text-ink cursor-pointer disabled:opacity-50"
           >
             <option value="ALL">Semua Tahun</option>
             {availableYears.map((yr) => (
@@ -807,22 +807,21 @@ export default function ReportsView({
                 Tahun {yr}
               </option>
             ))}
-          </select>
+          </Select>
 
-          <select
+          <Select
             aria-label="Filter Bulan Laporan"
             value={monthFilter}
             onChange={(e) =>
               handlePeriodChange({ monthFilter: e.target.value })
             }
-            className="px-3.5 py-2 text-xs font-bold border border-line-strong rounded-xl bg-canvas text-ink cursor-pointer"
           >
             {MONTH_OPTIONS.map((m) => (
               <option key={m.value} value={m.value}>
                 {m.label}
               </option>
             ))}
-          </select>
+          </Select>
 
           {monthFilter === "CUSTOM" && (
             <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -1587,11 +1586,10 @@ export default function ReportsView({
               </h3>
               <InfoTip text="Pilih akun tertentu atau tampilkan seluruh akun yang memiliki mutasi jurnal pada periode terpilih dengan saldo berjalan kronologis." />
             </div>
-            <select
+            <Select
               aria-label="Pilih Akun Buku Besar"
               value={selectedLedgerAccount}
               onChange={(e) => handleLedgerAccountChange(e.target.value)}
-              className="px-3.5 py-2 text-base sm:text-xs border border-line-strong rounded-xl bg-surface font-semibold"
             >
               <option value="ALL_ACTIVE">Semua Akun Bermutasi</option>
               <option value="ALL">
@@ -1602,7 +1600,7 @@ export default function ReportsView({
                   {acc.code} — {acc.name}
                 </option>
               ))}
-            </select>
+            </Select>
           </div>
 
           {ledgers.length === 0 ? (

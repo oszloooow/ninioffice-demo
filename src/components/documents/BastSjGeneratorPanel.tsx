@@ -1,5 +1,6 @@
 "use client";
 
+import { Select } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useEffect, useMemo, useState } from "react";
@@ -850,7 +851,7 @@ export default function BastSjGeneratorPanel({
                 <label className="block text-[11px] font-bold text-info">
                   Tarik Otomatis dari PO Aktif (Opsional - Kirim Penuh / Parsial)
                 </label>
-                <select
+                <Select wrapperClassName="w-full"
                   value={selectedPoKey}
                   onChange={(e) => {
                     const key = e.target.value;
@@ -860,7 +861,6 @@ export default function BastSjGeneratorPanel({
                       loadPoIntoForm(found.po, found.items, found.key);
                     }
                   }}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-info/30 bg-surface text-ink font-medium"
                 >
                   <option value="">
                     -- Pilih Nomor PO untuk mengisi item otomatis --
@@ -870,7 +870,7 @@ export default function BastSjGeneratorPanel({
                       {opt.label}
                     </option>
                   ))}
-                </select>
+                </Select>
               </div>
             )}
 

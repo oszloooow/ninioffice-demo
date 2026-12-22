@@ -1,5 +1,6 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useMemo, useState } from "react";
@@ -319,33 +320,12 @@ export default function DocumentsView({
           <div className="inline-flex items-center justify-end gap-1">
             {safe && (
               <>
-                <Button variant="unstyled"
-                  type="button"
-                  title="Pratinjau"
-                  onClick={() => setPreviewDoc(doc)}
-                  className="p-1.5 rounded-lg text-ink-muted hover:bg-soft hover:text-ink cursor-pointer transition"
-                >
-                  <Eye className="w-4 h-4" />
-                </Button>
-                <Button variant="unstyled"
-                  type="button"
-                  title="Unduh"
-                  onClick={() => downloadFile(doc.fileUrl, doc.fileName)}
-                  className="p-1.5 rounded-lg text-ink-muted hover:bg-soft hover:text-accent-strong cursor-pointer transition"
-                >
-                  <Download className="w-4 h-4" />
-                </Button>
+                <ActionButton label="Pratinjau" icon={<Eye />} tone="neutral" onClick={() => setPreviewDoc(doc)} />
+                <ActionButton label="Unduh" icon={<Download />} tone="accent" onClick={() => downloadFile(doc.fileUrl, doc.fileName)} />
               </>
             )}
             {canDelete && (
-              <Button variant="unstyled"
-                type="button"
-                title="Hapus Dokumen"
-                onClick={() => setDeleteTarget(doc)}
-                className="p-1.5 rounded-lg text-ink-muted hover:bg-danger-soft hover:text-danger cursor-pointer transition"
-              >
-                <Trash2 className="w-4 h-4" />
-              </Button>
+              <ActionButton label="Hapus Dokumen" icon={<Trash2 />} tone="danger" onClick={() => setDeleteTarget(doc)} />
             )}
           </div>
         );
@@ -389,14 +369,7 @@ export default function DocumentsView({
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{pageError}</span>
           </div>
-          <Button variant="unstyled"
-            type="button"
-            onClick={() => setPageError(null)}
-            className="p-1 rounded-lg hover:bg-danger-soft cursor-pointer"
-            aria-label="Tutup pesan error"
-          >
-            <X className="w-3.5 h-3.5" />
-          </Button>
+          <ActionButton label="Tutup pesan error" icon={<X />} tone="danger" onClick={() => setPageError(null)} />
         </div>
       )}
 

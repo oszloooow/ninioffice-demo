@@ -1,5 +1,6 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -177,15 +178,7 @@ export default function SupplierSelect({
 
         <div className="flex items-center gap-1 shrink-0 ml-1">
           {value && !disabled && (
-            <Button variant="unstyled"
-              type="button"
-              onClick={handleClear}
-              className="p-0.5 text-ink-subtle hover:text-ink-muted rounded hover:bg-soft cursor-pointer"
-              title="Hapus pilihan"
-              aria-label="Hapus pilihan supplier"
-            >
-              <X className="w-3 h-3" />
-            </Button>
+            <ActionButton label="Hapus pilihan" icon={<X />} tone="neutral" onClick={handleClear} />
           )}
           <ChevronDown
             className={`w-3.5 h-3.5 text-ink-subtle transition-transform ${
@@ -233,14 +226,7 @@ export default function SupplierSelect({
               }}
             />
             {query && (
-              <Button variant="unstyled"
-                type="button"
-                onClick={() => setQuery("")}
-                className="text-ink-subtle hover:text-ink-muted p-0.5 cursor-pointer"
-                aria-label="Reset pencarian"
-              >
-                <X className="w-3 h-3" />
-              </Button>
+              <ActionButton label="Reset pencarian" icon={<X />} tone="neutral" onClick={() => setQuery("")} />
             )}
           </div>
 

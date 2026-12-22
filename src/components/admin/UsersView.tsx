@@ -1,5 +1,7 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
+import { Select } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useMemo, useState } from "react";
@@ -590,10 +592,9 @@ export default function UsersView({
                   <label className="block text-[11px] font-bold text-ink-muted mb-1">
                     Nama Bank
                   </label>
-                  <select
+                  <Select wrapperClassName="w-full"
                     value={bankName}
                     onChange={(e) => setBankName(e.target.value)}
-                    className="w-full px-3 py-2 border border-line-strong rounded-lg bg-surface font-semibold text-ink cursor-pointer"
                   >
                     <option value="">-- Pilih Bank --</option>
                     {!hasCurrentBankInList && (
@@ -604,7 +605,7 @@ export default function UsersView({
                         {b.name} {b.code ? `(${b.code})` : ""}
                       </option>
                     ))}
-                  </select>
+                  </Select>
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold text-ink-muted mb-1">
@@ -819,15 +820,7 @@ export default function UsersView({
 
                 {canMutateUser && (
                   <div className="flex items-center gap-1 shrink-0">
-                    <Button variant="unstyled"
-                      type="button"
-                      disabled={isBusy}
-                      onClick={() => openEditForm(u)}
-                      className="p-1.5 text-ink-subtle hover:text-accent-strong rounded-lg hover:bg-accent-soft cursor-pointer"
-                      title="Edit Detail & Password"
-                    >
-                      <Edit3 className="w-4 h-4" />
-                    </Button>
+                    <ActionButton label="Edit Detail & Password" icon={<Edit3 />} tone="accent" disabled={isBusy} onClick={() => openEditForm(u)} />
                     {!isSelf && (
                       <>
                         <Button variant="unstyled"
@@ -849,18 +842,7 @@ export default function UsersView({
                             <UserCheck className="w-4 h-4" />
                           )}
                         </Button>
-                        <Button variant="unstyled"
-                          type="button"
-                          disabled={isBusy}
-                          onClick={() => {
-                            setDeleteModalError(null);
-                            setDeleteTarget(u);
-                          }}
-                          className="p-1.5 text-ink-subtle hover:text-danger rounded-lg hover:bg-danger-soft cursor-pointer"
-                          title="Hapus User"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </Button>
+                        <ActionButton label="Hapus User" icon={<Trash2 />} tone="danger" disabled={isBusy} onClick={() => { setDeleteModalError(null); setDeleteTarget(u); }} />
                       </>
                     )}
                   </div>

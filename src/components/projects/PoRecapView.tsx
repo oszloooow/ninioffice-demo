@@ -1,5 +1,7 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
+import { Select } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useEffect, useMemo, useState } from "react";
 import {
@@ -768,37 +770,16 @@ export default function PoRecapView({
                         onClick={(e) => e.stopPropagation()}
                       >
                         <div className="inline-flex items-center gap-1">
-                          <Button variant="unstyled"
-                            type="button"
-                            onClick={() => onOpenPoDetail(row)}
-                            className="p-1.5 rounded-lg bg-soft hover:bg-info-soft text-ink-muted hover:text-accent-strong cursor-pointer"
-                            title="Buka Dossier PO"
-                          >
-                            <Eye className="w-3.5 h-3.5" />
-                          </Button>
+                          <ActionButton label="Buka Dossier PO" icon={<Eye />} tone="info" onClick={() => onOpenPoDetail(row)} />
                           {onOpenBastSj &&
                             canReadDocs &&
                             aggregate.status !== "DIBATALKAN" && (
-                              <Button variant="unstyled"
-                                type="button"
-                                onClick={() => onOpenBastSj(row)}
-                                className="p-1.5 rounded-lg bg-success-soft hover:bg-success-soft text-success cursor-pointer"
-                                title="Cetak BAST & Surat Jalan"
-                              >
-                                <FileCheck2 className="w-3.5 h-3.5" />
-                              </Button>
+                              <ActionButton label="Cetak BAST & Surat Jalan" icon={<FileCheck2 />} tone="success" onClick={() => onOpenBastSj(row)} />
                             )}
                           {onEditPo &&
                             aggregate.status === "PO_BARU" &&
                             canUpdate && (
-                              <Button variant="unstyled"
-                                type="button"
-                                onClick={() => onEditPo(row)}
-                                className="p-1.5 rounded-lg bg-accent-soft hover:bg-info-soft text-accent-strong cursor-pointer"
-                                title="Edit PO"
-                              >
-                                <Edit3 className="w-3.5 h-3.5" />
-                              </Button>
+                              <ActionButton label="Edit PO" icon={<Edit3 />} tone="info" onClick={() => onEditPo(row)} />
                             )}
                         </div>
                       </td>
@@ -874,14 +855,7 @@ export default function PoRecapView({
                                         </Button>
                                       );
                                     })}
-                                  <Button variant="unstyled"
-                                    type="button"
-                                    onClick={() => onOpenItemDetail(item)}
-                                    className="p-1.5 rounded-lg bg-accent-soft hover:bg-info-soft text-accent-strong cursor-pointer ml-1"
-                                    title="Buka Dossier Item"
-                                  >
-                                    <FolderOpen className="w-3.5 h-3.5" />
-                                  </Button>
+                                  <ActionButton label="Buka Dossier Item" icon={<FolderOpen />} tone="info" onClick={() => onOpenItemDetail(item)} />
                                 </div>
                               </div>
                             ))}
@@ -907,20 +881,19 @@ export default function PoRecapView({
             </strong>{" "}
             dari <strong>{totalItems}</strong> PO
           </span>
-          <select
+          <Select
             value={pageSize}
             onChange={(e) => {
               setPageSize(Number(e.target.value));
               setCurrentPage(1);
             }}
-            className="px-2 py-1 border border-line-strong rounded-lg bg-surface text-xs"
           >
             {[10, 15, 25, 50].map((sz) => (
               <option key={sz} value={sz}>
                 {sz}
               </option>
             ))}
-          </select>
+          </Select>
         </div>
         <div className="flex items-center gap-1.5">
           <Button variant="secondary" size="sm"

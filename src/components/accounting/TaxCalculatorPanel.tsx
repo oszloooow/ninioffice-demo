@@ -1,5 +1,7 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
+import { Select } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useCallback, useMemo, useState } from "react";
@@ -256,10 +258,9 @@ export default function TaxCalculatorPanel({
         <div className="flex items-center gap-2 no-print">
           <div className="flex items-center gap-1.5 bg-canvas border border-line-strong rounded-xl px-2.5 py-1.5 text-xs">
             <Calendar className="w-3.5 h-3.5 text-ink-muted" />
-            <select
+            <Select
               value={selectedYear}
               onChange={(e) => handleYearChange(Number(e.target.value))}
-              className="bg-transparent font-bold text-ink focus:outline-hidden cursor-pointer"
               aria-label="Pilih tahun pajak"
             >
               {yearOptions.map((y) => (
@@ -267,7 +268,7 @@ export default function TaxCalculatorPanel({
                   Tahun {y}
                 </option>
               ))}
-            </select>
+            </Select>
           </div>
 
           <Button variant="secondary" size="sm"
@@ -456,15 +457,7 @@ export default function TaxCalculatorPanel({
                   </td>
                   <td className="py-2.5 px-3 text-center no-print">
                     {canUpdateTax ? (
-                      <Button variant="unstyled"
-                        type="button"
-                        onClick={() => openEditModal(row)}
-                        className="p-1.5 rounded-lg bg-accent-soft hover:bg-info-soft text-accent-strong inline-flex items-center justify-center cursor-pointer"
-                        title="Atur Pajak Masukan / Catat Setoran NTPN"
-                        aria-label="Atur Pajak Masukan / Catat Setoran NTPN"
-                      >
-                        <Edit3 className="w-3.5 h-3.5" />
-                      </Button>
+                      <ActionButton label="Atur Pajak Masukan / Catat Setoran NTPN" icon={<Edit3 />} tone="info" onClick={() => openEditModal(row)} />
                     ) : (
                       <span className="text-ink-subtle">-</span>
                     )}
@@ -549,16 +542,15 @@ export default function TaxCalculatorPanel({
                 <label className="block font-bold text-ink-muted mb-1">
                   Status Masa Pajak
                 </label>
-                <select
+                <Select wrapperClassName="w-full"
                   value={statusInput}
                   onChange={(e) =>
                     setStatusInput(e.target.value as "PENDING" | "LUNAS")
                   }
-                  className="w-full h-10 px-3 border border-line-strong rounded-xl bg-surface font-bold"
                 >
                   <option value="PENDING">PENDING (Belum Lunas)</option>
                   <option value="LUNAS">LUNAS</option>
-                </select>
+                </Select>
               </div>
               <div>
                 <label className="block font-bold text-ink-muted mb-1">
@@ -613,17 +605,16 @@ export default function TaxCalculatorPanel({
                     <label className="block text-[11px] font-bold text-info mb-1">
                       Rekening Pembayar (Kredit)
                     </label>
-                    <select
+                    <Select wrapperClassName="w-full"
                       value={bankAccountInput}
                       onChange={(e) => setBankAccountInput(e.target.value)}
-                      className="w-full h-9 px-3 border border-info/30 rounded-lg bg-surface font-semibold"
                     >
                       {bankAccounts.map((acc) => (
                         <option key={acc.code} value={acc.code}>
                           {acc.code} - {acc.name}
                         </option>
                       ))}
-                    </select>
+                    </Select>
                   </div>
 
                   {pajakMasukanInput > 0 && (

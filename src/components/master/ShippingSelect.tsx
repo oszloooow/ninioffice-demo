@@ -1,5 +1,6 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -237,15 +238,7 @@ export default function ShippingSelect({
             </a>
           )}
           {value && !disabled && (
-            <Button variant="unstyled"
-              type="button"
-              onClick={handleClear}
-              className="p-0.5 text-ink-subtle hover:text-ink-muted rounded-md hover:bg-soft cursor-pointer"
-              title="Hapus pilihan"
-              aria-label="Hapus pilihan ekspedisi"
-            >
-              <X className="w-3.5 h-3.5" />
-            </Button>
+            <ActionButton label="Hapus pilihan" icon={<X />} tone="neutral" onClick={handleClear} />
           )}
           <ChevronDown
             className={`w-3.5 h-3.5 text-ink-subtle transition-transform ${

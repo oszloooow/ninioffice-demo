@@ -1,5 +1,6 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -218,14 +219,7 @@ export default function GlobalSearchModal({
             className="flex-1 bg-transparent text-sm text-ink placeholder:text-ink-subtle focus:outline-none"
           />
           {loading && <Loader2 className="w-4 h-4 text-accent-strong animate-spin" />}
-          <Button variant="unstyled"
-            type="button"
-            onClick={onClose}
-            aria-label="Tutup pencarian"
-            className="p-1 rounded-lg text-ink-subtle hover:text-ink-muted hover:bg-soft cursor-pointer"
-          >
-            <X className="w-4 h-4" />
-          </Button>
+          <ActionButton label="Tutup pencarian" icon={<X />} tone="neutral" onClick={onClose} />
         </div>
 
         <div className="max-h-[60vh] overflow-y-auto p-2">

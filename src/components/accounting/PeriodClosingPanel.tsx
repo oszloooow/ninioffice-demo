@@ -1,5 +1,7 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
+import { Select, Textarea } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useCallback, useEffect, useState } from "react";
@@ -389,37 +391,10 @@ export default function PeriodClosingPanel({
                     </td>
                     <td className="py-3 px-4 text-center whitespace-nowrap">
                       <div className="inline-flex items-center gap-1.5">
-                        <Button variant="unstyled"
-                          type="button"
-                          onClick={() => {
-                            setSnapshotSearch("");
-                            setSelectedSnapshot(c);
-                          }}
-                          className="p-1.5 rounded-lg bg-accent-soft text-accent-strong hover:bg-info-soft cursor-pointer"
-                          title="Lihat Snapshot Saldo"
-                          aria-label="Lihat Snapshot Saldo"
-                        >
-                          <Eye className="w-3.5 h-3.5" />
-                        </Button>
-                        <Button variant="unstyled"
-                          type="button"
-                          onClick={() => handleExportSnapshot(c)}
-                          className="p-1.5 rounded-lg bg-soft text-ink-muted hover:bg-soft cursor-pointer"
-                          title="Unduh CSV Snapshot"
-                          aria-label="Unduh CSV Snapshot"
-                        >
-                          <Download className="w-3.5 h-3.5" />
-                        </Button>
+                        <ActionButton label="Lihat Snapshot Saldo" icon={<Eye />} tone="info" onClick={() => { setSnapshotSearch(""); setSelectedSnapshot(c); }} />
+                        <ActionButton label="Unduh CSV Snapshot" icon={<Download />} tone="neutral" onClick={() => handleExportSnapshot(c)} />
                         {c.status === "CLOSED" && canReopen && (
-                          <Button variant="unstyled"
-                            type="button"
-                            onClick={() => setReopenTarget(c)}
-                            className="p-1.5 rounded-lg bg-danger-soft text-danger hover:bg-danger-soft cursor-pointer"
-                            title="Buka Kembali Periode"
-                            aria-label="Buka Kembali Periode"
-                          >
-                            <RotateCcw className="w-3.5 h-3.5" />
-                          </Button>
+                          <ActionButton label="Buka Kembali Periode" icon={<RotateCcw />} tone="danger" onClick={() => setReopenTarget(c)} />
                         )}
                       </div>
                     </td>
@@ -454,18 +429,17 @@ export default function PeriodClosingPanel({
                 <label className="block font-bold text-ink-muted mb-1">
                   Jenis Tutup Buku
                 </label>
-                <select
+                <Select wrapperClassName="w-full"
                   value={periodType}
                   onChange={(e) => {
                     const nextType = e.target.value as "YEARLY" | "MONTHLY";
                     setPeriodType(nextType);
                     setTransferRetained(nextType === "YEARLY");
                   }}
-                  className="w-full h-10 px-3 border border-line-strong rounded-xl bg-surface font-bold"
                 >
                   <option value="YEARLY">Tahunan (YEARLY)</option>
                   <option value="MONTHLY">Bulanan (MONTHLY)</option>
-                </select>
+                </Select>
               </div>
               <div>
                 <label className="block font-bold text-ink-muted mb-1">
@@ -488,17 +462,16 @@ export default function PeriodClosingPanel({
                 <label className="block font-bold text-ink-muted mb-1">
                   Bulan Periode
                 </label>
-                <select
+                <Select wrapperClassName="w-full"
                   value={periodMonth}
                   onChange={(e) => setPeriodMonth(Number(e.target.value))}
-                  className="w-full h-10 px-3 border border-line-strong rounded-xl bg-surface font-semibold"
                 >
                   {MONTH_OPTIONS.map((m) => (
                     <option key={m.value} value={m.value}>
                       {m.label}
                     </option>
                   ))}
-                </select>
+                </Select>
               </div>
             )}
 
@@ -526,12 +499,11 @@ export default function PeriodClosingPanel({
               <label className="block font-bold text-ink-muted mb-1">
                 Catatan Penutupan Buku (Opsional)
               </label>
-              <textarea
+              <Textarea wrapperClassName="w-full"
                 rows={2}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Contoh: Tutup buku bulanan setelah rekonsiliasi bank"
-                className="w-full p-3 border border-line-strong rounded-xl bg-surface"
               />
             </div>
 

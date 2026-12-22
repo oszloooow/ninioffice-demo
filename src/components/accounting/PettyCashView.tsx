@@ -1,5 +1,7 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
+import { Select, Textarea } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useCallback, useMemo, useState } from "react";
@@ -402,10 +404,9 @@ export default function PettyCashView({
         <div className="flex flex-wrap items-center gap-2 no-print">
           <div className="flex items-center gap-1.5 bg-canvas border border-line-strong rounded-xl px-2.5 py-1.5 text-xs">
             <Calendar className="w-3.5 h-3.5 text-ink-muted" />
-            <select
+            <Select
               value={selectedMonth}
               onChange={(e) => handleMonthChange(e.target.value)}
-              className="bg-transparent font-bold text-ink focus:outline-hidden cursor-pointer"
               aria-label="Filter bulan kas kecil"
             >
               <option value="ALL">Semua Periode</option>
@@ -414,7 +415,7 @@ export default function PettyCashView({
                   {formatMonthLabel(m)}
                 </option>
               ))}
-            </select>
+            </Select>
           </div>
 
           <Button variant="secondary" size="sm"
@@ -629,19 +630,7 @@ export default function PettyCashView({
                       <td className="py-2.5 px-3 text-center">
                         {t.transferProofUrl &&
                         isSafeAssetUrl(t.transferProofUrl, { allowPdfDataUri: true }) ? (
-                          <Button variant="unstyled"
-                            type="button"
-                            onClick={() =>
-                              setPreviewDoc({
-                                url: t.transferProofUrl!,
-                                name: t.transferProofName || `${t.id}.pdf`,
-                              })
-                            }
-                            className="p-1.5 rounded-lg bg-soft hover:bg-info-soft text-ink-muted hover:text-accent-strong cursor-pointer"
-                            title="Lihat bukti transfer"
-                          >
-                            <Eye className="w-3.5 h-3.5" />
-                          </Button>
+                          <ActionButton label="Lihat bukti transfer" icon={<Eye />} tone="info" onClick={() => setPreviewDoc({ url: t.transferProofUrl!, name: t.transferProofName || `${t.id}.pdf`, }) } />
                         ) : (
                           <span className="text-ink-subtle">-</span>
                         )}
@@ -753,14 +742,7 @@ export default function PettyCashView({
                           </Button>
                         )}
                         {canDelete && (
-                          <Button variant="unstyled"
-                            type="button"
-                            onClick={() => setDeleteTarget(exp)}
-                            aria-label="Hapus pengeluaran"
-                            className="p-1 text-ink-subtle hover:text-danger cursor-pointer"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </Button>
+                          <ActionButton label="Hapus pengeluaran" icon={<Trash2 />} tone="danger" onClick={() => setDeleteTarget(exp)} />
                         )}
                       </div>
                     </div>
@@ -823,20 +805,7 @@ export default function PettyCashView({
                         </td>
                         <td className="py-2.5 px-3 text-center whitespace-nowrap">
                           {safeReceipt ? (
-                            <Button variant="unstyled"
-                              type="button"
-                              onClick={() =>
-                                setPreviewDoc({
-                                  url: safeReceipt,
-                                  name: exp.receiptName || `Nota-${exp.id}`,
-                                })
-                              }
-                              className="p-1.5 rounded-lg bg-accent-soft border border-accent/30 text-accent-strong inline-flex items-center justify-center cursor-pointer hover:bg-info-soft"
-                              title="Lihat bukti nota"
-                              aria-label="Lihat bukti nota"
-                            >
-                              <Eye className="w-3.5 h-3.5" />
-                            </Button>
+                            <ActionButton label="Lihat bukti nota" icon={<Eye />} tone="info" onClick={() => setPreviewDoc({ url: safeReceipt, name: exp.receiptName || `Nota-${exp.id}`, }) } />
                           ) : (
                             <span className="text-[10px] text-ink-subtle italic">
                               -
@@ -848,15 +817,7 @@ export default function PettyCashView({
                         </td>
                         <td className="py-2.5 px-3 text-center no-print whitespace-nowrap">
                           {canDelete ? (
-                            <Button variant="unstyled"
-                              type="button"
-                              onClick={() => setDeleteTarget(exp)}
-                              className="p-1.5 rounded-lg text-ink-subtle hover:text-danger hover:bg-danger-soft cursor-pointer"
-                              title="Hapus pengeluaran kas kecil"
-                              aria-label="Hapus pengeluaran kas kecil"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </Button>
+                            <ActionButton label="Hapus pengeluaran kas kecil" icon={<Trash2 />} tone="danger" onClick={() => setDeleteTarget(exp)} />
                           ) : (
                             <span className="text-[10px] text-ink-subtle">-</span>
                           )}
@@ -922,17 +883,16 @@ export default function PettyCashView({
               <label className="block text-[11px] font-bold text-ink-muted mb-1">
                 Akun Beban (Debit)
               </label>
-              <select
+              <Select wrapperClassName="w-full"
                 value={formAccount}
                 onChange={(e) => setFormAccount(e.target.value)}
-                className="w-full h-10 px-3 border border-line-strong rounded-xl bg-surface font-semibold text-ink"
               >
                 {expenseAccounts.map((acc) => (
                   <option key={acc.code} value={acc.code}>
                     {acc.code} - {acc.name}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
 
             <div>
@@ -1075,12 +1035,11 @@ export default function PettyCashView({
               <label className="block text-xs font-bold text-ink-muted mb-1">
                 Keterangan / Keperluan
               </label>
-              <textarea
+              <Textarea wrapperClassName="w-full"
                 rows={2}
                 value={topupNotes}
                 onChange={(e) => setTopupNotes(e.target.value)}
                 placeholder="Contoh: Pengisian kas operasional mingguan kantor"
-                className="w-full px-3 py-2 text-xs border border-line-strong rounded-xl bg-surface"
               />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">

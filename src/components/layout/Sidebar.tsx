@@ -1,5 +1,6 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
 import { Button } from "@/ui/niniworks/button";
 import React, { useEffect } from "react";
 import Link from "next/link";
@@ -302,14 +303,7 @@ export default function Sidebar({
             </div>
 
             {isMobile && (
-              <Button variant="unstyled"
-                type="button"
-                onClick={onCloseMobile}
-                aria-label="Tutup menu"
-                className="w-11 h-11 -mr-1 rounded-control text-ink-muted hover:text-ink hover:bg-soft transition flex items-center justify-center cursor-pointer shrink-0 touch-manipulation"
-              >
-                <X className="w-5 h-5" />
-              </Button>
+              <ActionButton label="Tutup menu" icon={<X />} tone="neutral" onClick={onCloseMobile} />
             )}
           </div>
 

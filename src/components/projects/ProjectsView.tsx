@@ -1,5 +1,7 @@
 "use client";
 
+import { ActionButton, StatCard } from "@/ui/niniworks";
+import { Select } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useEffect, useMemo, useState } from "react";
@@ -451,54 +453,14 @@ export default function ProjectsView({
         <>
           {/* 4-Card PO-Level KPI Strip */}
           <div className="grid grid-cols-2 xl:grid-cols-4 gap-3.5">
-            <div className="bg-surface border border-line rounded-2xl p-4 shadow-2xs">
-              <div className="text-[11px] font-bold text-ink-subtle uppercase">
-                Total Kontrak PO ({recap.totals.totalPos} PO)
-              </div>
-              <div className="text-lg font-extrabold text-ink font-mono mt-1 truncate">
-                {formatIDR(recap.totals.totalContractValue)}
-              </div>
-              <div className="text-[11px] text-ink-muted mt-1">
-                {recap.totals.totalItems} total item aktif
-              </div>
-            </div>
+            <StatCard label={`Total Kontrak PO (${recap.totals.totalPos} PO)`} value={formatIDR(recap.totals.totalContractValue)} hint={<>{recap.totals.totalItems} total item aktif</>} tone="accent" />
 
-            <div className="bg-surface border border-line rounded-2xl p-4 shadow-2xs">
-              <div className="text-[11px] font-bold text-ink-subtle uppercase">
-                Nilai Barang (Non-PPN)
-              </div>
-              <div className="text-lg font-extrabold text-accent-strong font-mono mt-1 truncate">
-                {formatIDR(recap.totals.totalNilaiBarang)}
-              </div>
-              <div className="text-[11px] text-ink-muted mt-1">
-                PPN 12%: {formatIDR(recap.totals.totalPpn)}
-              </div>
-            </div>
+            <StatCard label="Nilai Barang (Non-PPN)" value={formatIDR(recap.totals.totalNilaiBarang)} hint={<>PPN 12%: {formatIDR(recap.totals.totalPpn)}</>} tone="accent" />
 
-            <div className="bg-surface border border-line rounded-2xl p-4 shadow-2xs">
-              <div className="text-[11px] font-bold text-ink-subtle uppercase">
-                Tagihan Invoice Berjalan
-              </div>
-              <div className="text-lg font-extrabold text-accent-strong font-mono mt-1 truncate">
-                {formatIDR(pendingInvoiceTotal)}
-              </div>
-              <div className="text-[11px] text-ink-muted mt-1">
-                {recap.totals.statusCounts.SUDAH_INVOICE ?? 0} PO menunggu cair
-              </div>
-            </div>
+            <StatCard label="Tagihan Invoice Berjalan" value={formatIDR(pendingInvoiceTotal)} hint={<>{recap.totals.statusCounts.SUDAH_INVOICE ?? 0} PO menunggu cair</>} tone="accent" />
 
-            <div className="bg-surface border border-line rounded-2xl p-4 shadow-2xs">
-              <div className="text-[11px] font-bold text-ink-subtle uppercase">
-                Est. Margin Bersih (Non-PPN)
-              </div>
-              <div className="text-lg font-extrabold text-success font-mono mt-1 truncate">
-                {formatIDR(recap.totals.totalNetMargin)}
-              </div>
-              <div className="text-[11px] text-ink-muted mt-1">
-                Margin Kotor: {formatIDR(recap.totals.totalGrossMargin)} (
-                {recap.totals.netMarginPercent}%)
-              </div>
-            </div>
+            <StatCard label="Est. Margin Bersih (Non-PPN)" value={formatIDR(recap.totals.totalNetMargin)} hint={<>Margin Kotor: {formatIDR(recap.totals.totalGrossMargin)} (
+                {recap.totals.netMarginPercent}%)</>} tone="success" />
           </div>
 
           {/* Filter & Mode Toggle Bar */}
@@ -535,10 +497,9 @@ export default function ProjectsView({
                 </Button>
               </div>
 
-              <select
+              <Select
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
-                className="px-3 py-1.5 text-xs border border-line-strong rounded-xl bg-surface font-semibold text-ink-muted"
               >
                 <option value="ALL">Semua Kategori</option>
                 <option value="SBI">Klien SBI</option>
@@ -546,12 +507,11 @@ export default function ProjectsView({
                 <option value="MULTI_ITEM">Multi-Item (1 PO)</option>
                 <option value="BARANG">Order Barang</option>
                 <option value="JASA">Order Jasa</option>
-              </select>
+              </Select>
 
-              <select
+              <Select
                 value={plantFilter}
                 onChange={(e) => setPlantFilter(e.target.value)}
-                className="px-3 py-1.5 text-xs border border-line-strong rounded-xl bg-surface font-semibold text-ink-muted"
               >
                 <option value="ALL">Semua {locationLabel}</option>
                 {availablePlants.map((p) => (
@@ -559,12 +519,11 @@ export default function ProjectsView({
                     {p}
                   </option>
                 ))}
-              </select>
+              </Select>
 
-              <select
+              <Select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="px-3 py-1.5 text-xs border border-line-strong rounded-xl bg-surface font-semibold text-ink-muted"
               >
                 <option value="ALL">Semua Status</option>
                 <option value="PO_BARU">PO Baru (Belum Beli)</option>
@@ -573,7 +532,7 @@ export default function ProjectsView({
                 <option value="SUDAH_INVOICE">Invoice Terbit</option>
                 <option value="SELESAI">Selesai (Cair)</option>
                 <option value="DIBATALKAN">Dibatalkan</option>
-              </select>
+              </Select>
             </div>
 
             <div className="relative w-full xl:w-64">
@@ -751,17 +710,7 @@ export default function ProjectsView({
                             </span>
                           </td>
                           <td className="py-3 px-3 text-center">
-                            <Button variant="unstyled"
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setDossierProject(item);
-                              }}
-                              className="p-1.5 rounded-lg bg-accent-soft hover:bg-info-soft text-accent-strong cursor-pointer"
-                              title="Buka Single Dossier Canvas"
-                            >
-                              <FolderOpen className="w-3.5 h-3.5" />
-                            </Button>
+                            <ActionButton label="Buka Single Dossier Canvas" icon={<FolderOpen />} tone="info" onClick={(e) => { e.stopPropagation(); setDossierProject(item); }} />
                           </td>
                         </tr>
                       ))
@@ -825,17 +774,16 @@ export default function ProjectsView({
               Cek Resi Pengiriman Ekspedisi
             </div>
             <div className="flex flex-col sm:flex-row gap-2.5">
-              <select
+              <Select
                 value={trackingCourier || courierList[0]?.name || ""}
                 onChange={(e) => setTrackingCourier(e.target.value)}
-                className="px-3 py-2 text-xs rounded-xl bg-surface text-ink font-semibold"
               >
                 {courierList.map((c) => (
                   <option key={c.id} value={c.name}>
                     {c.name}
                   </option>
                 ))}
-              </select>
+              </Select>
               <Input unstyled
                 type="text"
                 value={trackingResi}

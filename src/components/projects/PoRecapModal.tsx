@@ -1,5 +1,7 @@
 "use client";
 
+import { ActionButton } from "@/ui/niniworks";
+import { Select, Textarea } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -658,12 +660,11 @@ export default function PoRecapModal({
                   <label className="block text-[11px] font-semibold text-ink-muted mb-1">
                     Catatan PO
                   </label>
-                  <textarea
+                  <Textarea wrapperClassName="w-full"
                     rows={2}
                     disabled={!canUpdate}
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    className="w-full px-3 py-1.5 text-xs border border-line-strong rounded-lg bg-surface disabled:bg-soft"
                   />
                 </div>
               </div>
@@ -734,16 +735,15 @@ export default function PoRecapModal({
                     <span className="text-[11px] font-semibold text-ink-muted">
                       Lampirkan Berkas:
                     </span>
-                    <select
+                    <Select
                       value={uploadTarget}
                       onChange={(e) =>
                         setUploadTarget(e.target.value as "PO" | "BAST")
                       }
-                      className="text-xs px-2 py-1 rounded-lg border border-line-strong bg-canvas"
                     >
                       <option value="PO">PO Klien Resmi</option>
                       <option value="BAST">BAST / Cap Basah</option>
-                    </select>
+                    </Select>
                   </div>
                   <input
                     ref={fileInputRef}
@@ -786,16 +786,7 @@ export default function PoRecapModal({
                         </div>
                       </div>
                       <div className="flex items-center gap-1 shrink-0">
-                        <Button variant="unstyled"
-                          type="button"
-                          onClick={() =>
-                            setPreviewDoc({ url: doc.url, name: doc.name })
-                          }
-                          className="p-1.5 text-ink-muted hover:text-accent-strong rounded-lg hover:bg-accent-soft cursor-pointer"
-                          title="Pratinjau"
-                        >
-                          <Eye className="w-3.5 h-3.5" />
-                        </Button>
+                        <ActionButton label="Pratinjau" icon={<Eye />} tone="accent" onClick={() => setPreviewDoc({ url: doc.url, name: doc.name }) } />
                         <a
                           href={doc.url}
                           download={doc.name}

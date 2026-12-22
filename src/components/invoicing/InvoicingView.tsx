@@ -1,5 +1,6 @@
 "use client";
 
+import { Select } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
@@ -651,10 +652,9 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
           />
         </div>
 
-        <select
+        <Select
           value={plantFilter}
           onChange={(e) => setPlantFilter(e.target.value)}
-          className="px-3 py-2 text-xs font-semibold border border-line rounded-xl bg-canvas focus:bg-surface focus:outline-hidden"
         >
           <option value="ALL">Semua Plant</option>
           {data.plants.map((pl) => (
@@ -662,19 +662,18 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
               {pl}
             </option>
           ))}
-        </select>
+        </Select>
 
-        <select
+        <Select
           value={categoryFilter}
           onChange={(e) =>
             setCategoryFilter(e.target.value as "ALL" | "BARANG" | "JASA")
           }
-          className="px-3 py-2 text-xs font-semibold border border-line rounded-xl bg-canvas focus:bg-surface focus:outline-hidden"
         >
           <option value="ALL">Semua Kategori</option>
           <option value="BARANG">Barang</option>
           <option value="JASA">Jasa</option>
-        </select>
+        </Select>
 
         {activeTab === "READY_TO_INVOICE" &&
           data.unshippedPreInvoice.length > 0 && (
