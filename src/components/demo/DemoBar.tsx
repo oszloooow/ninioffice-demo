@@ -19,7 +19,7 @@ export function DemoBar() {
   }
 
   return (
-    <div className="no-print fixed bottom-3 right-3 z-40 flex items-center gap-2 rounded-control border border-line-strong bg-surface p-1.5 shadow-lg">
+    <div className="no-print fixed bottom-20 right-3 z-40 md:bottom-3 flex items-center gap-2 rounded-control border border-line-strong bg-surface p-1.5 shadow-lg">
       <span className="px-2 text-xs font-bold text-ink-muted">Demo</span>
       <a
         href="/demo"
