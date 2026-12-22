@@ -1,8 +1,16 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import { drizzle } from "drizzle-orm/pglite";
 import { migrate } from "drizzle-orm/pglite/migrator";
 import * as schema from "./schema";
+
+const forcedPg = new AsyncLocalStorage<PGlite>();
+
+/** Jalankan fungsi dengan database tertentu (dipakai saat membangun template seed). */
+export function runWithPg<T>(pg: PGlite, fn: () => Promise<T>): Promise<T> {
+  return forcedPg.run(pg, fn);
+}
 
 export const DEMO_SID_COOKIE = "office_demo_sid";
 
@@ -38,7 +46,7 @@ function getTemplate(): Promise<Blob> {
     const database = drizzle(pg, { schema });
     await migrate(database, { migrationsFolder: path.join(process.cwd(), "drizzle") });
     const { seedDemo } = await import("./seed-demo");
-    await seedDemo(database as never);
+    await runWithPg(pg, () => seedDemo(database as never));
     const dump = await pg.dumpDataDir("none");
     await pg.close();
     return dump as Blob;
@@ -100,6 +108,8 @@ export async function resetSid(sid: string): Promise<void> {
 }
 
 export async function resolveVisitorPg(): Promise<PGlite> {
+  const forced = forcedPg.getStore();
+  if (forced) return forced;
   let sid = "default";
   try {
     const { cookies } = await import("next/headers");

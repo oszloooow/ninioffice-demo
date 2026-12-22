@@ -1,3 +1,4 @@
+import { isDemoMode } from "@/lib/demo-mode";
 import { NextRequest, NextResponse } from "next/server";
 import {
   buildGoogleRedirectUri,
@@ -28,6 +29,9 @@ function resolveRequestOrigin(request: NextRequest): {
 }
 
 export async function GET(request: NextRequest) {
+  if (isDemoMode()) {
+    return NextResponse.json({ ok: false, error: { code: "DEMO_MODE", message: "Tidak tersedia pada mode demo." } }, { status: 403 });
+  }
   try {
     await requirePermission(request, "backup.manage");
 

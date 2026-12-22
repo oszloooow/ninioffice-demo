@@ -4,9 +4,6 @@ import {
   account as accountTable,
   accounts,
   companyInfo,
-  debtCodes,
-  masterData,
-  picContacts,
   roles,
   user as userTable,
   userRoles,
@@ -26,34 +23,33 @@ export const DEMO_USERS = [
 ] as const;
 
 const COA: Array<[string, string, string, string, boolean, "DEBIT" | "CREDIT"]> = [
-  ["1", "ASET", "NERACA", "ASET", true, "DEBIT"],
-  ["1-1000", "Kas Kecil", "NERACA", "ASET LANCAR", false, "DEBIT"],
-  ["1-1100", "Bank Operasional", "NERACA", "ASET LANCAR", false, "DEBIT"],
-  ["1-1200", "Piutang Usaha", "NERACA", "ASET LANCAR", false, "DEBIT"],
-  ["1-1300", "Persediaan Barang Dagang", "NERACA", "ASET LANCAR", false, "DEBIT"],
-  ["1-1400", "Uang Muka Pembelian", "NERACA", "ASET LANCAR", false, "DEBIT"],
-  ["1-1500", "PPN Masukan", "NERACA", "ASET LANCAR", false, "DEBIT"],
-  ["1-2000", "Peralatan Kantor", "NERACA", "ASET TETAP", false, "DEBIT"],
-  ["2", "KEWAJIBAN", "NERACA", "KEWAJIBAN", true, "CREDIT"],
-  ["2-1000", "Hutang Usaha", "NERACA", "KEWAJIBAN LANCAR", false, "CREDIT"],
-  ["2-1100", "PPN Keluaran", "NERACA", "KEWAJIBAN LANCAR", false, "CREDIT"],
-  ["2-1200", "Hutang Pajak", "NERACA", "KEWAJIBAN LANCAR", false, "CREDIT"],
-  ["3", "EKUITAS", "NERACA", "EKUITAS", true, "CREDIT"],
-  ["3-1000", "Modal Disetor", "NERACA", "EKUITAS", false, "CREDIT"],
-  ["3-2000", "Laba Ditahan", "NERACA", "EKUITAS", false, "CREDIT"],
-  ["4", "PENDAPATAN", "LABA RUGI", "PENDAPATAN", true, "CREDIT"],
-  ["4-1000", "Penjualan Barang", "LABA RUGI", "PENDAPATAN", false, "CREDIT"],
-  ["4-2000", "Pendapatan Jasa", "LABA RUGI", "PENDAPATAN", false, "CREDIT"],
-  ["5", "HARGA POKOK", "LABA RUGI", "HPP", true, "DEBIT"],
-  ["5-1000", "Harga Pokok Penjualan", "LABA RUGI", "HPP", false, "DEBIT"],
-  ["5-2000", "Ongkos Kirim Pembelian", "LABA RUGI", "HPP", false, "DEBIT"],
-  ["6", "BEBAN OPERASIONAL", "LABA RUGI", "BEBAN", true, "DEBIT"],
-  ["6-1000", "Beban Gaji", "LABA RUGI", "BEBAN", false, "DEBIT"],
-  ["6-1100", "Beban Sewa", "LABA RUGI", "BEBAN", false, "DEBIT"],
-  ["6-1200", "Beban Listrik, Air, dan Internet", "LABA RUGI", "BEBAN", false, "DEBIT"],
-  ["6-1300", "Beban Transportasi", "LABA RUGI", "BEBAN", false, "DEBIT"],
-  ["6-1400", "Beban Perlengkapan Kantor", "LABA RUGI", "BEBAN", false, "DEBIT"],
-  ["6-1500", "Beban Lain-lain", "LABA RUGI", "BEBAN", false, "DEBIT"],
+  ["1000", "ASET", "NERACA", "ASET", true, "DEBIT"],
+  ["1111", "Kas Kecil (Petty Cash)", "NERACA", "KAS DAN BANK", false, "DEBIT"],
+  ["1112", "Bank Operasional", "NERACA", "KAS DAN BANK", false, "DEBIT"],
+  ["1113", "Bank Cadangan", "NERACA", "KAS DAN BANK", false, "DEBIT"],
+  ["1114", "Persediaan Barang Proyek", "NERACA", "ASET LANCAR", false, "DEBIT"],
+  ["1115", "Piutang Klien (PO Ditagih)", "NERACA", "ASET LANCAR", false, "DEBIT"],
+  ["1116", "Uang Muka Pembelian", "NERACA", "ASET LANCAR", false, "DEBIT"],
+  ["1201", "Peralatan Kantor", "NERACA", "ASET TETAP", false, "DEBIT"],
+  ["2000", "KEWAJIBAN", "NERACA", "KEWAJIBAN", true, "CREDIT"],
+  ["2100", "Hutang Usaha", "NERACA", "KEWAJIBAN LANCAR", false, "CREDIT"],
+  ["2400", "Hutang Pajak (PPN dan PPh)", "NERACA", "KEWAJIBAN LANCAR", false, "CREDIT"],
+  ["3000", "EKUITAS", "NERACA", "EKUITAS", true, "CREDIT"],
+  ["3100", "Modal Disetor", "NERACA", "EKUITAS", false, "CREDIT"],
+  ["3300", "Laba Ditahan", "NERACA", "EKUITAS", false, "CREDIT"],
+  ["3400", "Laba Tahun Berjalan", "NERACA", "EKUITAS", false, "CREDIT"],
+  ["4000", "PENDAPATAN", "LABA RUGI", "PENDAPATAN", true, "CREDIT"],
+  ["4100", "Pendapatan Penjualan", "LABA RUGI", "PENDAPATAN", false, "CREDIT"],
+  ["5000", "BEBAN DAN HARGA POKOK", "LABA RUGI", "BEBAN", true, "DEBIT"],
+  ["5100", "Harga Pokok Pembelian (HPP)", "LABA RUGI", "HPP", false, "DEBIT"],
+  ["5130", "Beban Operasional", "LABA RUGI", "BEBAN", false, "DEBIT"],
+  ["5120", "Beban Listrik dan Internet", "LABA RUGI", "BEBAN", false, "DEBIT"],
+  ["5150", "Beban Konsumsi", "LABA RUGI", "BEBAN", false, "DEBIT"],
+  ["5160", "Beban ATK dan Perlengkapan", "LABA RUGI", "BEBAN", false, "DEBIT"],
+  ["5170", "Pos Penampung Kas Kecil", "LABA RUGI", "BEBAN", false, "DEBIT"],
+  ["5180", "Beban PPh", "LABA RUGI", "BEBAN", false, "DEBIT"],
+  ["5200", "Beban Ongkos Kirim", "LABA RUGI", "HPP", false, "DEBIT"],
+  ["5300", "Beban Biaya Platform", "LABA RUGI", "BEBAN", false, "DEBIT"],
 ];
 
 /** Seed idempoten: izin dan role, profil perusahaan demo, akun per peran, COA, dan data master. */
@@ -126,7 +122,6 @@ export async function seedDemo(db: Database): Promise<void> {
     if (rid) await db.insert(userRoles).values({ userId: id, roleId: rid }).onConflictDoNothing();
   }
 
-  void masterData;
-  void picContacts;
-  void debtCodes;
+  const { seedOperasional } = await import("./seed-operasional");
+  await seedOperasional(db);
 }

@@ -18,7 +18,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.BETTER_AUTH_URL || "https://office.niniworks.com"
   ),
-  title: "Super Smart — Portal Keuangan & Operasional",
+  title: "Super Smart — Portal Keuangan & Operasional (Demo)",
+  robots: { index: false, follow: false },
   description:
     "Super Smart (Sistem Utama Pengelolaan, Evaluasi, Rekapitulasi, serta Monitoring Akuntansi, Rekening, dan Transaksi).",
   appleWebApp: {

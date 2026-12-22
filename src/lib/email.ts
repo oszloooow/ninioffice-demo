@@ -1,3 +1,4 @@
+import { isDemoMode } from "@/lib/demo-mode";
 import nodemailer from "nodemailer";
 import { getEnv } from "@/lib/env";
 
@@ -207,6 +208,15 @@ export async function sendOtpEmail(
     expiresInMinutes: 15,
     ...details,
   };
+
+  if (isDemoMode()) {
+    // Demo: email tidak pernah dikirim; kode ditampilkan di layar.
+    return {
+      sent: false,
+      previewCode: code,
+      error: "Mode demo: email tidak dikirim. Gunakan kode yang tampil di layar.",
+    };
+  }
 
   const transporter = createSmtpTransporter();
   if (!transporter) {

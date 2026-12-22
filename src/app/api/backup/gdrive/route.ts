@@ -1,3 +1,4 @@
+import { isDemoMode } from "@/lib/demo-mode";
 import { NextRequest, NextResponse } from "next/server";
 import {
   handleApiError,
@@ -26,6 +27,12 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  if (isDemoMode()) {
+    return NextResponse.json(
+      { ok: false, error: { code: "DEMO_MODE", message: "Backup tidak tersedia pada mode demo." } },
+      { status: 403 }
+    );
+  }
   try {
     const actor = await requirePermission(req, "backup.manage");
     const ipAddress = await getRequestIp(req.headers);
@@ -44,6 +51,12 @@ export async function POST(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
+  if (isDemoMode()) {
+    return NextResponse.json(
+      { ok: false, error: { code: "DEMO_MODE", message: "Backup tidak tersedia pada mode demo." } },
+      { status: 403 }
+    );
+  }
   try {
     const actor = await requirePermission(req, "backup.manage");
     const body = await parseJsonBody(req, updateGdriveSettingsSchema);
@@ -62,6 +75,12 @@ export async function PATCH(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
+  if (isDemoMode()) {
+    return NextResponse.json(
+      { ok: false, error: { code: "DEMO_MODE", message: "Backup tidak tersedia pada mode demo." } },
+      { status: 403 }
+    );
+  }
   try {
     const actor = await requirePermission(req, "backup.manage");
     const ipAddress = await getRequestIp(req.headers);

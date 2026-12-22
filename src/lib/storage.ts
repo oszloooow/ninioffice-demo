@@ -1,3 +1,4 @@
+import { DEMO_MAX_UPLOAD_BYTES, isDemoMode } from "@/lib/demo-mode";
 import fs from "node:fs";
 import path from "node:path";
 import { randomBytes } from "node:crypto";
@@ -130,6 +131,10 @@ export function validateUploadFile(
     throw new ApiError(400, "EMPTY_FILE", "Berkas yang diunggah tidak boleh kosong.");
   }
 
+  if (isDemoMode() && sizeBytes > DEMO_MAX_UPLOAD_BYTES) {
+    throw new ApiError(413, "FILE_TOO_LARGE", "Mode demo: ukuran berkas maksimal 5 MB.");
+  }
+
   if (sizeBytes > MAX_UPLOAD_BYTES) {
     throw new ApiError(
       413,
@@ -214,7 +219,7 @@ export async function saveUploadedFile(
     (contentType || "").split(";")[0].trim().toLowerCase() ||
     "application/octet-stream";
 
-  const s3Config = getS3Config();
+  const s3Config = isDemoMode() ? null : getS3Config();
   if (s3Config) {
     const s3 = new S3Client({
       endpoint: s3Config.endpoint,

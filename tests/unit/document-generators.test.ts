@@ -304,7 +304,7 @@ describe("Task 17: Document Generators, PDF/Excel Export & Generated Documents A
         "{SEQ3}/{PT}/{CLIENT}/{ROMAN_MONTH}/{YEAR}",
         {
           seq: 7,
-          ptCode: "sgi",
+          ptCode: "demo",
           clientCode: "sbi",
           date: "2026-11-23",
         }

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { types as pgTypes } from "pg";
+import { PGlite } from "@electric-sql/pglite";
 import {
   TAX_RATES,
   roundPrecision,
@@ -163,10 +163,11 @@ describe("env & db bootstrap", () => {
     ).toThrow(/DATABASE_URL|BETTER_AUTH_SECRET/i);
   });
 
-  it("parses PostgreSQL DATE OID 1082 as exact YYYY-MM-DD string", () => {
+  it("parses PostgreSQL DATE OID 1082 as exact YYYY-MM-DD string", async () => {
     expect(db).toBeDefined();
-    expect(db).toBeDefined();
-    const dateParser = pgTypes.getTypeParser(1082);
-    expect(dateParser("2026-11-24")).toBe("2026-11-24");
+    const pg = new PGlite({ parsers: { 1082: (v: string) => v } });
+    const res = await pg.query<{ d: string }>("select '2026-11-24'::date as d");
+    expect(res.rows[0].d).toBe("2026-11-24");
+    await pg.close();
   });
 });

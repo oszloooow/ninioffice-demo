@@ -1,3 +1,4 @@
+import { isDemoMode } from "@/lib/demo-mode";
 import { createHash, timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { handleApiError } from "@/lib/rbac";
@@ -23,6 +24,12 @@ function isValidCronAuthorization(
 }
 
 export async function GET(request: NextRequest) {
+  if (isDemoMode()) {
+    return NextResponse.json(
+      { ok: false, error: { code: "DEMO_MODE", message: "Backup tidak tersedia pada mode demo." } },
+      { status: 403 }
+    );
+  }
   try {
     const authHeader = request.headers.get("authorization");
     const cronSecret = process.env.CRON_SECRET;

@@ -1,3 +1,4 @@
+import { isDemoMode } from "@/lib/demo-mode";
 import { createHash, timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import {
@@ -122,6 +123,9 @@ function renderAuthResultHtml(
 }
 
 export async function GET(request: NextRequest) {
+  if (isDemoMode()) {
+    return NextResponse.json({ ok: false, error: { code: "DEMO_MODE", message: "Tidak tersedia pada mode demo." } }, { status: 403 });
+  }
   let actor: Awaited<ReturnType<typeof requirePermission>>;
   try {
     actor = await requirePermission(request, "backup.manage");

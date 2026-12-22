@@ -6,17 +6,23 @@ import { middleware } from "@/middleware";
 const redirectFrom = (path: string) =>
   middleware(new NextRequest(`https://localhost:3006${path}`)).headers.get("location");
 
-describe("redirect login di belakang reverse proxy", () => {
+describe("redirect ke Demo Hub di belakang reverse proxy", () => {
   afterEach(() => vi.unstubAllEnvs());
 
-  it("memakai alamat publik dari BETTER_AUTH_URL", () => {
+  it("arahkan ke Demo Hub dengan alamat publik dari BETTER_AUTH_URL", () => {
     vi.stubEnv("BETTER_AUTH_URL", "https://office.niniworks.com");
-    expect(redirectFrom("/")).toBe("https://office.niniworks.com/login");
-    expect(redirectFrom("/invoices")).toBe("https://office.niniworks.com/login?next=%2Finvoices");
+    expect(redirectFrom("/invoices")).toBe("https://office.niniworks.com/demo");
   });
 
-  it("memakai alamat request bila BETTER_AUTH_URL kosong", () => {
+  it("arahkan ke Demo Hub dengan alamat request bila BETTER_AUTH_URL kosong", () => {
     vi.stubEnv("BETTER_AUTH_URL", "");
-    expect(redirectFrom("/")).toBe("https://localhost:3006/login");
+    expect(redirectFrom("/invoices")).toBe("https://localhost:3006/demo");
+  });
+});
+
+describe("Demo Hub di beranda", () => {
+  it("menulis ulang / ke /demo tanpa sesi login", () => {
+    const res = middleware(new NextRequest("https://localhost:3006/"));
+    expect(res.headers.get("x-middleware-rewrite")).toContain("/demo");
   });
 });
