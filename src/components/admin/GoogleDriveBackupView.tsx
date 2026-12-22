@@ -321,17 +321,17 @@ export default function GoogleDriveBackupView({
   return (
     <div className="space-y-5">
       {/* Header Banner */}
-      <div className="p-5 rounded-2xl bg-slate-900 text-white shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="p-5 rounded-2xl bg-ink text-white shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="p-2 rounded-xl bg-white/10 text-sky-400">
+            <span className="p-2 rounded-xl bg-surface/10 text-info">
               <Database className="w-5 h-5" />
             </span>
             <h2 className="text-base font-extrabold">
               Cloud Backup PostgreSQL (.sql.gz) - Google Drive
             </h2>
           </div>
-          <p className="text-xs text-slate-300 max-w-2xl leading-relaxed">
+          <p className="text-xs text-ink-subtle max-w-2xl leading-relaxed">
             Pencadangan penuh database PostgreSQL ({companyName || "Perusahaan"})
             menggunakan <code>pg_dump --no-owner --no-privileges | gzip</code>{" "}
             dengan token OAuth terenkripsi AES-256-GCM.
@@ -343,15 +343,15 @@ export default function GoogleDriveBackupView({
             type="button"
             onClick={() => void fetchStatus()}
             disabled={loading}
-            className="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+            className="px-3 py-2 rounded-xl bg-surface/10 hover:bg-surface/20 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
             <span>Refresh</span>
           </Button>
 
           {status?.connected && (
-            <span className="px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold inline-flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+            <span className="px-3 py-1.5 rounded-full bg-success/20 border border-success/30 text-on-accent text-xs font-bold inline-flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-success" />
               <span>Terhubung</span>
             </span>
           )}
@@ -364,8 +364,8 @@ export default function GoogleDriveBackupView({
           role="alert"
           className={`p-3.5 rounded-xl border text-xs font-semibold flex items-center justify-between gap-3 ${
             banner.type === "success"
-              ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-              : "bg-rose-50 border-rose-200 text-rose-800"
+              ? "bg-success-soft border-success/30 text-success"
+              : "bg-danger-soft border-danger/30 text-danger"
           }`}
         >
           <div className="flex items-center gap-2">
@@ -388,7 +388,7 @@ export default function GoogleDriveBackupView({
       )}
 
       {/* Main Card */}
-      <div className="bg-white rounded-2xl border border-line p-6 shadow-xs space-y-6">
+      <div className="bg-surface rounded-2xl border border-line p-6 shadow-xs space-y-6">
         {loading && !status ? (
           <div className="py-12 text-center text-xs text-ink-muted flex items-center justify-center gap-2">
             <Loader2 className="w-4 h-4 animate-spin" />
@@ -415,14 +415,14 @@ export default function GoogleDriveBackupView({
                 <Button variant="unstyled"
                   type="button"
                   onClick={handleOpenGoogleOAuth}
-                  className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white hover:bg-canvas text-ink font-bold text-xs border border-slate-300 shadow-xs transition cursor-pointer"
+                  className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-surface hover:bg-canvas text-ink font-bold text-xs border border-line-strong shadow-xs transition cursor-pointer"
                 >
                   <GoogleIcon className="w-4 h-4" />
                   <span>Hubungkan Google Drive</span>
                 </Button>
               </div>
             ) : (
-              <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5">
+              <p className="text-xs text-warning bg-warning-soft border border-warning/30 rounded-xl px-4 py-2.5">
                 Anda hanya memiliki izin baca (<code>settings.read</code>).
                 Izin <code>backup.manage</code> diperlukan untuk menghubungkan
                 Google Drive.
@@ -431,7 +431,7 @@ export default function GoogleDriveBackupView({
 
             <div className="pt-2 flex flex-wrap items-center justify-center gap-3 text-[11px] text-ink-subtle">
               <span className="inline-flex items-center gap-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
+                <ShieldCheck className="w-3.5 h-3.5 text-success" />
                 <span>Scope drive.file (Folder Khusus)</span>
               </span>
               <span>|</span>
@@ -445,7 +445,7 @@ export default function GoogleDriveBackupView({
             {/* Connected Account Strip */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-canvas border border-line">
               <div className="flex items-center gap-3">
-                <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-600">
+                <div className="p-2.5 rounded-xl bg-success-soft text-success">
                   <CheckCircle2 className="w-5 h-5" />
                 </div>
                 <div>
@@ -486,7 +486,7 @@ export default function GoogleDriveBackupView({
                   <Button variant="unstyled"
                     type="button"
                     onClick={() => setShowDisconnectConfirm(true)}
-                    className="px-3.5 py-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-3.5 py-2 rounded-xl border border-danger/30 text-danger hover:bg-danger-soft font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Unlink className="w-3.5 h-3.5" />
                     <span>Putuskan</span>
@@ -500,7 +500,7 @@ export default function GoogleDriveBackupView({
               {/* Folder & Cron Auto-Backup Settings */}
               <form
                 onSubmit={handleSaveSettings}
-                className="p-4 rounded-xl border border-line bg-white space-y-3"
+                className="p-4 rounded-xl border border-line bg-surface space-y-3"
               >
                 <div className="flex items-center gap-2 text-xs font-extrabold text-ink">
                   <FolderOpen className="w-4 h-4 text-accent-strong" />
@@ -517,7 +517,7 @@ export default function GoogleDriveBackupView({
                     value={folderNameInput}
                     onChange={(e) => setFolderNameInput(e.target.value)}
                     placeholder="Demo_PostgreSQL_Backups"
-                    className="w-full h-9 px-3 text-xs border border-slate-300 rounded-lg bg-white disabled:bg-canvas"
+                    className="w-full h-9 px-3 text-xs border border-line-strong rounded-lg bg-surface disabled:bg-canvas"
                   />
                 </div>
 
@@ -527,7 +527,7 @@ export default function GoogleDriveBackupView({
                     disabled={!canManageBackup}
                     checked={autoBackupEnabled}
                     onChange={(e) => setAutoBackupEnabled(e.target.checked)}
-                    className="mt-0.5 rounded border-slate-300 cursor-pointer"
+                    className="mt-0.5 rounded border-line-strong cursor-pointer"
                   />
                   <div className="text-xs">
                     <span className="font-bold text-ink block">
@@ -546,7 +546,7 @@ export default function GoogleDriveBackupView({
                     <Button variant="unstyled"
                       type="submit"
                       disabled={savingSettings}
-                      className="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                      className="px-4 py-2 rounded-lg bg-ink hover:bg-ink text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                     >
                       {savingSettings ? (
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -560,22 +560,22 @@ export default function GoogleDriveBackupView({
               </form>
 
               {/* Last Backup Status */}
-              <div className="p-4 rounded-xl border border-line bg-white space-y-3">
+              <div className="p-4 rounded-xl border border-line bg-surface space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 text-xs font-extrabold text-ink">
-                    <HardDrive className="w-4 h-4 text-emerald-600" />
+                    <HardDrive className="w-4 h-4 text-success" />
                     <span>Riwayat Backup Terakhir</span>
                   </div>
                   {status.lastBackupStatus === "SUCCESS" ? (
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold">
+                    <span className="text-[10px] px-2 py-0.5 rounded bg-success-soft text-success font-bold">
                       BERHASIL
                     </span>
                   ) : status.lastBackupStatus === "FAILED" ? (
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-rose-50 text-rose-700 font-bold">
+                    <span className="text-[10px] px-2 py-0.5 rounded bg-danger-soft text-danger font-bold">
                       GAGAL
                     </span>
                   ) : (
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-ink-muted font-bold">
+                    <span className="text-[10px] px-2 py-0.5 rounded bg-soft text-ink-muted font-bold">
                       BELUM PERNAH
                     </span>
                   )}
@@ -613,7 +613,7 @@ export default function GoogleDriveBackupView({
                 )}
 
                 {status.lastBackupError && (
-                  <div className="p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-[11px] text-rose-700">
+                  <div className="p-2.5 rounded-lg bg-danger-soft border border-danger/30 text-[11px] text-danger">
                     <b>Error terakhir:</b> {status.lastBackupError}
                   </div>
                 )}
@@ -624,9 +624,9 @@ export default function GoogleDriveBackupView({
       </div>
 
       {/* CLI Recovery Guidance Note */}
-      <div className="p-4 rounded-2xl bg-canvas border border-line text-xs text-slate-700 space-y-2">
+      <div className="p-4 rounded-2xl bg-canvas border border-line text-xs text-ink-muted space-y-2">
         <div className="flex items-center gap-2 font-bold text-ink">
-          <Terminal className="w-4 h-4 text-slate-700 shrink-0" />
+          <Terminal className="w-4 h-4 text-ink-muted shrink-0" />
           <span>Prosedur Pemulihan Database (CLI PostgreSQL Only)</span>
         </div>
         <p className="text-[11px] text-ink-muted leading-relaxed">
@@ -635,13 +635,13 @@ export default function GoogleDriveBackupView({
           <code>.sql.gz</code> dari Google Drive, unduh arsip lalu jalankan
           melalui terminal server:
         </p>
-        <pre className="p-3 rounded-xl bg-slate-900 text-slate-100 text-[11px] font-mono overflow-x-auto">
+        <pre className="p-3 rounded-xl bg-ink text-on-accent text-[11px] font-mono overflow-x-auto">
           {`gunzip -c demo_company_YYYY-MM-DD_HH-mm-ss.sql.gz | psql "$DATABASE_URL"`}
         </pre>
       </div>
 
       {/* Scope & Encryption Note */}
-      <div className="p-4 rounded-2xl bg-accent-soft/70 border border-accent/30/70 text-xs text-blue-950 space-y-1">
+      <div className="p-4 rounded-2xl bg-accent-soft/70 border border-accent/30/70 text-xs text-info space-y-1">
         <div className="flex items-center gap-2 font-bold">
           <Info className="w-4 h-4 text-accent-strong shrink-0" />
           <span>Keamanan Enkripsi &amp; Scope Google Drive</span>

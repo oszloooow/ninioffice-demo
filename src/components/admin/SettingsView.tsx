@@ -190,22 +190,22 @@ export default function SettingsView({
   return (
     <div className="space-y-6">
       {/* Top Tab Bar */}
-      <div className="bg-white rounded-2xl border border-line p-2 shadow-xs flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-100 rounded-xl w-full sm:w-auto">
+      <div className="bg-surface rounded-2xl border border-line p-2 shadow-xs flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 p-1 bg-soft rounded-xl w-full sm:w-auto">
           {canReadBackup && (
             <Button variant="unstyled"
               type="button"
               onClick={() => setActiveTab("backup")}
               className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
                 activeTab === "backup"
-                  ? "bg-white text-accent-strong shadow-xs"
+                  ? "bg-surface text-accent-strong shadow-xs"
                   : "text-ink-muted hover:text-ink"
               }`}
             >
               <Cloud className="w-4 h-4 shrink-0" />
               <span>Backup Google Drive</span>
               {initialBackupStatus?.connected && (
-                <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+                <span className="w-2 h-2 rounded-full bg-success shrink-0" />
               )}
             </Button>
           )}
@@ -216,7 +216,7 @@ export default function SettingsView({
               onClick={() => setActiveTab("periods")}
               className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
                 activeTab === "periods"
-                  ? "bg-white text-accent-strong shadow-xs"
+                  ? "bg-surface text-accent-strong shadow-xs"
                   : "text-ink-muted hover:text-ink"
               }`}
             >
@@ -231,13 +231,13 @@ export default function SettingsView({
               onClick={() => setActiveTab("audit")}
               className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
                 activeTab === "audit"
-                  ? "bg-white text-accent-strong shadow-xs"
+                  ? "bg-surface text-accent-strong shadow-xs"
                   : "text-ink-muted hover:text-ink"
               }`}
             >
               <FileSearch className="w-4 h-4 shrink-0" />
               <span>Audit Log Aktivitas</span>
-              <span className="px-1.5 py-0.5 rounded-full bg-slate-200/80 text-slate-700 text-[10px] font-mono">
+              <span className="px-1.5 py-0.5 rounded-full bg-soft/80 text-ink-muted text-[10px] font-mono">
                 {auditTotal}
               </span>
             </Button>
@@ -270,17 +270,17 @@ export default function SettingsView({
       {/* Tab 3: Audit Logs */}
       {activeTab === "audit" && canReadAudit && (
         <div className="space-y-4">
-          <div className="p-5 rounded-2xl bg-slate-900 text-white shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="p-5 rounded-2xl bg-ink text-white shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="p-2 rounded-xl bg-white/10 text-amber-400">
+                <span className="p-2 rounded-xl bg-surface/10 text-warning">
                   <FileSearch className="w-5 h-5" />
                 </span>
                 <h2 className="text-base font-extrabold">
                   Audit Log Aktivitas Sistem
                 </h2>
               </div>
-              <p className="text-xs text-slate-300 max-w-2xl leading-relaxed">
+              <p className="text-xs text-ink-subtle max-w-2xl leading-relaxed">
                 Jejak audit permanen setiap perubahan data keuangan, persetujuan,
                 tutup buku, dan pencadangan cloud.
               </p>
@@ -290,7 +290,7 @@ export default function SettingsView({
               type="button"
               onClick={() => void fetchAuditLogs(auditPage)}
               disabled={auditLoading}
-              className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50 self-start md:self-auto"
+              className="px-3.5 py-2 rounded-xl bg-surface/10 hover:bg-surface/20 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50 self-start md:self-auto"
             >
               <RefreshCw
                 className={`w-3.5 h-3.5 ${auditLoading ? "animate-spin" : ""}`}
@@ -302,7 +302,7 @@ export default function SettingsView({
           {/* Filter Form */}
           <form
             onSubmit={handleAuditFilterSubmit}
-            className="bg-white rounded-2xl border border-line p-4 shadow-xs grid grid-cols-1 md:grid-cols-4 gap-3 text-xs"
+            className="bg-surface rounded-2xl border border-line p-4 shadow-xs grid grid-cols-1 md:grid-cols-4 gap-3 text-xs"
           >
             <div className="relative md:col-span-2">
               <Search className="w-3.5 h-3.5 text-ink-subtle absolute left-3 top-2.5" />
@@ -311,7 +311,7 @@ export default function SettingsView({
                 value={auditSearch}
                 onChange={(e) => setAuditSearch(e.target.value)}
                 placeholder="Cari aksi, entitas, aktor, atau detail..."
-                className="w-full h-9 pl-8 pr-3 border border-slate-300 rounded-lg bg-white"
+                className="w-full h-9 pl-8 pr-3 border border-line-strong rounded-lg bg-surface"
               />
             </div>
 
@@ -320,7 +320,7 @@ export default function SettingsView({
               value={auditActionFilter}
               onChange={(e) => setAuditActionFilter(e.target.value)}
               placeholder="Filter Action (misal: CREATE_JOURNAL)"
-              className="w-full h-9 px-3 border border-slate-300 rounded-lg bg-white font-mono text-[11px]"
+              className="w-full h-9 px-3 border border-line-strong rounded-lg bg-surface font-mono text-[11px]"
             />
 
             <div className="flex items-center gap-2">
@@ -329,7 +329,7 @@ export default function SettingsView({
                 value={auditEntityFilter}
                 onChange={(e) => setAuditEntityFilter(e.target.value)}
                 placeholder="Entity Type"
-                className="w-full h-9 px-3 border border-slate-300 rounded-lg bg-white font-mono text-[11px]"
+                className="w-full h-9 px-3 border border-line-strong rounded-lg bg-surface font-mono text-[11px]"
               />
               <Button variant="unstyled"
                 type="submit"
@@ -341,7 +341,7 @@ export default function SettingsView({
                 <Button variant="unstyled"
                   type="button"
                   onClick={handleResetAuditFilters}
-                  className="h-9 px-2.5 rounded-lg border border-slate-300 text-ink-muted hover:bg-canvas font-bold shrink-0 cursor-pointer"
+                  className="h-9 px-2.5 rounded-lg border border-line-strong text-ink-muted hover:bg-canvas font-bold shrink-0 cursor-pointer"
                 >
                   Reset
                 </Button>
@@ -352,7 +352,7 @@ export default function SettingsView({
           {auditError && (
             <div
               role="alert"
-              className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold flex items-center gap-2"
+              className="p-3.5 rounded-xl bg-danger-soft border border-danger/30 text-danger text-xs font-semibold flex items-center gap-2"
             >
               <ShieldAlert className="w-4 h-4 shrink-0" />
               <span>{auditError}</span>
@@ -360,7 +360,7 @@ export default function SettingsView({
           )}
 
           {/* Table */}
-          <div className="bg-white rounded-2xl border border-line shadow-xs overflow-hidden">
+          <div className="bg-surface rounded-2xl border border-line shadow-xs overflow-hidden">
             {auditLoading ? (
               <div className="py-12 text-center text-xs text-ink-muted flex items-center justify-center gap-2">
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -373,7 +373,7 @@ export default function SettingsView({
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-slate-100 text-slate-700 font-bold uppercase text-[10px] border-b border-line">
+                  <thead className="bg-soft text-ink-muted font-bold uppercase text-[10px] border-b border-line">
                     <tr>
                       <th className="py-3 px-4">Waktu</th>
                       <th className="py-3 px-3">Aktor</th>
@@ -382,7 +382,7 @@ export default function SettingsView({
                       <th className="py-3 px-4">Detail</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-line">
                     {auditItems.map((log) => (
                       <tr key={log.id} className="hover:bg-canvas align-top">
                         <td className="py-3 px-4 font-mono text-[11px] text-ink-muted whitespace-nowrap">
@@ -397,12 +397,12 @@ export default function SettingsView({
                           </div>
                         </td>
                         <td className="py-3 px-3 whitespace-nowrap">
-                          <span className="px-2 py-0.5 rounded bg-slate-100 text-ink font-mono font-bold text-[10px]">
+                          <span className="px-2 py-0.5 rounded bg-soft text-ink font-mono font-bold text-[10px]">
                             {log.action}
                           </span>
                         </td>
                         <td className="py-3 px-3 whitespace-nowrap">
-                          <div className="font-semibold text-slate-700">
+                          <div className="font-semibold text-ink-muted">
                             {log.entityType || "-"}
                           </div>
                           {log.entityId && (
@@ -422,7 +422,7 @@ export default function SettingsView({
             )}
 
             {/* Pagination Footer */}
-            <div className="px-4 py-3 border-t border-slate-100 flex items-center justify-between text-xs text-ink-muted bg-canvas/50">
+            <div className="px-4 py-3 border-t border-line flex items-center justify-between text-xs text-ink-muted bg-canvas/50">
               <span>
                 Menampilkan <b>{auditItems.length}</b> dari <b>{auditTotal}</b>{" "}
                 catatan (Halaman {auditPage} / {totalPages})
@@ -432,7 +432,7 @@ export default function SettingsView({
                   type="button"
                   disabled={auditPage <= 1 || auditLoading}
                   onClick={() => void fetchAuditLogs(auditPage - 1)}
-                  className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-canvas disabled:opacity-40 inline-flex items-center gap-1 font-bold cursor-pointer"
+                  className="px-2.5 py-1.5 rounded-lg border border-line-strong bg-surface hover:bg-canvas disabled:opacity-40 inline-flex items-center gap-1 font-bold cursor-pointer"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
                   <span>Sebelumnya</span>
@@ -441,7 +441,7 @@ export default function SettingsView({
                   type="button"
                   disabled={auditPage >= totalPages || auditLoading}
                   onClick={() => void fetchAuditLogs(auditPage + 1)}
-                  className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-canvas disabled:opacity-40 inline-flex items-center gap-1 font-bold cursor-pointer"
+                  className="px-2.5 py-1.5 rounded-lg border border-line-strong bg-surface hover:bg-canvas disabled:opacity-40 inline-flex items-center gap-1 font-bold cursor-pointer"
                 >
                   <span>Berikutnya</span>
                   <ChevronRight className="w-3.5 h-3.5" />

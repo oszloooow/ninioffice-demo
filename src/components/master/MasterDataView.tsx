@@ -84,8 +84,8 @@ interface DebtCodeFormState {
 }
 
 const inputCls =
-  "w-full px-3 py-2 text-sm sm:text-xs border border-slate-300 rounded-xl bg-white text-ink focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-accent";
-const labelCls = "block text-[11px] font-bold text-slate-700 mb-1";
+  "w-full px-3 py-2 text-sm sm:text-xs border border-line-strong rounded-xl bg-surface text-ink focus:outline-hidden focus:ring-2 focus:ring-accent focus:border-accent";
+const labelCls = "block text-[11px] font-bold text-ink-muted mb-1";
 
 function isSafeHttpOrRelativeUrl(raw?: string | null): boolean {
   if (!raw || !raw.trim()) return false;
@@ -647,7 +647,7 @@ export default function MasterDataView({
     <div className="space-y-4">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-ink text-white flex items-center justify-center shrink-0">
             <Database className="w-5 h-5" />
           </div>
           <div>
@@ -668,17 +668,17 @@ export default function MasterDataView({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari data..."
-              className="pl-9 pr-3 py-2 text-xs border border-slate-300 rounded-xl w-full sm:w-56 bg-white text-ink focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+              className="pl-9 pr-3 py-2 text-xs border border-line-strong rounded-xl w-full sm:w-56 bg-surface text-ink focus:outline-hidden focus:ring-2 focus:ring-accent"
             />
           </div>
 
           {tab !== "DEBT_CODE" && (
-            <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-line bg-white text-xs font-semibold text-slate-700 cursor-pointer select-none">
+            <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-line bg-surface text-xs font-semibold text-ink-muted cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={activeOnly}
                 onChange={(e) => setActiveOnly(e.target.checked)}
-                className="rounded border-slate-300 text-accent-strong focus:ring-blue-500"
+                className="rounded border-line-strong text-accent-strong focus:ring-accent"
               />
               <span>Aktif Saja</span>
             </label>
@@ -687,7 +687,7 @@ export default function MasterDataView({
           <Button variant="unstyled"
             type="button"
             onClick={handleExportCsv}
-            className="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-canvas text-slate-700 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition"
+            className="px-3 py-2 rounded-xl border border-line-strong bg-surface hover:bg-canvas text-ink-muted text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Ekspor CSV</span>
@@ -710,8 +710,8 @@ export default function MasterDataView({
         <div
           className={`flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl border text-xs font-medium ${
             banner.type === "success"
-              ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-              : "bg-rose-50 border-rose-200 text-rose-800"
+              ? "bg-success-soft border-success/30 text-success"
+              : "bg-danger-soft border-danger/30 text-danger"
           }`}
         >
           <div className="flex items-center gap-2 min-w-0">
@@ -725,7 +725,7 @@ export default function MasterDataView({
           <Button variant="unstyled"
             type="button"
             onClick={() => setBanner(null)}
-            className="p-1 rounded-lg hover:bg-black/5 cursor-pointer shrink-0"
+            className="p-1 rounded-lg hover:bg-ink/5 cursor-pointer shrink-0"
             aria-label="Tutup notifikasi"
           >
             <X className="w-3.5 h-3.5" />
@@ -749,8 +749,8 @@ export default function MasterDataView({
               onClick={() => setTab(t.key)}
               className={`px-3 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap cursor-pointer border transition ${
                 isActive
-                  ? "bg-slate-900 text-white border-slate-900"
-                  : "bg-white text-ink-muted border-line hover:bg-canvas"
+                  ? "bg-ink text-white border-ink"
+                  : "bg-surface text-ink-muted border-line hover:bg-canvas"
               }`}
             >
               {t.label}{" "}
@@ -763,7 +763,7 @@ export default function MasterDataView({
       </div>
 
       {tab === "DEBT_CODE" ? (
-        <div className="bg-white border border-line rounded-2xl overflow-hidden shadow-2xs">
+        <div className="bg-surface border border-line rounded-2xl overflow-hidden shadow-2xs">
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead className="bg-canvas border-b border-line text-[11px] text-ink-muted uppercase">
@@ -779,7 +779,7 @@ export default function MasterDataView({
                   )}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-line">
                 {filteredDebtCodes.map((d) => (
                   <tr key={d.code} className="hover:bg-canvas/70">
                     <td className="px-4 py-3 font-mono font-bold text-ink">
@@ -789,8 +789,8 @@ export default function MasterDataView({
                       <span
                         className={`inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border ${
                           d.type === "HUTANG"
-                            ? "bg-amber-50 text-amber-800 border-amber-200"
-                            : "bg-emerald-50 text-emerald-800 border-emerald-200"
+                            ? "bg-warning-soft text-warning border-warning/30"
+                            : "bg-success-soft text-success border-success/30"
                         }`}
                       >
                         {d.type}
@@ -825,7 +825,7 @@ export default function MasterDataView({
                             onClick={() => openEditDebtCode(d)}
                             title="Edit"
                             aria-label={`Edit ${d.code}`}
-                            className="p-1.5 rounded-lg text-ink-muted hover:bg-slate-100 cursor-pointer inline-flex"
+                            className="p-1.5 rounded-lg text-ink-muted hover:bg-soft cursor-pointer inline-flex"
                           >
                             <Pencil className="w-3.5 h-3.5" />
                           </Button>
@@ -836,7 +836,7 @@ export default function MasterDataView({
                             onClick={() => requestDeleteDebtCode(d)}
                             title="Hapus"
                             aria-label={`Hapus ${d.code}`}
-                            className="p-1.5 rounded-lg text-ink-muted hover:bg-rose-50 hover:text-rose-600 cursor-pointer inline-flex ml-1"
+                            className="p-1.5 rounded-lg text-ink-muted hover:bg-danger-soft hover:text-danger cursor-pointer inline-flex ml-1"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </Button>
@@ -860,7 +860,7 @@ export default function MasterDataView({
           </div>
         </div>
       ) : tab === "PIC" ? (
-        <div className="bg-white border border-line rounded-2xl divide-y divide-slate-100 shadow-2xs">
+        <div className="bg-surface border border-line rounded-2xl divide-y divide-line shadow-2xs">
           {filteredPics.map((p) => (
             <div key={p.id} className="flex items-center gap-3 px-4 py-3">
               <div className="min-w-0 flex-1">
@@ -869,15 +869,15 @@ export default function MasterDataView({
                     {p.name}
                   </span>
                   {p.plant && (
-                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-soft text-ink-muted">
                       {p.plant}
                     </span>
                   )}
                   <span
                     className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                       p.active
-                        ? "bg-emerald-50 text-emerald-700"
-                        : "bg-slate-100 text-ink-muted"
+                        ? "bg-success-soft text-success"
+                        : "bg-soft text-ink-muted"
                     }`}
                   >
                     {p.active ? "Aktif" : "Non-Aktif"}
@@ -900,7 +900,7 @@ export default function MasterDataView({
                   onClick={() => openEditPic(p)}
                   title="Edit"
                   aria-label={`Edit ${p.name}`}
-                  className="p-1.5 rounded-lg text-ink-muted hover:bg-slate-100 cursor-pointer"
+                  className="p-1.5 rounded-lg text-ink-muted hover:bg-soft cursor-pointer"
                 >
                   <Pencil className="w-4 h-4" />
                 </Button>
@@ -911,7 +911,7 @@ export default function MasterDataView({
                   onClick={() => requestDeletePic(p)}
                   title="Hapus"
                   aria-label={`Hapus ${p.name}`}
-                  className="p-1.5 rounded-lg text-ink-muted hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
+                  className="p-1.5 rounded-lg text-ink-muted hover:bg-danger-soft hover:text-danger cursor-pointer"
                 >
                   <Trash2 className="w-4 h-4" />
                 </Button>
@@ -925,7 +925,7 @@ export default function MasterDataView({
           )}
         </div>
       ) : (
-        <div className="bg-white border border-line rounded-2xl divide-y divide-slate-100 shadow-2xs">
+        <div className="bg-surface border border-line rounded-2xl divide-y divide-line shadow-2xs">
           {filteredMasterItems.map((m) => {
             const safeTracking = isSafeHttpOrRelativeUrl(m.trackingUrl)
               ? m.trackingUrl
@@ -938,15 +938,15 @@ export default function MasterDataView({
                       {m.name}
                     </span>
                     {m.code && (
-                      <span className="font-mono text-[10px] text-ink-muted bg-slate-100 px-1.5 py-0.5 rounded">
+                      <span className="font-mono text-[10px] text-ink-muted bg-soft px-1.5 py-0.5 rounded">
                         {m.code}
                       </span>
                     )}
                     <span
                       className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                         m.active
-                          ? "bg-emerald-50 text-emerald-700"
-                          : "bg-slate-100 text-ink-muted"
+                          ? "bg-success-soft text-success"
+                          : "bg-soft text-ink-muted"
                       }`}
                     >
                       {m.active ? "Aktif" : "Non-Aktif"}
@@ -959,7 +959,7 @@ export default function MasterDataView({
                           href={safeTracking}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-accent-strong hover:text-blue-800 font-semibold inline-flex items-center gap-1 font-mono"
+                          className="text-accent-strong hover:text-info font-semibold inline-flex items-center gap-1 font-mono"
                         >
                           <span>{safeTracking}</span>
                           <ExternalLink className="w-3 h-3" />
@@ -990,7 +990,7 @@ export default function MasterDataView({
                     onClick={() => openEditMaster(m)}
                     title="Edit"
                     aria-label={`Edit ${m.name}`}
-                    className="p-1.5 rounded-lg text-ink-muted hover:bg-slate-100 cursor-pointer"
+                    className="p-1.5 rounded-lg text-ink-muted hover:bg-soft cursor-pointer"
                   >
                     <Pencil className="w-4 h-4" />
                   </Button>
@@ -1001,7 +1001,7 @@ export default function MasterDataView({
                     onClick={() => requestDeleteMaster(m)}
                     title="Hapus"
                     aria-label={`Hapus ${m.name}`}
-                    className="p-1.5 rounded-lg text-ink-muted hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
+                    className="p-1.5 rounded-lg text-ink-muted hover:bg-danger-soft hover:text-danger cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" />
                   </Button>
@@ -1032,7 +1032,7 @@ export default function MasterDataView({
                   setModalError(null);
                   setMasterForm(null);
                 }}
-                className="px-4 py-2 rounded-xl border border-slate-300 text-ink-muted text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-line-strong text-ink-muted text-xs font-semibold cursor-pointer"
               >
                 Batal
               </Button>
@@ -1054,7 +1054,7 @@ export default function MasterDataView({
             className="space-y-3"
           >
             {modalError && (
-              <div className="flex items-start gap-2 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700">
+              <div className="flex items-start gap-2 p-3 rounded-xl bg-danger-soft border border-danger/30 text-xs text-danger">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{modalError}</span>
               </div>
@@ -1171,14 +1171,14 @@ export default function MasterDataView({
               </div>
             )}
 
-            <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer pt-1">
+            <label className="inline-flex items-center gap-2 text-xs font-semibold text-ink-muted cursor-pointer pt-1">
               <input
                 type="checkbox"
                 checked={masterForm.active}
                 onChange={(e) =>
                   setMasterForm({ ...masterForm, active: e.target.checked })
                 }
-                className="rounded border-slate-300 text-accent-strong focus:ring-blue-500"
+                className="rounded border-line-strong text-accent-strong focus:ring-accent"
               />
               <span>Status Aktif</span>
             </label>
@@ -1201,7 +1201,7 @@ export default function MasterDataView({
                   setModalError(null);
                   setPicForm(null);
                 }}
-                className="px-4 py-2 rounded-xl border border-slate-300 text-ink-muted text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-line-strong text-ink-muted text-xs font-semibold cursor-pointer"
               >
                 Batal
               </Button>
@@ -1219,7 +1219,7 @@ export default function MasterDataView({
         >
           <form id="pic-form" onSubmit={handleSavePic} className="space-y-3">
             {modalError && (
-              <div className="flex items-start gap-2 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700">
+              <div className="flex items-start gap-2 p-3 rounded-xl bg-danger-soft border border-danger/30 text-xs text-danger">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{modalError}</span>
               </div>
@@ -1310,14 +1310,14 @@ export default function MasterDataView({
               />
             </div>
 
-            <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer pt-1">
+            <label className="inline-flex items-center gap-2 text-xs font-semibold text-ink-muted cursor-pointer pt-1">
               <input
                 type="checkbox"
                 checked={picForm.active}
                 onChange={(e) =>
                   setPicForm({ ...picForm, active: e.target.checked })
                 }
-                className="rounded border-slate-300 text-accent-strong focus:ring-blue-500"
+                className="rounded border-line-strong text-accent-strong focus:ring-accent"
               />
               <span>Status Aktif</span>
             </label>
@@ -1340,7 +1340,7 @@ export default function MasterDataView({
                   setModalError(null);
                   setDebtForm(null);
                 }}
-                className="px-4 py-2 rounded-xl border border-slate-300 text-ink-muted text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-line-strong text-ink-muted text-xs font-semibold cursor-pointer"
               >
                 Batal
               </Button>
@@ -1362,7 +1362,7 @@ export default function MasterDataView({
             className="space-y-3"
           >
             {modalError && (
-              <div className="flex items-start gap-2 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700">
+              <div className="flex items-start gap-2 p-3 rounded-xl bg-danger-soft border border-danger/30 text-xs text-danger">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{modalError}</span>
               </div>
@@ -1383,7 +1383,7 @@ export default function MasterDataView({
                   }
                   placeholder="U001"
                   className={`${inputCls} font-mono uppercase ${
-                    debtForm.isEditing ? "bg-slate-100 text-ink-muted" : ""
+                    debtForm.isEditing ? "bg-soft text-ink-muted" : ""
                   }`}
                 />
               </div>

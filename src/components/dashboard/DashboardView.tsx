@@ -173,7 +173,7 @@ export default function DashboardView({
         subtitle: `${summary.operations.activePoCount} PO Aktif`,
         icon: FolderKanban,
         boxClass:
-          "border-accent/30/70 bg-accent-soft/50 hover:bg-blue-100/60 text-blue-900",
+          "border-accent/30/70 bg-accent-soft/50 hover:bg-info-soft/60 text-info",
         iconClass: "text-accent-strong",
         subClass: "text-accent-strong/80",
       },
@@ -184,9 +184,9 @@ export default function DashboardView({
         subtitle: `${summary.operations.pendingApprovalCount} Menunggu`,
         icon: CheckSquare,
         boxClass:
-          "border-amber-200/70 bg-amber-50/50 hover:bg-amber-100/60 text-amber-900",
-        iconClass: "text-amber-600",
-        subClass: "text-amber-700/80",
+          "border-warning/70 bg-warning-soft/50 hover:bg-warning-soft/60 text-warning",
+        iconClass: "text-warning",
+        subClass: "text-warning/80",
       },
       {
         href: "/invoicing",
@@ -195,7 +195,7 @@ export default function DashboardView({
         subtitle: `${summary.operations.siapTagihCount} Siap Tagih`,
         icon: ReceiptText,
         boxClass:
-          "border-accent/30/70 bg-accent-soft/50 hover:bg-indigo-100/60 text-indigo-900",
+          "border-accent/30/70 bg-accent-soft/50 hover:bg-info-soft/60 text-info",
         iconClass: "text-accent-strong",
         subClass: "text-accent-strong/80",
       },
@@ -206,9 +206,9 @@ export default function DashboardView({
         subtitle: `${summary.operations.menungguCairCount} Menunggu Cair`,
         icon: Banknote,
         boxClass:
-          "border-emerald-200/70 bg-emerald-50/50 hover:bg-emerald-100/60 text-emerald-900",
-        iconClass: "text-emerald-600",
-        subClass: "text-emerald-700/80",
+          "border-success/70 bg-success-soft/50 hover:bg-success-soft/60 text-success",
+        iconClass: "text-success",
+        subClass: "text-success/80",
       },
       {
         href: "/reports",
@@ -217,8 +217,8 @@ export default function DashboardView({
         subtitle: summary.financial.isBalanced ? "Neraca Balance" : "Cek Selisih",
         icon: FileSpreadsheet,
         boxClass:
-          "border-line/80 bg-canvas/70 hover:bg-slate-100/80 text-ink",
-        iconClass: "text-slate-700",
+          "border-line/80 bg-canvas/70 hover:bg-soft/80 text-ink",
+        iconClass: "text-ink-muted",
         subClass: "text-ink-muted",
       },
     ];
@@ -242,7 +242,7 @@ export default function DashboardView({
       badge: "PO Baru",
       label: "Belum Dibeli",
       count: summary.operations.poBaruCount,
-      badgeClass: "bg-slate-200 text-ink",
+      badgeClass: "bg-soft text-ink",
       href: canReadProjects ? "/projects?status=PO_BARU" : "#",
     },
     {
@@ -250,7 +250,7 @@ export default function DashboardView({
       badge: "Pengadaan",
       label: "Sudah / Sebagian Beli",
       count: summary.operations.sudahDibeliCount,
-      badgeClass: "bg-blue-100 text-blue-800",
+      badgeClass: "bg-info-soft text-info",
       href: canReadProjects ? "/projects?status=PENGADAAN" : "#",
     },
     {
@@ -258,7 +258,7 @@ export default function DashboardView({
       badge: "Siap Tagih",
       label: `Kirim ${locationLabel}`,
       count: summary.operations.kirimPlantCount,
-      badgeClass: "bg-amber-100 text-amber-800",
+      badgeClass: "bg-warning-soft text-warning",
       href: canReadInvoicing
         ? "/invoicing"
         : canReadProjects
@@ -270,7 +270,7 @@ export default function DashboardView({
       badge: "Tagihan",
       label: "Menunggu Cair",
       count: summary.operations.menungguCairCount,
-      badgeClass: "bg-indigo-100 text-indigo-800",
+      badgeClass: "bg-info-soft text-info",
       href: canReadDisbursements
         ? "/disbursements"
         : canReadProjects
@@ -282,7 +282,7 @@ export default function DashboardView({
       badge: "Selesai",
       label: "Lunas (Cair)",
       count: summary.operations.selesaiCount,
-      badgeClass: "bg-emerald-100 text-emerald-800",
+      badgeClass: "bg-success-soft text-success",
       href: canReadProjects ? "/projects?status=SELESAI" : "#",
     },
   ];
@@ -298,7 +298,7 @@ export default function DashboardView({
                 ? "Dashboard Eksekutif & Keuangan"
                 : "Dashboard Operasional & Proyek"}
             </h1>
-            <span className="px-2.5 py-0.5 rounded-full bg-slate-200/80 text-slate-700 text-[11px] font-bold">
+            <span className="px-2.5 py-0.5 rounded-full bg-soft/80 text-ink-muted text-[11px] font-bold">
               {summary.periodLabel}
             </span>
           </div>
@@ -309,14 +309,14 @@ export default function DashboardView({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1.5 bg-white border border-line rounded-xl px-2.5 py-1.5 shadow-2xs">
+          <div className="flex items-center gap-1.5 bg-surface border border-line rounded-xl px-2.5 py-1.5 shadow-2xs">
             <Calendar className="w-3.5 h-3.5 text-ink-muted" />
             <select
               aria-label="Filter Tahun"
               value={selectedYear}
               onChange={(e) => handleYearChange(e.target.value)}
               disabled={loading}
-              className="text-xs font-semibold text-slate-700 bg-transparent focus:outline-none cursor-pointer"
+              className="text-xs font-semibold text-ink-muted bg-transparent focus:outline-none cursor-pointer"
             >
               <option value="ALL">Semua Tahun</option>
               {yearOptions.map((yr) => (
@@ -325,13 +325,13 @@ export default function DashboardView({
                 </option>
               ))}
             </select>
-            <span className="text-slate-300">|</span>
+            <span className="text-ink-subtle">|</span>
             <select
               aria-label="Filter Bulan"
               value={selectedMonth}
               onChange={(e) => handleMonthChange(e.target.value)}
               disabled={loading}
-              className="text-xs font-semibold text-slate-700 bg-transparent focus:outline-none cursor-pointer"
+              className="text-xs font-semibold text-ink-muted bg-transparent focus:outline-none cursor-pointer"
             >
               {MONTH_OPTIONS.map((m) => (
                 <option key={m.value} value={m.value}>
@@ -345,7 +345,7 @@ export default function DashboardView({
             type="button"
             onClick={() => void fetchSummary(selectedYear, selectedMonth)}
             disabled={loading}
-            className="px-3 py-2 rounded-xl bg-white border border-line hover:bg-canvas text-slate-700 font-semibold text-xs flex items-center gap-1.5 shadow-2xs cursor-pointer transition disabled:opacity-60"
+            className="px-3 py-2 rounded-xl bg-surface border border-line hover:bg-canvas text-ink-muted font-semibold text-xs flex items-center gap-1.5 shadow-2xs cursor-pointer transition disabled:opacity-60"
           >
             <RefreshCw
               className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`}
@@ -356,7 +356,7 @@ export default function DashboardView({
           {canReadApprovals && summary.operations.pendingApprovalCount > 0 && (
             <Link
               href="/approvals"
-              className="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-xs flex items-center gap-1.5 shadow-xs transition"
+              className="px-3.5 py-2 rounded-xl bg-warning hover:bg-warning text-white font-semibold text-xs flex items-center gap-1.5 shadow-xs transition"
             >
               <Clock className="w-3.5 h-3.5" />
               <span>
@@ -368,8 +368,8 @@ export default function DashboardView({
       </div>
 
       {errorMsg && (
-        <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-800 flex items-center gap-2">
-          <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
+        <div className="rounded-xl border border-danger/30 bg-danger-soft px-4 py-3 text-xs text-danger flex items-center gap-2">
+          <AlertTriangle className="w-4 h-4 text-danger shrink-0" />
           <span>{errorMsg}</span>
         </div>
       )}
@@ -378,22 +378,22 @@ export default function DashboardView({
       {summary.pendingShipping &&
         summary.pendingShipping.total > 0 &&
         (canCreateApprovals || canUpdateProjects) && (
-          <div className="rounded-2xl border border-amber-200 bg-amber-50/80 p-4 shadow-xs space-y-3">
+          <div className="rounded-2xl border border-warning/30 bg-warning-soft/80 p-4 shadow-xs space-y-3">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div className="flex items-start gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-8 h-8 rounded-xl bg-warning-soft text-warning flex items-center justify-center shrink-0 mt-0.5">
                   <Truck className="w-4 h-4" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h2 className="text-xs font-extrabold text-amber-950">
+                    <h2 className="text-xs font-extrabold text-warning">
                       Antrean Ongkir Belum Diajukan
                     </h2>
-                    <span className="px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-900 text-[10px] font-bold">
+                    <span className="px-2 py-0.5 rounded-full bg-warning-soft/80 text-warning text-[10px] font-bold">
                       {summary.pendingShipping.total} Item Menunggu
                     </span>
                   </div>
-                  <p className="text-[11px] text-amber-800/90 mt-0.5">
+                  <p className="text-[11px] text-warning/90 mt-0.5">
                     Barang sudah tercatat masuk logistik/pengiriman, tetapi
                     belum ada pencatatan ongkir ke Finance. Ajukan secara
                     lumpsum (gabungan) atau tandai gratis ongkir.
@@ -427,7 +427,7 @@ export default function DashboardView({
                           .map((i) => i.code)
                           .join(",")
                       )}`}
-                      className="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs inline-flex items-center gap-1.5 shadow-xs transition"
+                      className="px-3 py-1.5 rounded-xl bg-warning hover:bg-warning text-white font-bold text-xs inline-flex items-center gap-1.5 shadow-xs transition"
                     >
                       <Truck className="w-3.5 h-3.5" />
                       <span>
@@ -439,7 +439,7 @@ export default function DashboardView({
                 <Button variant="unstyled"
                   type="button"
                   onClick={() => setShowShippingDetails((prev) => !prev)}
-                  className="px-3 py-1.5 rounded-xl bg-white hover:bg-amber-100/70 text-amber-900 border border-amber-300 font-bold text-xs inline-flex items-center gap-1 cursor-pointer transition"
+                  className="px-3 py-1.5 rounded-xl bg-surface hover:bg-warning-soft/70 text-warning border border-warning/30 font-bold text-xs inline-flex items-center gap-1 cursor-pointer transition"
                 >
                   <span>{showShippingDetails ? "Sembunyikan" : "Lihat Item"}</span>
                   {showShippingDetails ? (
@@ -452,7 +452,7 @@ export default function DashboardView({
             </div>
 
             {showShippingDetails && (
-              <div className="bg-white rounded-xl border border-amber-200/80 divide-y divide-slate-100 max-h-60 overflow-y-auto">
+              <div className="bg-surface rounded-xl border border-warning/80 divide-y divide-line max-h-60 overflow-y-auto">
                 {[
                   ...summary.pendingShipping.impor,
                   ...summary.pendingShipping.lokal,
@@ -472,8 +472,8 @@ export default function DashboardView({
                         <span
                           className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${
                             item.purchaseOrigin === "IMPOR"
-                              ? "bg-indigo-100 text-indigo-800"
-                              : "bg-slate-100 text-slate-700"
+                              ? "bg-info-soft text-info"
+                              : "bg-soft text-ink-muted"
                           }`}
                         >
                           {item.purchaseOrigin}
@@ -497,7 +497,7 @@ export default function DashboardView({
                         type="button"
                         disabled={markingFreeCode !== null}
                         onClick={() => handleMarkFreeShipping([item.code])}
-                        className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                        className="px-2.5 py-1 rounded-lg bg-soft hover:bg-success-soft text-ink-muted hover:text-success text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
                       >
                         {markingFreeCode === item.code ? (
                           <Loader2 className="w-3 h-3 animate-spin" />
@@ -516,7 +516,7 @@ export default function DashboardView({
 
       {/* Quick Navigation Bar */}
       {quickNavCards.length > 0 && (
-        <div className="bg-white border border-line/80 rounded-2xl p-3 shadow-xs">
+        <div className="bg-surface border border-line/80 rounded-2xl p-3 shadow-xs">
           <div className="flex items-center justify-between mb-2 px-1">
             <span className="text-[10px] font-extrabold uppercase tracking-wider text-ink-subtle">
               Navigasi Cepat ({companyConfig.name})
@@ -554,7 +554,7 @@ export default function DashboardView({
       {canViewFinance ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           {/* Card 1: Total Kas & Bank */}
-          <div className="bg-white border border-line rounded-2xl p-4 shadow-xs">
+          <div className="bg-surface border border-line rounded-2xl p-4 shadow-xs">
             <div className="flex items-center justify-between text-[11px] font-bold text-ink-muted uppercase">
               <span>Total Kas &amp; Bank</span>
               <Wallet className="w-4 h-4 text-accent-strong" />
@@ -569,8 +569,8 @@ export default function DashboardView({
               <span
                 className={`font-bold shrink-0 flex items-center gap-1 ${
                   summary.financial.isBalanced
-                    ? "text-emerald-600"
-                    : "text-rose-600"
+                    ? "text-success"
+                    : "text-danger"
                 }`}
               >
                 <ShieldCheck className="w-3 h-3" />
@@ -580,7 +580,7 @@ export default function DashboardView({
           </div>
 
           {/* Card 2: Pendapatan */}
-          <div className="bg-white border border-line rounded-2xl p-4 shadow-xs">
+          <div className="bg-surface border border-line rounded-2xl p-4 shadow-xs">
             <div className="flex items-center justify-between text-[11px] font-bold text-ink-muted uppercase">
               <span>Pendapatan (4100)</span>
               <TrendingUp className="w-4 h-4 text-accent-strong" />
@@ -590,23 +590,23 @@ export default function DashboardView({
             </div>
             <div className="text-[11px] text-ink-muted mt-1">
               Laba Kotor:{" "}
-              <strong className="text-slate-700 font-mono">
+              <strong className="text-ink-muted font-mono">
                 {formatIDR(summary.financial.grossProfit)}
               </strong>
             </div>
           </div>
 
           {/* Card 3: Laba Bersih */}
-          <div className="bg-white border border-line rounded-2xl p-4 shadow-xs">
+          <div className="bg-surface border border-line rounded-2xl p-4 shadow-xs">
             <div className="flex items-center justify-between text-[11px] font-bold text-ink-muted uppercase">
               <span>Laba Bersih (3400)</span>
-              <TrendingDown className="w-4 h-4 text-emerald-600" />
+              <TrendingDown className="w-4 h-4 text-success" />
             </div>
             <div
               className={`text-xl font-extrabold mt-2 font-mono ${
                 summary.financial.netProfitAfterTax >= 0
-                  ? "text-emerald-600"
-                  : "text-rose-600"
+                  ? "text-success"
+                  : "text-danger"
               }`}
             >
               {formatIDR(summary.financial.netProfitAfterTax)}
@@ -620,10 +620,10 @@ export default function DashboardView({
           </div>
 
           {/* Card 4: Modal 1114/1115 & Piutang PO */}
-          <div className="bg-white border border-line rounded-2xl p-4 shadow-xs">
+          <div className="bg-surface border border-line rounded-2xl p-4 shadow-xs">
             <div className="flex items-center justify-between text-[11px] font-bold text-ink-muted uppercase">
               <span>Modal 1114 / 1115</span>
-              <Activity className="w-4 h-4 text-purple-600" />
+              <Activity className="w-4 h-4 text-info" />
             </div>
             <div className="text-xl font-extrabold text-ink mt-2 font-mono">
               {formatIDR(totalPiutangModal)}
@@ -640,7 +640,7 @@ export default function DashboardView({
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <div className="bg-white border border-line rounded-2xl p-4 shadow-xs">
+          <div className="bg-surface border border-line rounded-2xl p-4 shadow-xs">
             <div className="flex items-center justify-between text-[11px] font-bold text-ink-muted uppercase">
               <span>Total PO Aktif</span>
               <FolderKanban className="w-4 h-4 text-accent-strong" />
@@ -655,12 +655,12 @@ export default function DashboardView({
             </div>
           </div>
 
-          <div className="bg-white border border-line rounded-2xl p-4 shadow-xs">
+          <div className="bg-surface border border-line rounded-2xl p-4 shadow-xs">
             <div className="flex items-center justify-between text-[11px] font-bold text-ink-muted uppercase">
               <span>Pengadaan &amp; Logistik</span>
-              <Truck className="w-4 h-4 text-amber-600" />
+              <Truck className="w-4 h-4 text-warning" />
             </div>
-            <div className="text-2xl font-black text-amber-600 mt-2">
+            <div className="text-2xl font-black text-warning mt-2">
               {summary.operations.poBaruCount +
                 summary.operations.sudahDibeliCount +
                 summary.operations.kirimPlantCount}{" "}
@@ -671,7 +671,7 @@ export default function DashboardView({
             </div>
           </div>
 
-          <div className="bg-white border border-line rounded-2xl p-4 shadow-xs">
+          <div className="bg-surface border border-line rounded-2xl p-4 shadow-xs">
             <div className="flex items-center justify-between text-[11px] font-bold text-ink-muted uppercase">
               <span>Penagihan &amp; Pencairan</span>
               <ReceiptText className="w-4 h-4 text-accent-strong" />
@@ -687,12 +687,12 @@ export default function DashboardView({
             </div>
           </div>
 
-          <div className="bg-white border border-line rounded-2xl p-4 shadow-xs">
+          <div className="bg-surface border border-line rounded-2xl p-4 shadow-xs">
             <div className="flex items-center justify-between text-[11px] font-bold text-ink-muted uppercase">
               <span>Pengajuan Menunggu</span>
-              <Clock className="w-4 h-4 text-rose-600" />
+              <Clock className="w-4 h-4 text-danger" />
             </div>
-            <div className="text-2xl font-black text-rose-600 mt-2">
+            <div className="text-2xl font-black text-danger mt-2">
               {summary.operations.pendingApprovalCount}{" "}
               <span className="text-xs font-semibold text-ink-muted">
                 Tiket
@@ -706,10 +706,10 @@ export default function DashboardView({
       )}
 
       {/* PO-Level Operational Status Strip */}
-      <div className="bg-white border border-line rounded-2xl p-4 sm:p-5 shadow-xs space-y-4">
+      <div className="bg-surface border border-line rounded-2xl p-4 sm:p-5 shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+            <h2 className="text-xs font-extrabold uppercase tracking-wider text-ink-muted">
               Ringkasan Status Operasional PO ({summary.operations.activePoCount}{" "}
               PO Aktif)
             </h2>
@@ -719,11 +719,11 @@ export default function DashboardView({
             </p>
           </div>
           <div className="flex items-center gap-2 text-xs">
-            <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold border border-emerald-200/70">
+            <span className="px-2.5 py-1 rounded-full bg-success-soft text-success font-bold border border-success/70">
               {summary.operations.selesaiCount} Lunas (Cair)
             </span>
             {summary.operations.cancelledPoCount > 0 && (
-              <span className="px-2.5 py-1 rounded-full bg-slate-100 text-ink-muted font-semibold border border-line">
+              <span className="px-2.5 py-1 rounded-full bg-soft text-ink-muted font-semibold border border-line">
                 {summary.operations.cancelledPoCount} Dibatalkan
               </span>
             )}
@@ -735,7 +735,7 @@ export default function DashboardView({
             <Link
               key={bucket.key}
               href={bucket.href}
-              className="p-3 rounded-xl border border-line hover:border-blue-400 bg-canvas/60 hover:bg-accent-soft/40 text-left transition"
+              className="p-3 rounded-xl border border-line hover:border-info bg-canvas/60 hover:bg-accent-soft/40 text-left transition"
             >
               <div className="flex items-center justify-between">
                 <span
@@ -747,7 +747,7 @@ export default function DashboardView({
                   {bucket.count}
                 </span>
               </div>
-              <div className="text-[11px] font-semibold text-slate-700 mt-1.5 truncate">
+              <div className="text-[11px] font-semibold text-ink-muted mt-1.5 truncate">
                 {bucket.label}
               </div>
             </Link>
@@ -756,7 +756,7 @@ export default function DashboardView({
 
         {/* PO-Level Financial Value Summary (for Finance/Exec roles) */}
         {canViewFinance && (
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-slate-100">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-line">
             <div className="rounded-xl bg-canvas border border-line/70 p-3">
               <div className="text-[10px] font-bold uppercase text-ink-muted">
                 Nilai Kontrak PO Aktif
@@ -769,19 +769,19 @@ export default function DashboardView({
               <div className="text-[10px] font-bold uppercase text-accent-strong">
                 Piutang PO Belum Cair
               </div>
-              <div className="text-sm font-extrabold text-indigo-900 font-mono mt-1">
+              <div className="text-sm font-extrabold text-info font-mono mt-1">
                 {formatIDR(summary.operations.totalUndisbursedValue)}
               </div>
             </div>
-            <div className="rounded-xl bg-emerald-50/60 border border-emerald-200/60 p-3">
-              <div className="text-[10px] font-bold uppercase text-emerald-700">
+            <div className="rounded-xl bg-success-soft/60 border border-success/60 p-3">
+              <div className="text-[10px] font-bold uppercase text-success">
                 Estimasi Net Margin (Non-PPN, incl. {platformFeeLabel})
               </div>
               <div
                 className={`text-sm font-extrabold font-mono mt-1 ${
                   summary.operations.estimatedNetMargin >= 0
-                    ? "text-emerald-800"
-                    : "text-rose-700"
+                    ? "text-success"
+                    : "text-danger"
                 }`}
               >
                 {formatIDR(summary.operations.estimatedNetMargin)}
@@ -793,15 +793,15 @@ export default function DashboardView({
 
       {/* Cash Breakdown (Finance only) */}
       {canViewFinance && summary.financial.cashBreakdown.length > 0 && (
-        <div className="bg-white border border-line rounded-2xl p-4 sm:p-5 shadow-xs">
+        <div className="bg-surface border border-line rounded-2xl p-4 sm:p-5 shadow-xs">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+            <h2 className="text-xs font-extrabold uppercase tracking-wider text-ink-muted">
               Rincian Saldo Kas &amp; Bank (COA 1111 - 1113)
             </h2>
             {canReadReports && (
               <Link
                 href="/reports"
-                className="text-xs font-semibold text-accent-strong hover:text-blue-800 flex items-center gap-1"
+                className="text-xs font-semibold text-accent-strong hover:text-info flex items-center gap-1"
               >
                 <span>Buka Neraca</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -819,7 +819,7 @@ export default function DashboardView({
                     {acc.code}
                   </span>
                 </div>
-                <div className="text-xs font-semibold text-slate-700 truncate mt-1">
+                <div className="text-xs font-semibold text-ink-muted truncate mt-1">
                   {acc.name}
                 </div>
                 <div className="text-sm font-extrabold text-ink font-mono mt-1.5">
@@ -834,7 +834,7 @@ export default function DashboardView({
       {/* Compact Top-5 Operational & Financial Queues */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Panel 1: Due Soon POs */}
-        <div className="bg-white border border-line rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col">
+        <div className="bg-surface border border-line rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col">
           <div className="flex items-center justify-between mb-3">
             <h3 className="text-sm font-bold text-ink">
               PO Mendekati Jatuh Tempo
@@ -842,7 +842,7 @@ export default function DashboardView({
             {canReadProjects && (
               <Link
                 href="/projects"
-                className="text-xs font-semibold text-accent-strong hover:text-blue-800 flex items-center gap-0.5"
+                className="text-xs font-semibold text-accent-strong hover:text-info flex items-center gap-0.5"
               >
                 <span>Semua</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -851,12 +851,12 @@ export default function DashboardView({
           </div>
 
           {summary.dueSoonPos.length === 0 ? (
-            <div className="p-5 text-center bg-emerald-50/60 border border-emerald-200/70 rounded-xl my-auto">
-              <CheckCircle2 className="w-6 h-6 text-emerald-600 mx-auto mb-1.5" />
-              <div className="text-xs font-bold text-emerald-900">
+            <div className="p-5 text-center bg-success-soft/60 border border-success/70 rounded-xl my-auto">
+              <CheckCircle2 className="w-6 h-6 text-success mx-auto mb-1.5" />
+              <div className="text-xs font-bold text-success">
                 Tidak Ada PO Jatuh Tempo
               </div>
-              <div className="text-[11px] text-emerald-700 mt-0.5">
+              <div className="text-[11px] text-success mt-0.5">
                 Semua PO aktif berjatuh tempo telah diselesaikan.
               </div>
             </div>
@@ -875,14 +875,14 @@ export default function DashboardView({
                       <span
                         className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
                           po.isOverdue
-                            ? "bg-rose-100 text-rose-700"
-                            : "bg-amber-100 text-amber-800"
+                            ? "bg-danger-soft text-danger"
+                            : "bg-warning-soft text-warning"
                         }`}
                       >
                         {po.isOverdue ? "Lewat Tempo" : po.dueDate}
                       </span>
                     </div>
-                    <div className="text-xs font-medium text-slate-700 truncate mt-0.5">
+                    <div className="text-xs font-medium text-ink-muted truncate mt-0.5">
                       {po.clientName}
                     </div>
                     <div className="text-[10px] text-ink-muted mt-0.5">
@@ -907,14 +907,14 @@ export default function DashboardView({
         </div>
 
         {/* Panel 2: Recent Pending Approvals */}
-        <div className="bg-white border border-line rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col">
+        <div className="bg-surface border border-line rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col">
           <div className="flex items-center justify-between mb-3">
             <div>
               <h3 className="text-sm font-bold text-ink">
                 Antrean Pengajuan Dana
               </h3>
               {canViewFinance && summary.operations.pendingApprovalCount > 0 && (
-                <p className="text-[11px] text-amber-700 font-semibold font-mono">
+                <p className="text-[11px] text-warning font-semibold font-mono">
                   Total Pending:{" "}
                   {formatIDR(summary.operations.pendingApprovalAmount)}
                 </p>
@@ -923,7 +923,7 @@ export default function DashboardView({
             {canReadApprovals && (
               <Link
                 href="/approvals"
-                className="text-xs font-semibold text-accent-strong hover:text-blue-800 flex items-center gap-0.5"
+                className="text-xs font-semibold text-accent-strong hover:text-info flex items-center gap-0.5"
               >
                 <span>Buka</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -932,12 +932,12 @@ export default function DashboardView({
           </div>
 
           {summary.recentApprovals.length === 0 ? (
-            <div className="p-5 text-center bg-emerald-50/60 border border-emerald-200/70 rounded-xl my-auto">
-              <CheckCircle2 className="w-6 h-6 text-emerald-600 mx-auto mb-1.5" />
-              <div className="text-xs font-bold text-emerald-900">
+            <div className="p-5 text-center bg-success-soft/60 border border-success/70 rounded-xl my-auto">
+              <CheckCircle2 className="w-6 h-6 text-success mx-auto mb-1.5" />
+              <div className="text-xs font-bold text-success">
                 Tidak Ada Antrean Pending
               </div>
-              <div className="text-[11px] text-emerald-700 mt-0.5">
+              <div className="text-[11px] text-success mt-0.5">
                 Semua pengajuan dana telah diproses.
               </div>
             </div>
@@ -946,11 +946,11 @@ export default function DashboardView({
               {summary.recentApprovals.map((apr) => (
                 <div
                   key={apr.id}
-                  className="p-3 rounded-xl border border-amber-200/70 bg-amber-50/40 flex items-start justify-between gap-2"
+                  className="p-3 rounded-xl border border-warning/70 bg-warning-soft/40 flex items-start justify-between gap-2"
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
-                      <span className="font-mono text-[11px] font-bold text-amber-900">
+                      <span className="font-mono text-[11px] font-bold text-warning">
                         {apr.id}
                       </span>
                       <span className="text-[10px] text-ink-muted">
@@ -966,7 +966,7 @@ export default function DashboardView({
                     </div>
                   </div>
                   {(canViewFinance || canReadApprovals) && (
-                    <div className="text-xs font-extrabold text-amber-900 font-mono shrink-0">
+                    <div className="text-xs font-extrabold text-warning font-mono shrink-0">
                       {formatIDR(apr.amount)}
                     </div>
                   )}
@@ -977,7 +977,7 @@ export default function DashboardView({
         </div>
 
         {/* Panel 3: Recent Disbursements */}
-        <div className="bg-white border border-line rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col">
+        <div className="bg-surface border border-line rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col">
           <div className="flex items-center justify-between mb-3">
             <h3 className="text-sm font-bold text-ink">
               Pencairan Terbaru
@@ -985,7 +985,7 @@ export default function DashboardView({
             {canReadDisbursements && (
               <Link
                 href="/disbursements"
-                className="text-xs font-semibold text-accent-strong hover:text-blue-800 flex items-center gap-0.5"
+                className="text-xs font-semibold text-accent-strong hover:text-info flex items-center gap-0.5"
               >
                 <span>Buka</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1011,11 +1011,11 @@ export default function DashboardView({
               {summary.recentDisbursements.map((disb) => (
                 <div
                   key={disb.id}
-                  className="p-3 rounded-xl border border-emerald-200/70 bg-emerald-50/40 flex items-start justify-between gap-2"
+                  className="p-3 rounded-xl border border-success/70 bg-success-soft/40 flex items-start justify-between gap-2"
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
-                      <span className="font-mono text-[11px] font-bold text-emerald-900">
+                      <span className="font-mono text-[11px] font-bold text-success">
                         {disb.id}
                       </span>
                       <span className="text-[10px] text-ink-muted">
@@ -1029,7 +1029,7 @@ export default function DashboardView({
                       {disb.projectCount} Item Proyek · {disb.createdByName}
                     </div>
                   </div>
-                  <div className="text-xs font-extrabold text-emerald-800 font-mono shrink-0">
+                  <div className="text-xs font-extrabold text-success font-mono shrink-0">
                     {formatIDR(disb.totalReceived)}
                   </div>
                 </div>

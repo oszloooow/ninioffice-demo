@@ -380,7 +380,7 @@ export default function PettyCashView({
   return (
     <div className="space-y-5 pb-12">
       {/* Header Bar */}
-      <div className="bg-white border border-line rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="bg-surface border border-line rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex items-start gap-3">
           <div className="w-10 h-10 rounded-xl bg-accent-soft text-accent-strong flex items-center justify-center shrink-0">
             <Wallet className="w-5 h-5" />
@@ -400,7 +400,7 @@ export default function PettyCashView({
         </div>
 
         <div className="flex flex-wrap items-center gap-2 no-print">
-          <div className="flex items-center gap-1.5 bg-canvas border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs">
+          <div className="flex items-center gap-1.5 bg-canvas border border-line-strong rounded-xl px-2.5 py-1.5 text-xs">
             <Calendar className="w-3.5 h-3.5 text-ink-muted" />
             <select
               value={selectedMonth}
@@ -420,7 +420,7 @@ export default function PettyCashView({
           <Button variant="unstyled"
             type="button"
             onClick={handleExportExcel}
-            className="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-canvas text-slate-700 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+            className="px-3 py-2 rounded-xl border border-line-strong bg-surface hover:bg-canvas text-ink-muted font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export Excel</span>
@@ -429,7 +429,7 @@ export default function PettyCashView({
           <Button variant="unstyled"
             type="button"
             onClick={() => window.print()}
-            className="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-canvas text-slate-700 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+            className="px-3 py-2 rounded-xl border border-line-strong bg-surface hover:bg-canvas text-ink-muted font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Cetak</span>
@@ -442,7 +442,7 @@ export default function PettyCashView({
                 setTopupError(null);
                 setShowTopupModal(true);
               }}
-              className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer shadow-xs"
+              className="px-3.5 py-2 rounded-xl bg-success hover:bg-success text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer shadow-xs"
             >
               <Wallet className="w-3.5 h-3.5" />
               <span>Ajukan Top-Up Kas Kecil</span>
@@ -467,8 +467,8 @@ export default function PettyCashView({
           role="alert"
           className={`p-3.5 rounded-xl border text-xs font-semibold flex items-center gap-2 ${
             banner.type === "success"
-              ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-              : "bg-rose-50 border-rose-200 text-rose-800"
+              ? "bg-success-soft border-success/30 text-success"
+              : "bg-danger-soft border-danger/30 text-danger"
           }`}
         >
           {banner.type === "success" ? (
@@ -482,7 +482,7 @@ export default function PettyCashView({
 
       {/* 4 Carry-Over KPI Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div className="p-4 rounded-2xl bg-white border border-line shadow-xs">
+        <div className="p-4 rounded-2xl bg-surface border border-line shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-extrabold uppercase tracking-wider text-ink-muted">
               Saldo Awal (Carry-Over)
@@ -497,14 +497,14 @@ export default function PettyCashView({
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white border border-line shadow-xs">
+        <div className="p-4 rounded-2xl bg-surface border border-line shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-extrabold uppercase tracking-wider text-ink-muted">
               Top-Up Uang Muka Disetujui
             </span>
-            <Wallet className="w-4 h-4 text-emerald-600" />
+            <Wallet className="w-4 h-4 text-success" />
           </div>
-          <div className="mt-2 text-xl font-mono font-extrabold text-emerald-700">
+          <div className="mt-2 text-xl font-mono font-extrabold text-success">
             {formatIDR(activePeriodStats.totalTopup)}
           </div>
           <div className="mt-1 text-[11px] text-ink-muted">
@@ -512,12 +512,12 @@ export default function PettyCashView({
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white border border-line shadow-xs">
+        <div className="p-4 rounded-2xl bg-surface border border-line shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-extrabold uppercase tracking-wider text-ink-muted">
               Realisasi Pengeluaran Nota
             </span>
-            <Receipt className="w-4 h-4 text-amber-600" />
+            <Receipt className="w-4 h-4 text-warning" />
           </div>
           <div className="mt-2 text-xl font-mono font-extrabold text-ink">
             {formatIDR(activePeriodStats.totalExpense)}
@@ -530,22 +530,22 @@ export default function PettyCashView({
         <div
           className={`p-4 rounded-2xl border shadow-xs ${
             activePeriodStats.endingBalance < 0
-              ? "bg-rose-50/80 border-rose-200 text-rose-950"
-              : "bg-emerald-50/70 border-emerald-200 text-emerald-950"
+              ? "bg-danger-soft/80 border-danger/30 text-danger"
+              : "bg-success-soft/70 border-success/30 text-success"
           }`}
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-extrabold uppercase tracking-wider text-ink-muted">
               Sisa Saldo Kas Kecil
             </span>
-            <FileText className="w-4 h-4 text-emerald-700" />
+            <FileText className="w-4 h-4 text-success" />
           </div>
           <div className="mt-2 text-xl font-mono font-extrabold tracking-tight">
             {formatIDR(activePeriodStats.endingBalance)}
           </div>
           <div className="mt-1 text-[11px] text-ink-muted flex items-center gap-1">
             {activePeriodStats.endingBalance < 0 ? (
-              <span className="text-rose-700 font-bold inline-flex items-center gap-1">
+              <span className="text-danger font-bold inline-flex items-center gap-1">
                 <AlertTriangle className="w-3.5 h-3.5" />
                 <span>Saldo minus — ajukan top-up kas</span>
               </span>
@@ -557,13 +557,13 @@ export default function PettyCashView({
       </div>
 
       {/* Sub-Tabs: Pengeluaran Nota vs Riwayat Top-Up */}
-      <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl w-fit no-print">
+      <div className="flex items-center gap-1.5 bg-soft p-1 rounded-xl w-fit no-print">
         <Button variant="unstyled"
           type="button"
           onClick={() => setActiveTab("EXPENSES")}
           className={`px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${
             activeTab === "EXPENSES"
-              ? "bg-white text-ink shadow-2xs"
+              ? "bg-surface text-ink shadow-2xs"
               : "text-ink-muted hover:text-ink"
           }`}
         >
@@ -574,7 +574,7 @@ export default function PettyCashView({
           onClick={() => setActiveTab("TOPUPS")}
           className={`px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${
             activeTab === "TOPUPS"
-              ? "bg-white text-ink shadow-2xs"
+              ? "bg-surface text-ink shadow-2xs"
               : "text-ink-muted hover:text-ink"
           }`}
         >
@@ -583,12 +583,12 @@ export default function PettyCashView({
       </div>
 
       {activeTab === "TOPUPS" && (
-        <div className="bg-white border border-line rounded-2xl shadow-xs overflow-hidden">
-          <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+        <div className="bg-surface border border-line rounded-2xl shadow-xs overflow-hidden">
+          <div className="px-4 py-3 border-b border-line flex items-center justify-between">
             <span className="text-xs font-bold text-ink">
               Riwayat Pencairan Uang Muka Kas Kecil ({formatMonthLabel(selectedMonth)})
             </span>
-            <span className="text-xs font-mono font-bold text-emerald-700">
+            <span className="text-xs font-mono font-bold text-success">
               Total: {formatIDR(filteredTopups.reduce((s, t) => s + t.amount, 0))}
             </span>
           </div>
@@ -609,13 +609,13 @@ export default function PettyCashView({
                     <th className="py-2.5 px-3 text-center">Bukti</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-line">
                   {filteredTopups.map((t) => (
                     <tr key={t.id} className="hover:bg-canvas/70">
                       <td className="py-2.5 px-3 font-mono whitespace-nowrap">
                         {t.date}
                       </td>
-                      <td className="py-2.5 px-3 font-mono font-bold text-slate-700">
+                      <td className="py-2.5 px-3 font-mono font-bold text-ink-muted">
                         {t.id}
                       </td>
                       <td className="py-2.5 px-3">
@@ -627,7 +627,7 @@ export default function PettyCashView({
                       <td className="py-2.5 px-3 font-mono text-[11px] text-ink-muted">
                         D:{t.debitAccount} / K:{t.creditAccount}
                       </td>
-                      <td className="py-2.5 px-3 text-right font-mono font-bold text-emerald-700">
+                      <td className="py-2.5 px-3 text-right font-mono font-bold text-success">
                         {formatIDR(t.amount)}
                       </td>
                       <td className="py-2.5 px-3 text-center">
@@ -641,7 +641,7 @@ export default function PettyCashView({
                                 name: t.transferProofName || `${t.id}.pdf`,
                               })
                             }
-                            className="p-1.5 rounded-lg bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-accent-strong cursor-pointer"
+                            className="p-1.5 rounded-lg bg-soft hover:bg-info-soft text-ink-muted hover:text-accent-strong cursor-pointer"
                             title="Lihat bukti transfer"
                           >
                             <Eye className="w-3.5 h-3.5" />
@@ -661,8 +661,8 @@ export default function PettyCashView({
 
       {/* Table Container */}
       {activeTab === "EXPENSES" && (
-      <div className="bg-white border border-line rounded-2xl shadow-xs overflow-hidden">
-        <div className="p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-surface border border-line rounded-2xl shadow-xs overflow-hidden">
+        <div className="p-4 border-b border-line flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 className="text-sm font-bold text-ink">
               Mutasi Pengeluaran Kas Kecil ({data.items.length})
@@ -683,13 +683,13 @@ export default function PettyCashView({
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Cari deskripsi / akun..."
-                className="pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-xl bg-white w-52 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+                className="pl-8 pr-3 py-1.5 text-xs border border-line-strong rounded-xl bg-surface w-52 focus:outline-hidden focus:ring-2 focus:ring-accent"
               />
             </div>
             <Button variant="unstyled"
               type="submit"
               disabled={loading}
-              className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer"
+              className="px-3 py-1.5 rounded-xl bg-ink hover:bg-ink text-white text-xs font-bold cursor-pointer"
             >
               {loading ? "..." : "Cari"}
             </Button>
@@ -703,13 +703,13 @@ export default function PettyCashView({
           </div>
         ) : data.items.length === 0 ? (
           <div className="py-12 text-center text-xs text-ink-subtle space-y-2">
-            <Receipt className="w-8 h-8 text-slate-300 mx-auto" />
+            <Receipt className="w-8 h-8 text-ink-subtle mx-auto" />
             <p>Belum ada pengeluaran kas kecil pada filter terpilih.</p>
           </div>
         ) : (
           <>
             {/* Mobile Cards */}
-            <div className="md:hidden divide-y divide-slate-100">
+            <div className="md:hidden divide-y divide-line">
               {data.items.map((exp) => {
                 const safeReceipt =
                   exp.receiptUrl &&
@@ -731,14 +731,14 @@ export default function PettyCashView({
                       {exp.description}
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[10px] font-bold">
+                      <span className="px-2 py-0.5 rounded bg-soft text-ink-muted font-mono text-[10px] font-bold">
                         {exp.expenseAccount}
                       </span>
                       <span className="text-[11px] text-ink-muted truncate">
                         {exp.expenseAccountName}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between pt-1 border-t border-slate-50">
+                    <div className="flex items-center justify-between pt-1 border-t border-line">
                       <span className="text-[10px] text-ink-subtle">
                         {exp.createdByName}
                       </span>
@@ -763,7 +763,7 @@ export default function PettyCashView({
                             type="button"
                             onClick={() => setDeleteTarget(exp)}
                             aria-label="Hapus pengeluaran"
-                            className="p-1 text-ink-subtle hover:text-rose-600 cursor-pointer"
+                            className="p-1 text-ink-subtle hover:text-danger cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </Button>
@@ -790,7 +790,7 @@ export default function PettyCashView({
                     <th className="py-2.5 px-3 text-center no-print">Aksi</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-line">
                   {data.items.map((exp) => {
                     const safeReceipt =
                       exp.receiptUrl &&
@@ -814,10 +814,10 @@ export default function PettyCashView({
                           )}
                         </td>
                         <td className="py-2.5 px-3 whitespace-nowrap">
-                          <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[10px] font-bold">
+                          <span className="px-2 py-0.5 rounded bg-soft text-ink-muted font-mono text-[10px] font-bold">
                             {exp.expenseAccount}
                           </span>
-                          <span className="ml-1.5 text-slate-700 text-[11px]">
+                          <span className="ml-1.5 text-ink-muted text-[11px]">
                             {exp.expenseAccountName}
                           </span>
                         </td>
@@ -837,14 +837,14 @@ export default function PettyCashView({
                                   name: exp.receiptName || `Nota-${exp.id}`,
                                 })
                               }
-                              className="p-1.5 rounded-lg bg-accent-soft border border-accent/30 text-accent-strong inline-flex items-center justify-center cursor-pointer hover:bg-blue-100"
+                              className="p-1.5 rounded-lg bg-accent-soft border border-accent/30 text-accent-strong inline-flex items-center justify-center cursor-pointer hover:bg-info-soft"
                               title="Lihat bukti nota"
                               aria-label="Lihat bukti nota"
                             >
                               <Eye className="w-3.5 h-3.5" />
                             </Button>
                           ) : (
-                            <span className="text-[10px] text-slate-300 italic">
+                            <span className="text-[10px] text-ink-subtle italic">
                               -
                             </span>
                           )}
@@ -857,14 +857,14 @@ export default function PettyCashView({
                             <Button variant="unstyled"
                               type="button"
                               onClick={() => setDeleteTarget(exp)}
-                              className="p-1.5 rounded-lg text-ink-subtle hover:text-rose-600 hover:bg-rose-50 cursor-pointer"
+                              className="p-1.5 rounded-lg text-ink-subtle hover:text-danger hover:bg-danger-soft cursor-pointer"
                               title="Hapus pengeluaran kas kecil"
                               aria-label="Hapus pengeluaran kas kecil"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </Button>
                           ) : (
-                            <span className="text-[10px] text-slate-300">-</span>
+                            <span className="text-[10px] text-ink-subtle">-</span>
                           )}
                         </td>
                       </tr>
@@ -890,7 +890,7 @@ export default function PettyCashView({
             {modalError && (
               <div
                 role="alert"
-                className="p-3 rounded-xl border bg-rose-50 border-rose-200 text-rose-800 font-semibold flex items-center gap-2"
+                className="p-3 rounded-xl border bg-danger-soft border-danger/30 text-danger font-semibold flex items-center gap-2"
               >
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{modalError}</span>
@@ -898,7 +898,7 @@ export default function PettyCashView({
             )}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[11px] font-bold text-ink-muted mb-1">
                   Tanggal Nota
                 </label>
                 <Input unstyled
@@ -906,12 +906,12 @@ export default function PettyCashView({
                   required
                   value={formDate}
                   onChange={(e) => setFormDate(e.target.value)}
-                  className="w-full h-10 px-3 border border-slate-300 rounded-xl bg-white font-mono"
+                  className="w-full h-10 px-3 border border-line-strong rounded-xl bg-surface font-mono"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[11px] font-bold text-ink-muted mb-1">
                   Nominal Pengeluaran (Rp)
                 </label>
                 <CurrencyInput
@@ -919,19 +919,19 @@ export default function PettyCashView({
                   onChange={setFormAmount}
                   placeholder="Rp 0"
                   required
-                  className="w-full h-10 px-3 border border-slate-300 rounded-xl bg-white font-mono font-bold text-ink"
+                  className="w-full h-10 px-3 border border-line-strong rounded-xl bg-surface font-mono font-bold text-ink"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold text-slate-700 mb-1">
+              <label className="block text-[11px] font-bold text-ink-muted mb-1">
                 Akun Beban (Debit)
               </label>
               <select
                 value={formAccount}
                 onChange={(e) => setFormAccount(e.target.value)}
-                className="w-full h-10 px-3 border border-slate-300 rounded-xl bg-white font-semibold text-ink"
+                className="w-full h-10 px-3 border border-line-strong rounded-xl bg-surface font-semibold text-ink"
               >
                 {expenseAccounts.map((acc) => (
                   <option key={acc.code} value={acc.code}>
@@ -942,7 +942,7 @@ export default function PettyCashView({
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold text-slate-700 mb-1">
+              <label className="block text-[11px] font-bold text-ink-muted mb-1">
                 Deskripsi / Keperluan Belanja
               </label>
               <Input unstyled
@@ -951,12 +951,12 @@ export default function PettyCashView({
                 value={formDesc}
                 onChange={(e) => setFormDesc(e.target.value)}
                 placeholder="Contoh: Beli kertas A4 2 rim dan konsumsi rapat"
-                className="w-full h-10 px-3 border border-slate-300 rounded-xl bg-white font-semibold"
+                className="w-full h-10 px-3 border border-line-strong rounded-xl bg-surface font-semibold"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold text-slate-700 mb-1">
+              <label className="block text-[11px] font-bold text-ink-muted mb-1">
                 Catatan Tambahan (Opsional)
               </label>
               <Input unstyled
@@ -964,7 +964,7 @@ export default function PettyCashView({
                 value={formNotes}
                 onChange={(e) => setFormNotes(e.target.value)}
                 placeholder="Nama toko / vendor / keterangan tambahan"
-                className="w-full h-10 px-3 border border-slate-300 rounded-xl bg-white"
+                className="w-full h-10 px-3 border border-line-strong rounded-xl bg-surface"
               />
             </div>
 
@@ -986,7 +986,7 @@ export default function PettyCashView({
               <Button variant="unstyled"
                 type="button"
                 onClick={() => setShowCreateModal(false)}
-                className="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-bold hover:bg-canvas cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-line-strong text-ink-muted font-bold hover:bg-canvas cursor-pointer"
               >
                 Batal
               </Button>
@@ -1064,23 +1064,23 @@ export default function PettyCashView({
         >
           <form onSubmit={handleSubmitTopup} className="space-y-4">
             {topupError && (
-              <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+              <div className="p-3 rounded-xl bg-danger-soft border border-danger/30 text-danger text-xs flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 text-danger shrink-0" />
                 <span>{topupError}</span>
               </div>
             )}
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
+              <label className="block text-xs font-bold text-ink-muted mb-1">
                 Nominal Uang Muka Kas Kecil (Rp) *
               </label>
               <CurrencyInput
                 value={topupAmount}
                 onChange={setTopupAmount}
-                className="w-full px-3 py-2 text-sm font-mono font-bold border border-slate-300 rounded-xl bg-white"
+                className="w-full px-3 py-2 text-sm font-mono font-bold border border-line-strong rounded-xl bg-surface"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
+              <label className="block text-xs font-bold text-ink-muted mb-1">
                 Keterangan / Keperluan
               </label>
               <textarea
@@ -1088,7 +1088,7 @@ export default function PettyCashView({
                 value={topupNotes}
                 onChange={(e) => setTopupNotes(e.target.value)}
                 placeholder="Contoh: Pengisian kas operasional mingguan kantor"
-                className="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white"
+                className="w-full px-3 py-2 text-xs border border-line-strong rounded-xl bg-surface"
               />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -1100,7 +1100,7 @@ export default function PettyCashView({
                   type="text"
                   value={topupBank}
                   onChange={(e) => setTopupBank(e.target.value)}
-                  className="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white"
+                  className="w-full px-2.5 py-1.5 text-xs border border-line-strong rounded-lg bg-surface"
                 />
               </div>
               <div>
@@ -1111,7 +1111,7 @@ export default function PettyCashView({
                   type="text"
                   value={topupAcc}
                   onChange={(e) => setTopupAcc(e.target.value)}
-                  className="w-full px-2.5 py-1.5 text-xs font-mono border border-slate-300 rounded-lg bg-white"
+                  className="w-full px-2.5 py-1.5 text-xs font-mono border border-line-strong rounded-lg bg-surface"
                 />
               </div>
               <div>
@@ -1122,23 +1122,23 @@ export default function PettyCashView({
                   type="text"
                   value={topupHolder}
                   onChange={(e) => setTopupHolder(e.target.value)}
-                  className="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white"
+                  className="w-full px-2.5 py-1.5 text-xs border border-line-strong rounded-lg bg-surface"
                 />
               </div>
             </div>
-            <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
+            <div className="flex justify-end gap-2 pt-2 border-t border-line">
               <Button variant="unstyled"
                 type="button"
                 disabled={submittingTopup}
                 onClick={() => setShowTopupModal(false)}
-                className="px-4 py-2 text-xs font-bold text-ink-muted hover:bg-slate-100 rounded-xl border border-line cursor-pointer"
+                className="px-4 py-2 text-xs font-bold text-ink-muted hover:bg-soft rounded-xl border border-line cursor-pointer"
               >
                 Batal
               </Button>
               <Button variant="unstyled"
                 type="submit"
                 disabled={submittingTopup}
-                className="px-4 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                className="px-4 py-2 text-xs font-bold text-white bg-success hover:bg-success rounded-xl inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
               >
                 {submittingTopup && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 <span>Kirim Pengajuan Top-Up</span>

@@ -115,7 +115,7 @@ export function FilePreviewModal({
       }
     >
       {!isSafe ? (
-        <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-700 flex items-center gap-2">
+        <div className="rounded-xl border border-danger/30 bg-danger-soft p-4 text-xs text-danger flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>URL dokumen tidak valid atau tidak aman untuk ditampilkan.</span>
         </div>
@@ -224,11 +224,11 @@ export default function DocumentField({
   }
 
   const iconBtnClass =
-    "p-1.5 rounded-lg text-ink-muted hover:bg-slate-100 hover:text-ink cursor-pointer disabled:opacity-40 transition";
+    "p-1.5 rounded-lg text-ink-muted hover:bg-soft hover:text-ink cursor-pointer disabled:opacity-40 transition";
 
   return (
     <div className="space-y-1.5">
-      <div className="text-[11px] font-bold text-slate-700">{label}</div>
+      <div className="text-[11px] font-bold text-ink-muted">{label}</div>
       <input
         ref={inputRef}
         type="file"
@@ -283,7 +283,7 @@ export default function DocumentField({
                 title="Hapus"
                 disabled={uploading}
                 onClick={() => setConfirmRemoveOpen(true)}
-                className={`${iconBtnClass} hover:text-rose-600`}
+                className={`${iconBtnClass} hover:text-danger`}
               >
                 <Trash2 className="w-4 h-4" />
               </Button>
@@ -295,7 +295,7 @@ export default function DocumentField({
           type="button"
           disabled={disabled || uploading}
           onClick={() => inputRef.current?.click()}
-          className="w-full flex items-center justify-center gap-1.5 rounded-xl border border-dashed border-slate-300 bg-white px-3 py-2.5 text-xs font-semibold text-ink-muted hover:border-blue-400 hover:text-accent-strong cursor-pointer disabled:opacity-50 transition"
+          className="w-full flex items-center justify-center gap-1.5 rounded-xl border border-dashed border-line-strong bg-surface px-3 py-2.5 text-xs font-semibold text-ink-muted hover:border-info hover:text-accent-strong cursor-pointer disabled:opacity-50 transition"
         >
           {uploading ? (
             <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -307,7 +307,7 @@ export default function DocumentField({
       )}
 
       {uploadError && (
-        <div className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-[11px] text-rose-700 flex items-center gap-1.5">
+        <div className="rounded-lg border border-danger/30 bg-danger-soft px-2.5 py-1.5 text-[11px] text-danger flex items-center gap-1.5">
           <AlertCircle className="w-3.5 h-3.5 shrink-0" />
           <span>{uploadError}</span>
         </div>

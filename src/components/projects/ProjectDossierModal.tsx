@@ -545,7 +545,7 @@ export default function ProjectDossierModal({
                   type="button"
                   disabled={saving || deletingProject}
                   onClick={() => setConfirmDeleteOpen(true)}
-                  className="px-3.5 py-2 text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 rounded-xl inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="px-3.5 py-2 text-xs font-bold text-danger bg-danger-soft hover:bg-danger-soft rounded-xl inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   <span>Hapus Item</span>
@@ -557,7 +557,7 @@ export default function ProjectDossierModal({
                 type="button"
                 disabled={saving}
                 onClick={onClose}
-                className="px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100 rounded-xl border border-line cursor-pointer"
+                className="px-4 py-2 text-xs font-bold text-ink-muted hover:bg-soft rounded-xl border border-line cursor-pointer"
               >
                 Tutup
               </Button>
@@ -582,8 +582,8 @@ export default function ProjectDossierModal({
       >
         <div className="space-y-4">
           {modalError && (
-            <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2">
-              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+            <div className="p-3 rounded-xl bg-danger-soft border border-danger/30 text-danger text-xs flex items-start gap-2">
+              <AlertCircle className="w-4 h-4 text-danger shrink-0 mt-0.5" />
               <span>{modalError}</span>
             </div>
           )}
@@ -596,13 +596,13 @@ export default function ProjectDossierModal({
           ) : (
             <>
               {/* Mobile Tab Switcher */}
-              <div className="lg:hidden flex bg-slate-100 p-1 rounded-xl gap-1">
+              <div className="lg:hidden flex bg-soft p-1 rounded-xl gap-1">
                 <Button variant="unstyled"
                   type="button"
                   onClick={() => setMobileTab("data")}
                   className={`flex-1 py-1.5 text-xs font-bold rounded-lg cursor-pointer ${
                     mobileTab === "data"
-                      ? "bg-white text-ink shadow-2xs"
+                      ? "bg-surface text-ink shadow-2xs"
                       : "text-ink-muted"
                   }`}
                 >
@@ -613,7 +613,7 @@ export default function ProjectDossierModal({
                   onClick={() => setMobileTab("docs")}
                   className={`flex-1 py-1.5 text-xs font-bold rounded-lg cursor-pointer ${
                     mobileTab === "docs"
-                      ? "bg-white text-ink shadow-2xs"
+                      ? "bg-surface text-ink shadow-2xs"
                       : "text-ink-muted"
                   }`}
                 >
@@ -635,10 +635,10 @@ export default function ProjectDossierModal({
                       <span
                         className={`px-2.5 py-0.5 rounded-full font-bold text-[11px] ${
                           workStatus === "DIBATALKAN"
-                            ? "bg-rose-100 text-rose-800"
+                            ? "bg-danger-soft text-danger"
                             : workStatus === "SELESAI"
-                              ? "bg-emerald-100 text-emerald-800"
-                              : "bg-blue-100 text-blue-800"
+                              ? "bg-success-soft text-success"
+                              : "bg-info-soft text-info"
                         }`}
                       >
                         {workStatus}
@@ -657,7 +657,7 @@ export default function ProjectDossierModal({
                             onClose();
                             onOpenParentPo(poId);
                           }}
-                          className="px-2 py-0.5 rounded-lg bg-accent-soft hover:bg-blue-100 text-accent-strong border border-accent/30 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
+                          className="px-2 py-0.5 rounded-lg bg-accent-soft hover:bg-info-soft text-accent-strong border border-accent/30 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
                           title="Kembali ke Dossier PO Induk"
                         >
                           <FolderOpen className="w-3 h-3" />
@@ -675,8 +675,8 @@ export default function ProjectDossierModal({
                         }
                         className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border inline-flex items-center gap-1 cursor-pointer ${
                           workStatus === "DIBATALKAN"
-                            ? "bg-white text-slate-700 border-slate-300"
-                            : "bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100"
+                            ? "bg-surface text-ink-muted border-line-strong"
+                            : "bg-danger-soft text-danger border-danger/30 hover:bg-danger-soft"
                         }`}
                       >
                         <Ban className="w-3 h-3" />
@@ -690,9 +690,9 @@ export default function ProjectDossierModal({
                   </div>
 
                   {/* Section 1: Nilai Item & Margin (PPN Excluded) */}
-                  <div className="p-4 rounded-xl border border-line bg-white space-y-3">
-                    <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                      <div className="flex items-center gap-1.5 text-xs font-bold uppercase text-slate-700">
+                  <div className="p-4 rounded-xl border border-line bg-surface space-y-3">
+                    <div className="flex items-center justify-between border-b border-line pb-2">
+                      <div className="flex items-center gap-1.5 text-xs font-bold uppercase text-ink-muted">
                         <CreditCard className="w-4 h-4 text-accent-strong" />
                         <span>1. Nilai Item &amp; Margin (Non-PPN)</span>
                       </div>
@@ -711,7 +711,7 @@ export default function ProjectDossierModal({
                           disabled={!canUpdate}
                           value={name}
                           onChange={(e) => setName(e.target.value)}
-                          className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white disabled:bg-slate-100"
+                          className="w-full px-3 py-1.5 text-xs border border-line-strong rounded-lg bg-surface disabled:bg-soft"
                         />
                       </div>
                       <div>
@@ -723,7 +723,7 @@ export default function ProjectDossierModal({
                           disabled={!canUpdate}
                           value={plant}
                           onChange={(e) => setPlant(e.target.value)}
-                          className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white disabled:bg-slate-100"
+                          className="w-full px-3 py-1.5 text-xs border border-line-strong rounded-lg bg-surface disabled:bg-soft"
                         />
                       </div>
                       <div>
@@ -735,7 +735,7 @@ export default function ProjectDossierModal({
                           disabled={!canUpdate}
                           value={mmNumber}
                           onChange={(e) => setMmNumber(e.target.value)}
-                          className="w-full px-3 py-1.5 text-xs font-mono border border-slate-300 rounded-lg bg-white disabled:bg-slate-100"
+                          className="w-full px-3 py-1.5 text-xs font-mono border border-line-strong rounded-lg bg-surface disabled:bg-soft"
                         />
                       </div>
                       <div className="grid grid-cols-2 gap-2">
@@ -752,7 +752,7 @@ export default function ProjectDossierModal({
                             onChange={(e) =>
                               setQty(Math.max(0.01, Number(e.target.value) || 1))
                             }
-                            className="w-full px-2.5 py-1.5 text-xs font-mono border border-slate-300 rounded-lg bg-white disabled:bg-slate-100"
+                            className="w-full px-2.5 py-1.5 text-xs font-mono border border-line-strong rounded-lg bg-surface disabled:bg-soft"
                           />
                         </div>
                         <div>
@@ -766,7 +766,7 @@ export default function ProjectDossierModal({
                             onChange={(e) =>
                               setUnit(e.target.value.toUpperCase())
                             }
-                            className="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white disabled:bg-slate-100"
+                            className="w-full px-2.5 py-1.5 text-xs border border-line-strong rounded-lg bg-surface disabled:bg-soft"
                           />
                         </div>
                       </div>
@@ -778,7 +778,7 @@ export default function ProjectDossierModal({
                           disabled={!canUpdate}
                           value={poUnitPrice}
                           onChange={setPoUnitPrice}
-                          className="w-full px-3 py-1.5 text-xs font-mono border border-slate-300 rounded-lg bg-white disabled:bg-slate-100"
+                          className="w-full px-3 py-1.5 text-xs font-mono border border-line-strong rounded-lg bg-surface disabled:bg-soft"
                         />
                       </div>
                     </div>
@@ -807,8 +807,8 @@ export default function ProjectDossierModal({
                         <div
                           className={`font-mono font-bold ${
                             liveSummary.grossMargin >= 0
-                              ? "text-emerald-700"
-                              : "text-rose-700"
+                              ? "text-success"
+                              : "text-danger"
                           }`}
                         >
                           {formatIDR(liveSummary.grossMargin)}
@@ -821,8 +821,8 @@ export default function ProjectDossierModal({
                         <div
                           className={`font-mono font-extrabold ${
                             liveSummary.netMargin >= 0
-                              ? "text-emerald-700"
-                              : "text-rose-700"
+                              ? "text-success"
+                              : "text-danger"
                           }`}
                         >
                           {formatIDR(liveSummary.netMargin)}
@@ -832,9 +832,9 @@ export default function ProjectDossierModal({
                   </div>
 
                   {/* Section 2: Pengadaan & Modal Beli */}
-                  <div className="p-4 rounded-xl border border-line bg-white space-y-3">
-                    <div className="flex items-center gap-1.5 text-xs font-bold uppercase text-slate-700 border-b border-slate-100 pb-2">
-                      <Package className="w-4 h-4 text-purple-600" />
+                  <div className="p-4 rounded-xl border border-line bg-surface space-y-3">
+                    <div className="flex items-center gap-1.5 text-xs font-bold uppercase text-ink-muted border-b border-line pb-2">
+                      <Package className="w-4 h-4 text-info" />
                       <span>2. Pengadaan &amp; Modal Beli Supplier</span>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -863,7 +863,7 @@ export default function ProjectDossierModal({
                           disabled={!canUpdate}
                           value={purchaseDate}
                           onChange={(e) => setPurchaseDate(e.target.value)}
-                          className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-xl bg-white disabled:bg-slate-100"
+                          className="w-full px-3 py-1.5 text-xs border border-line-strong rounded-xl bg-surface disabled:bg-soft"
                         />
                       </div>
                       <div>
@@ -874,7 +874,7 @@ export default function ProjectDossierModal({
                           disabled={!canUpdate}
                           value={buyUnitPrice}
                           onChange={setBuyUnitPrice}
-                          className="w-full px-3 py-1.5 text-xs font-mono border border-slate-300 rounded-xl bg-white disabled:bg-slate-100"
+                          className="w-full px-3 py-1.5 text-xs font-mono border border-line-strong rounded-xl bg-surface disabled:bg-soft"
                         />
                       </div>
                       <div>
@@ -885,17 +885,17 @@ export default function ProjectDossierModal({
                           type="text"
                           disabled
                           value={formatIDR(liveSummary.buyTotal)}
-                          className="w-full px-3 py-1.5 text-xs font-mono font-bold border border-line rounded-xl bg-slate-100 text-slate-700"
+                          className="w-full px-3 py-1.5 text-xs font-mono font-bold border border-line rounded-xl bg-soft text-ink-muted"
                         />
                       </div>
                     </div>
                   </div>
 
                   {/* Section 3: Logistik & Warehouse Gatekeeper */}
-                  <div className="p-4 rounded-xl border border-line bg-white space-y-3">
-                    <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                      <div className="flex items-center gap-1.5 text-xs font-bold uppercase text-slate-700">
-                        <Truck className="w-4 h-4 text-cyan-600" />
+                  <div className="p-4 rounded-xl border border-line bg-surface space-y-3">
+                    <div className="flex items-center justify-between border-b border-line pb-2">
+                      <div className="flex items-center gap-1.5 text-xs font-bold uppercase text-ink-muted">
+                        <Truck className="w-4 h-4 text-info" />
                         <span>3. Logistik &amp; Pengiriman ke {locationLabel}</span>
                       </div>
                       <label className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-ink-muted cursor-pointer">
@@ -904,21 +904,21 @@ export default function ProjectDossierModal({
                           disabled={!canUpdate}
                           checked={isFreeShipping}
                           onChange={(e) => setIsFreeShipping(e.target.checked)}
-                          className="w-3.5 h-3.5 rounded border-slate-300"
+                          className="w-3.5 h-3.5 rounded border-line-strong"
                         />
                         <span>Gratis Ongkir</span>
                       </label>
                     </div>
 
                     <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
-                      <div className="inline-flex bg-slate-100 p-0.5 rounded-lg gap-1">
+                      <div className="inline-flex bg-soft p-0.5 rounded-lg gap-1">
                         <Button variant="unstyled"
                           type="button"
                           disabled={!canUpdate}
                           onClick={() => setPurchaseOrigin("LOKAL")}
                           className={`px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer disabled:opacity-60 ${
                             purchaseOrigin === "LOKAL"
-                              ? "bg-white text-ink shadow-2xs"
+                              ? "bg-surface text-ink shadow-2xs"
                               : "text-ink-muted"
                           }`}
                         >
@@ -945,9 +945,9 @@ export default function ProjectDossierModal({
                     </div>
 
                     {purchaseOrigin === "IMPOR" && (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-2.5 rounded-xl bg-accent-soft/60 border border-indigo-100">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-2.5 rounded-xl bg-accent-soft/60 border border-info/30">
                         <div>
-                          <label className="block text-[11px] font-semibold text-indigo-900 mb-1">
+                          <label className="block text-[11px] font-semibold text-info mb-1">
                             Origin Tracking Code (Negara Asal) *
                           </label>
                           <Input unstyled
@@ -958,11 +958,11 @@ export default function ProjectDossierModal({
                               setOriginTrackingCode(e.target.value)
                             }
                             placeholder="Contoh: SF1234567890 / CN-TRK"
-                            className="w-full px-2.5 py-1.5 text-xs font-mono border border-accent/30 rounded-lg bg-white disabled:bg-slate-100"
+                            className="w-full px-2.5 py-1.5 text-xs font-mono border border-accent/30 rounded-lg bg-surface disabled:bg-soft"
                           />
                         </div>
                         <div>
-                          <label className="block text-[11px] font-semibold text-indigo-900 mb-1">
+                          <label className="block text-[11px] font-semibold text-info mb-1">
                             Marking Code Kargo *
                           </label>
                           <Input unstyled
@@ -971,7 +971,7 @@ export default function ProjectDossierModal({
                             value={markingCode}
                             onChange={(e) => setMarkingCode(e.target.value)}
                             placeholder="Contoh: MK-DEMO-01"
-                            className="w-full px-2.5 py-1.5 text-xs font-mono border border-accent/30 rounded-lg bg-white disabled:bg-slate-100"
+                            className="w-full px-2.5 py-1.5 text-xs font-mono border border-accent/30 rounded-lg bg-surface disabled:bg-soft"
                           />
                         </div>
                       </div>
@@ -990,7 +990,7 @@ export default function ProjectDossierModal({
                             onChange={(e) =>
                               setArrivedAtOfficeDate(e.target.value)
                             }
-                            className="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white disabled:bg-slate-100"
+                            className="w-full px-2.5 py-1.5 text-xs border border-line-strong rounded-lg bg-surface disabled:bg-soft"
                           />
                         </div>
                       )}
@@ -1003,7 +1003,7 @@ export default function ProjectDossierModal({
                           disabled={!canUpdate}
                           value={sentToPlantDate}
                           onChange={(e) => setSentToPlantDate(e.target.value)}
-                          className="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white disabled:bg-slate-100"
+                          className="w-full px-2.5 py-1.5 text-xs border border-line-strong rounded-lg bg-surface disabled:bg-soft"
                         />
                       </div>
                       <div>
@@ -1016,7 +1016,7 @@ export default function ProjectDossierModal({
                           onChange={(e) =>
                             setPlantReceiveStatus(e.target.value)
                           }
-                          className="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white disabled:bg-slate-100"
+                          className="w-full px-2.5 py-1.5 text-xs border border-line-strong rounded-lg bg-surface disabled:bg-soft"
                         >
                           <option value="BELUM">BELUM</option>
                           <option value="DITERIMA">DITERIMA</option>
@@ -1047,7 +1047,7 @@ export default function ProjectDossierModal({
                           disabled={!canUpdate}
                           value={trackingNumber}
                           onChange={(e) => setTrackingNumber(e.target.value)}
-                          className="w-full px-3 py-1.5 text-xs font-mono border border-slate-300 rounded-xl bg-white disabled:bg-slate-100"
+                          className="w-full px-3 py-1.5 text-xs font-mono border border-line-strong rounded-xl bg-surface disabled:bg-soft"
                         />
                       </div>
                       <div>
@@ -1058,17 +1058,17 @@ export default function ProjectDossierModal({
                           disabled={!canUpdate || isFreeShipping}
                           value={isFreeShipping ? 0 : shippingCost}
                           onChange={setShippingCost}
-                          className="w-full px-3 py-1.5 text-xs font-mono border border-slate-300 rounded-xl bg-white disabled:bg-slate-100"
+                          className="w-full px-3 py-1.5 text-xs font-mono border border-line-strong rounded-xl bg-surface disabled:bg-soft"
                         />
                       </div>
                     </div>
                   </div>
 
                   {/* Section 4: Ringkasan Penagihan (Read-only except Superadmin, NO manual disbursement trigger) */}
-                  <div className="p-4 rounded-xl border border-line bg-white space-y-3">
-                    <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                      <div className="flex items-center gap-1.5 text-xs font-bold uppercase text-slate-700">
-                        <Receipt className="w-4 h-4 text-emerald-600" />
+                  <div className="p-4 rounded-xl border border-line bg-surface space-y-3">
+                    <div className="flex items-center justify-between border-b border-line pb-2">
+                      <div className="flex items-center gap-1.5 text-xs font-bold uppercase text-ink-muted">
+                        <Receipt className="w-4 h-4 text-success" />
                         <span>4. Penagihan &amp; BAST (Single-Door Kas di /disbursements)</span>
                       </div>
                     </div>
@@ -1082,7 +1082,7 @@ export default function ProjectDossierModal({
                           disabled={!canUpdate}
                           value={bastNumber}
                           onChange={(e) => setBastNumber(e.target.value)}
-                          className="w-full px-2.5 py-1.5 text-xs font-mono border border-slate-300 rounded-lg bg-white disabled:bg-slate-100"
+                          className="w-full px-2.5 py-1.5 text-xs font-mono border border-line-strong rounded-lg bg-surface disabled:bg-soft"
                         />
                       </div>
                       <div>
@@ -1094,7 +1094,7 @@ export default function ProjectDossierModal({
                           disabled={!canUpdate}
                           value={bastDate}
                           onChange={(e) => setBastDate(e.target.value)}
-                          className="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white disabled:bg-slate-100"
+                          className="w-full px-2.5 py-1.5 text-xs border border-line-strong rounded-lg bg-surface disabled:bg-soft"
                         />
                       </div>
                       <div>
@@ -1106,7 +1106,7 @@ export default function ProjectDossierModal({
                           disabled={!canUpdate}
                           value={plantReceiveDate}
                           onChange={(e) => setPlantReceiveDate(e.target.value)}
-                          className="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white disabled:bg-slate-100"
+                          className="w-full px-2.5 py-1.5 text-xs border border-line-strong rounded-lg bg-surface disabled:bg-soft"
                         />
                       </div>
                       <div>
@@ -1119,7 +1119,7 @@ export default function ProjectDossierModal({
                           value={invoiceNumber}
                           onChange={(e) => setInvoiceNumber(e.target.value)}
                           placeholder="Via Invoicing PO"
-                          className="w-full px-2.5 py-1.5 text-xs font-mono border border-slate-300 rounded-lg bg-white disabled:bg-slate-100"
+                          className="w-full px-2.5 py-1.5 text-xs font-mono border border-line-strong rounded-lg bg-surface disabled:bg-soft"
                         />
                       </div>
                       <div>
@@ -1131,7 +1131,7 @@ export default function ProjectDossierModal({
                           disabled={!isSuperOrDev}
                           value={invoiceDate}
                           onChange={(e) => setInvoiceDate(e.target.value)}
-                          className="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white disabled:bg-slate-100"
+                          className="w-full px-2.5 py-1.5 text-xs border border-line-strong rounded-lg bg-surface disabled:bg-soft"
                         />
                       </div>
                       <div>
@@ -1144,7 +1144,7 @@ export default function ProjectDossierModal({
                           value={fakturPajakNumber}
                           onChange={(e) => setFakturPajakNumber(e.target.value)}
                           placeholder="Via Invoicing PO"
-                          className="w-full px-2.5 py-1.5 text-xs font-mono border border-slate-300 rounded-lg bg-white disabled:bg-slate-100"
+                          className="w-full px-2.5 py-1.5 text-xs font-mono border border-line-strong rounded-lg bg-surface disabled:bg-soft"
                         />
                       </div>
                     </div>
@@ -1159,20 +1159,20 @@ export default function ProjectDossierModal({
                 >
                   <div className="flex items-center justify-between border-b border-line pb-2.5">
                     <div className="flex items-center gap-1.5 text-xs font-bold uppercase text-ink">
-                      <FolderOpen className="w-4 h-4 text-amber-600" />
+                      <FolderOpen className="w-4 h-4 text-warning" />
                       <span>Map Berkas Digital (6 Kategori)</span>
                     </div>
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-700">
+                    <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-soft text-ink-muted">
                       {docs.length} Berkas
                     </span>
                   </div>
 
                   {canUpdate && (
-                    <div className="p-3 bg-white rounded-xl border-2 border-dashed border-slate-300 space-y-2.5">
+                    <div className="p-3 bg-surface rounded-xl border-2 border-dashed border-line-strong space-y-2.5">
                       <select
                         value={selectedCategory}
                         onChange={(e) => setSelectedCategory(e.target.value)}
-                        className="w-full px-2.5 py-1.5 text-xs font-semibold border border-slate-300 rounded-lg bg-canvas"
+                        className="w-full px-2.5 py-1.5 text-xs font-semibold border border-line-strong rounded-lg bg-canvas"
                       >
                         {DOSSIER_CATEGORIES.map((c) => (
                           <option key={c.id} value={c.id}>
@@ -1191,7 +1191,7 @@ export default function ProjectDossierModal({
                         type="button"
                         disabled={uploading}
                         onClick={() => fileInputRef.current?.click()}
-                        className="w-full py-2.5 px-3 rounded-xl bg-accent-soft hover:bg-blue-100 border border-accent/30 text-accent-strong text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
+                        className="w-full py-2.5 px-3 rounded-xl bg-accent-soft hover:bg-info-soft border border-accent/30 text-accent-strong text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
                       >
                         {uploading ? (
                           <Loader2 className="w-4 h-4 animate-spin" />
@@ -1225,9 +1225,9 @@ export default function ProjectDossierModal({
                       return (
                         <div
                           key={cat.id}
-                          className="p-2.5 rounded-xl bg-white border border-line space-y-1.5"
+                          className="p-2.5 rounded-xl bg-surface border border-line space-y-1.5"
                         >
-                          <div className="flex items-center justify-between text-[11px] font-bold text-slate-700">
+                          <div className="flex items-center justify-between text-[11px] font-bold text-ink-muted">
                             <span className="inline-flex items-center gap-1.5">
                               <Icon className="w-3.5 h-3.5 text-ink-muted" />
                               <span>{cat.label}</span>
@@ -1245,7 +1245,7 @@ export default function ProjectDossierModal({
                               {catDocs.map((doc) => (
                                 <div
                                   key={doc.id}
-                                  className="p-2 rounded-lg bg-canvas border border-slate-100 flex items-center justify-between gap-2"
+                                  className="p-2 rounded-lg bg-canvas border border-line flex items-center justify-between gap-2"
                                 >
                                   <div className="min-w-0">
                                     <div className="text-[11px] font-semibold text-ink truncate">
@@ -1272,7 +1272,7 @@ export default function ProjectDossierModal({
                                     <a
                                       href={doc.fileUrl}
                                       download={doc.fileName}
-                                      className="p-1 text-ink-muted hover:text-emerald-600 rounded hover:bg-emerald-50"
+                                      className="p-1 text-ink-muted hover:text-success rounded hover:bg-success-soft"
                                       title="Unduh"
                                     >
                                       <Download className="w-3.5 h-3.5" />
@@ -1285,7 +1285,7 @@ export default function ProjectDossierModal({
                                           onClick={() =>
                                             setConfirmDocDelete(doc)
                                           }
-                                          className="p-1 text-ink-subtle hover:text-rose-600 rounded hover:bg-rose-50 cursor-pointer"
+                                          className="p-1 text-ink-subtle hover:text-danger rounded hover:bg-danger-soft cursor-pointer"
                                           title="Hapus berkas"
                                         >
                                           <Trash2 className="w-3.5 h-3.5" />

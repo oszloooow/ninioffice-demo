@@ -422,12 +422,12 @@ export default function ProjectDisbursementView({
     <div className="space-y-5 pb-20">
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white border border-line rounded-2xl p-4 shadow-xs">
+        <div className="bg-surface border border-line rounded-2xl p-4 shadow-xs">
           <div className="text-[11px] font-bold text-ink-muted uppercase tracking-wider mb-1 flex items-center justify-between">
             <span>PO Menunggu Pencairan</span>
-            <span className="w-2 h-2 rounded-full bg-amber-500" />
+            <span className="w-2 h-2 rounded-full bg-warning" />
           </div>
-          <div className="text-xl font-extrabold text-amber-700 font-mono">
+          <div className="text-xl font-extrabold text-warning font-mono">
             {formatIDR(data.totals.totalUnpaidNominal)}
           </div>
           <div className="text-xs text-ink-muted mt-1">
@@ -435,12 +435,12 @@ export default function ProjectDisbursementView({
           </div>
         </div>
 
-        <div className="bg-white border border-line rounded-2xl p-4 shadow-xs">
+        <div className="bg-surface border border-line rounded-2xl p-4 shadow-xs">
           <div className="text-[11px] font-bold text-ink-muted uppercase tracking-wider mb-1 flex items-center justify-between">
             <span>Total Dana Project Dicairkan</span>
-            <span className="w-2 h-2 rounded-full bg-emerald-500" />
+            <span className="w-2 h-2 rounded-full bg-success" />
           </div>
-          <div className="text-xl font-extrabold text-emerald-700 font-mono">
+          <div className="text-xl font-extrabold text-success font-mono">
             {formatIDR(data.totals.totalCairNominal)}
           </div>
           <div className="text-xs text-ink-muted mt-1">
@@ -448,10 +448,10 @@ export default function ProjectDisbursementView({
           </div>
         </div>
 
-        <div className="bg-white border border-line rounded-2xl p-4 shadow-xs">
+        <div className="bg-surface border border-line rounded-2xl p-4 shadow-xs">
           <div className="text-[11px] font-bold text-ink-muted uppercase tracking-wider mb-1 flex items-center justify-between">
             <span>Net Masuk Bank Dipilih</span>
-            <span className="w-2 h-2 rounded-full bg-blue-500" />
+            <span className="w-2 h-2 rounded-full bg-info" />
           </div>
           <div className="text-xl font-extrabold text-accent-strong font-mono">
             {formatIDR(totalSelectedNetCair)}
@@ -464,7 +464,7 @@ export default function ProjectDisbursementView({
       </div>
 
       {/* Main Panel */}
-      <div className="bg-white border border-line rounded-2xl p-5 sm:p-6 shadow-xs space-y-5">
+      <div className="bg-surface border border-line rounded-2xl p-5 sm:p-6 shadow-xs space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
           <div className="flex flex-wrap gap-1 sm:gap-2">
             <Button variant="unstyled"
@@ -473,7 +473,7 @@ export default function ProjectDisbursementView({
               className={`flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold rounded-xl transition cursor-pointer ${
                 activeTab === "NEW"
                   ? "bg-accent-strong text-white shadow-xs"
-                  : "text-ink-muted hover:bg-slate-100"
+                  : "text-ink-muted hover:bg-soft"
               }`}
             >
               <Banknote className="w-4 h-4 shrink-0" />
@@ -481,8 +481,8 @@ export default function ProjectDisbursementView({
               <span
                 className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
                   activeTab === "NEW"
-                    ? "bg-white/20 text-white"
-                    : "bg-amber-100 text-amber-800"
+                    ? "bg-surface/20 text-white"
+                    : "bg-warning-soft text-warning"
                 }`}
               >
                 {data.queue.length} PO
@@ -494,7 +494,7 @@ export default function ProjectDisbursementView({
               className={`flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold rounded-xl transition cursor-pointer ${
                 activeTab === "HISTORY"
                   ? "bg-accent-strong text-white shadow-xs"
-                  : "text-ink-muted hover:bg-slate-100"
+                  : "text-ink-muted hover:bg-soft"
               }`}
             >
               <History className="w-4 h-4 shrink-0" />
@@ -502,8 +502,8 @@ export default function ProjectDisbursementView({
               <span
                 className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
                   activeTab === "HISTORY"
-                    ? "bg-white/20 text-white"
-                    : "bg-slate-100 text-slate-700"
+                    ? "bg-surface/20 text-white"
+                    : "bg-soft text-ink-muted"
                 }`}
               >
                 {data.disbursements.length}
@@ -515,7 +515,7 @@ export default function ProjectDisbursementView({
             type="button"
             onClick={refreshAll}
             disabled={refreshing}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-ink-muted bg-soft hover:bg-soft rounded-xl transition cursor-pointer disabled:opacity-60"
           >
             <RefreshCw
               className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`}
@@ -525,14 +525,14 @@ export default function ProjectDisbursementView({
         </div>
 
         {formError && (
-          <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-start gap-2">
+          <div className="p-3 rounded-xl bg-danger-soft border border-danger/30 text-danger text-xs font-semibold flex items-start gap-2">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{formError}</span>
           </div>
         )}
 
         {successNotice && (
-          <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-start gap-2">
+          <div className="p-3 rounded-xl bg-success-soft border border-success/30 text-success text-xs font-semibold flex items-start gap-2">
             <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{successNotice}</span>
           </div>
@@ -551,7 +551,7 @@ export default function ProjectDisbursementView({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[11px] font-bold text-ink-muted mb-1">
                     Tanggal Masuk Bank
                   </label>
                   <div className="relative">
@@ -560,19 +560,19 @@ export default function ProjectDisbursementView({
                       type="date"
                       value={date}
                       onChange={(e) => setDate(e.target.value)}
-                      className="w-full h-10 pl-9 pr-3 text-xs border border-slate-300 rounded-xl bg-white focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-accent"
+                      className="w-full h-10 pl-9 pr-3 text-xs border border-line-strong rounded-xl bg-surface focus:outline-hidden focus:ring-2 focus:ring-accent/20 focus:border-accent"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                  <label className="block text-[11px] font-bold text-ink-muted mb-1">
                     Rekening Penerima
                   </label>
                   <select
                     value={bankAccount}
                     onChange={(e) => setBankAccount(e.target.value)}
-                    className="w-full h-10 px-3 text-xs border border-slate-300 rounded-xl bg-white focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-accent"
+                    className="w-full h-10 px-3 text-xs border border-line-strong rounded-xl bg-surface focus:outline-hidden focus:ring-2 focus:ring-accent/20 focus:border-accent"
                   >
                     {data.bankAccounts.map((b) => (
                       <option key={b.code} value={b.code}>
@@ -585,7 +585,7 @@ export default function ProjectDisbursementView({
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-[11px] font-bold text-slate-700">
+                  <label className="text-[11px] font-bold text-ink-muted">
                     Total Dana Masuk Bank (Rp)
                   </label>
                   {totalReceived > 0 && data.queue.length > 0 && (
@@ -603,12 +603,12 @@ export default function ProjectDisbursementView({
                   value={totalReceived}
                   onChange={setTotalReceived}
                   placeholder="Ketik total dana yang cair di rekening"
-                  className="w-full h-11 px-3 text-base font-bold text-blue-900 border border-blue-300 rounded-xl bg-white focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-accent"
+                  className="w-full h-11 px-3 text-base font-bold text-info border border-info/30 rounded-xl bg-surface focus:outline-hidden focus:ring-2 focus:ring-accent/20 focus:border-accent"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[11px] font-bold text-ink-muted mb-1">
                   Nomor Referensi Transfer / Rekening Koran
                 </label>
                 <Input unstyled
@@ -616,7 +616,7 @@ export default function ProjectDisbursementView({
                   value={referenceNumber}
                   onChange={(e) => setReferenceNumber(e.target.value)}
                   placeholder="Contoh: SCB-94529 atau Ref Xendit"
-                  className="w-full h-10 px-3 text-xs border border-slate-300 rounded-xl bg-white focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-accent"
+                  className="w-full h-10 px-3 text-xs border border-line-strong rounded-xl bg-surface focus:outline-hidden focus:ring-2 focus:ring-accent/20 focus:border-accent"
                 />
               </div>
 
@@ -634,7 +634,7 @@ export default function ProjectDisbursementView({
               />
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                <label className="block text-[11px] font-bold text-ink-muted mb-1">
                   Catatan Rekonsiliasi (Opsional)
                 </label>
                 <textarea
@@ -642,7 +642,7 @@ export default function ProjectDisbursementView({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Keterangan tambahan untuk audit akuntansi..."
-                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-accent"
+                  className="w-full px-3 py-2 text-xs border border-line-strong rounded-xl bg-surface focus:outline-hidden focus:ring-2 focus:ring-accent/20 focus:border-accent"
                 />
               </div>
 
@@ -650,10 +650,10 @@ export default function ProjectDisbursementView({
               <div
                 className={`p-4 rounded-xl border transition ${
                   isMatch
-                    ? "bg-emerald-50/70 border-emerald-200"
+                    ? "bg-success-soft/70 border-success/30"
                     : selisih !== 0 && totalReceived > 0
-                      ? "bg-amber-50/70 border-amber-200"
-                      : "bg-slate-100 border-line"
+                      ? "bg-warning-soft/70 border-warning/30"
+                      : "bg-soft border-line"
                 }`}
               >
                 <div className="flex items-center justify-between text-xs mb-1.5">
@@ -675,7 +675,7 @@ export default function ProjectDisbursementView({
                       </span>
                       <HelpCircle className="w-3 h-3 text-ink-subtle" />
                     </span>
-                    <span className="font-bold text-rose-600 font-mono">
+                    <span className="font-bold text-danger font-mono">
                       -{formatIDR(totalSelectedPlatformFee + totalSelectedPph)}
                     </span>
                   </div>
@@ -688,12 +688,12 @@ export default function ProjectDisbursementView({
                 </div>
                 <div className="flex items-center justify-between text-xs mb-1.5">
                   <span className="text-ink-muted">Total Bank Masuk:</span>
-                  <span className="font-bold text-blue-900 font-mono">
+                  <span className="font-bold text-info font-mono">
                     {formatIDR(totalReceived)}
                   </span>
                 </div>
                 <div className="pt-2 border-t border-line/80 flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-700">
+                  <span className="text-xs font-bold text-ink-muted">
                     Status Selisih:
                   </span>
                   {totalReceived === 0 ? (
@@ -701,12 +701,12 @@ export default function ProjectDisbursementView({
                       Masukkan total bank
                     </span>
                   ) : isMatch ? (
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-success bg-success-soft px-2.5 py-0.5 rounded-full">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>Cocok (Balance Rp 0)</span>
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-warning bg-warning-soft px-2.5 py-0.5 rounded-full">
                       <AlertCircle className="w-3.5 h-3.5" />
                       <span>
                         Selisih: {formatIDR(Math.abs(selisih))} (
@@ -723,7 +723,7 @@ export default function ProjectDisbursementView({
                   !canExecute || submitting || selectedQueueRows.length === 0
                 }
                 onClick={handleSubmit}
-                className="w-full h-11 bg-accent-strong hover:bg-accent-strong-hover disabled:bg-slate-300 text-white font-bold rounded-xl shadow-xs transition flex items-center justify-center gap-2 text-sm cursor-pointer disabled:cursor-not-allowed"
+                className="w-full h-11 bg-accent-strong hover:bg-accent-strong-hover disabled:bg-soft text-white font-bold rounded-xl shadow-xs transition flex items-center justify-center gap-2 text-sm cursor-pointer disabled:cursor-not-allowed"
               >
                 {submitting ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -744,14 +744,14 @@ export default function ProjectDisbursementView({
                   <span className="text-xs font-bold uppercase tracking-wider text-ink">
                     Daftar PO Menunggu Pencairan
                   </span>
-                  <span className="text-xs font-semibold px-2 py-0.5 bg-slate-100 text-slate-700 rounded-full">
+                  <span className="text-xs font-semibold px-2 py-0.5 bg-soft text-ink-muted rounded-full">
                     {filteredQueue.length} PO
                   </span>
                 </div>
 
                 {/* Category & Invoice Sub-Filters */}
                 <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                  <div className="inline-flex rounded-lg bg-slate-100 p-0.5">
+                  <div className="inline-flex rounded-lg bg-soft p-0.5">
                     {(["ALL", "BARANG", "JASA"] as const).map((cat) => (
                       <Button variant="unstyled"
                         key={cat}
@@ -759,7 +759,7 @@ export default function ProjectDisbursementView({
                         onClick={() => setCategoryFilter(cat)}
                         className={`px-2 py-0.5 rounded-md font-semibold transition cursor-pointer ${
                           categoryFilter === cat
-                            ? "bg-slate-800 text-white shadow-xs"
+                            ? "bg-ink text-white shadow-xs"
                             : "text-ink-muted hover:text-ink"
                         }`}
                       >
@@ -772,13 +772,13 @@ export default function ProjectDisbursementView({
                     ))}
                   </div>
 
-                  <div className="inline-flex rounded-lg bg-slate-100 p-0.5">
+                  <div className="inline-flex rounded-lg bg-soft p-0.5">
                     <Button variant="unstyled"
                       type="button"
                       onClick={() => setInvoicePresenceFilter("ALL")}
                       className={`px-2 py-0.5 rounded-md font-semibold transition cursor-pointer ${
                         invoicePresenceFilter === "ALL"
-                          ? "bg-slate-800 text-white shadow-xs"
+                          ? "bg-ink text-white shadow-xs"
                           : "text-ink-muted hover:text-ink"
                       }`}
                     >
@@ -789,7 +789,7 @@ export default function ProjectDisbursementView({
                       onClick={() => setInvoicePresenceFilter("HAS_INVOICE")}
                       className={`px-2 py-0.5 rounded-md font-semibold transition cursor-pointer ${
                         invoicePresenceFilter === "HAS_INVOICE"
-                          ? "bg-emerald-600 text-white shadow-xs"
+                          ? "bg-success text-white shadow-xs"
                           : "text-ink-muted hover:text-ink"
                       }`}
                     >
@@ -800,7 +800,7 @@ export default function ProjectDisbursementView({
                       onClick={() => setInvoicePresenceFilter("NO_INVOICE")}
                       className={`px-2 py-0.5 rounded-md font-semibold transition cursor-pointer ${
                         invoicePresenceFilter === "NO_INVOICE"
-                          ? "bg-amber-600 text-white shadow-xs"
+                          ? "bg-warning text-white shadow-xs"
                           : "text-ink-muted hover:text-ink"
                       }`}
                     >
@@ -808,7 +808,7 @@ export default function ProjectDisbursementView({
                     </Button>
                   </div>
 
-                  <div className="inline-flex rounded-lg bg-slate-100 p-0.5 gap-0.5">
+                  <div className="inline-flex rounded-lg bg-soft p-0.5 gap-0.5">
                     <Button variant="unstyled"
                       type="button"
                       onClick={() =>
@@ -818,8 +818,8 @@ export default function ProjectDisbursementView({
                       }
                       className={`px-2 py-0.5 rounded-md font-semibold transition inline-flex items-center gap-1 cursor-pointer ${
                         agingFilter === "GTE_15"
-                          ? "bg-amber-600 text-white shadow-xs"
-                          : "text-amber-800 hover:bg-amber-100"
+                          ? "bg-warning text-white shadow-xs"
+                          : "text-warning hover:bg-warning-soft"
                       }`}
                     >
                       <Clock className="w-3 h-3" />
@@ -834,8 +834,8 @@ export default function ProjectDisbursementView({
                       }
                       className={`px-2 py-0.5 rounded-md font-semibold transition inline-flex items-center gap-1 cursor-pointer ${
                         agingFilter === "GT_30"
-                          ? "bg-rose-600 text-white shadow-xs"
-                          : "text-rose-800 hover:bg-rose-100"
+                          ? "bg-danger text-white shadow-xs"
+                          : "text-danger hover:bg-danger-soft"
                       }`}
                     >
                       <Clock className="w-3 h-3" />
@@ -853,13 +853,13 @@ export default function ProjectDisbursementView({
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Cari nomor invoice, PO, kode item, atau nama barang..."
-                    className="w-full h-9 pl-9 pr-3 text-xs border border-slate-300 rounded-xl bg-white focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-accent"
+                    className="w-full h-9 pl-9 pr-3 text-xs border border-line-strong rounded-xl bg-surface focus:outline-hidden focus:ring-2 focus:ring-accent/20 focus:border-accent"
                   />
                 </div>
                 <Button variant="unstyled"
                   type="button"
                   onClick={toggleSelectAll}
-                  className="px-3 h-9 text-xs font-semibold bg-white border border-slate-300 hover:bg-canvas text-slate-700 rounded-xl shrink-0 cursor-pointer"
+                  className="px-3 h-9 text-xs font-semibold bg-surface border border-line-strong hover:bg-canvas text-ink-muted rounded-xl shrink-0 cursor-pointer"
                 >
                   {filteredQueue.length > 0 &&
                   filteredQueue.every((g) => selectedPoIds.includes(g.po.id))
@@ -869,7 +869,7 @@ export default function ProjectDisbursementView({
               </div>
 
               {/* Scrollable PO Cards */}
-              <div className="border border-line rounded-xl overflow-hidden max-h-[540px] overflow-y-auto divide-y divide-slate-100">
+              <div className="border border-line rounded-xl overflow-hidden max-h-[540px] overflow-y-auto divide-y divide-line">
                 {filteredQueue.length === 0 ? (
                   <div className="p-8 text-center text-ink-subtle">
                     <p className="text-sm font-medium">
@@ -888,7 +888,7 @@ export default function ProjectDisbursementView({
                         className={`p-3.5 transition cursor-pointer select-none ${
                           isSelected
                             ? "bg-accent-soft/70 hover:bg-accent-soft"
-                            : "bg-white hover:bg-canvas"
+                            : "bg-surface hover:bg-canvas"
                         }`}
                       >
                         <div className="flex items-start gap-3">
@@ -896,11 +896,11 @@ export default function ProjectDisbursementView({
                             type="checkbox"
                             checked={isSelected}
                             onChange={() => {}}
-                            className="mt-1 w-4 h-4 text-accent-strong rounded border-slate-300 pointer-events-none"
+                            className="mt-1 w-4 h-4 text-accent-strong rounded border-line-strong pointer-events-none"
                           />
                           <div className="flex-1 min-w-0">
                             <div className="flex flex-wrap items-center gap-1.5 mb-1">
-                              <span className="text-[10px] px-1.5 py-0.5 rounded-md font-bold bg-blue-100 text-blue-800">
+                              <span className="text-[10px] px-1.5 py-0.5 rounded-md font-bold bg-info-soft text-info">
                                 {group.po.id}
                               </span>
                               <span className="font-bold text-xs text-ink font-mono">
@@ -908,7 +908,7 @@ export default function ProjectDisbursementView({
                               </span>
                               {group.hasInvoice && group.po.invoiceNumber ? (
                                 <>
-                                  <span className="text-[10px] px-2 py-0.5 rounded-md font-bold bg-emerald-100 text-emerald-800 inline-flex items-center gap-1 font-mono">
+                                  <span className="text-[10px] px-2 py-0.5 rounded-md font-bold bg-success-soft text-success inline-flex items-center gap-1 font-mono">
                                     <FileCheck2 className="w-3 h-3" />
                                     <span>Inv: {group.po.invoiceNumber}</span>
                                   </span>
@@ -929,8 +929,8 @@ export default function ProjectDisbursementView({
                                       <span
                                         className={`text-[10px] px-1.5 py-0.5 rounded-md font-bold inline-flex items-center gap-1 ${
                                           aging.level === "OVERDUE_30"
-                                            ? "bg-rose-100 text-rose-800 border border-rose-200"
-                                            : "bg-amber-100 text-amber-800 border border-amber-200"
+                                            ? "bg-danger-soft text-danger border border-danger/30"
+                                            : "bg-warning-soft text-warning border border-warning/30"
                                         }`}
                                       >
                                         <Clock className="w-2.5 h-2.5" />
@@ -940,15 +940,15 @@ export default function ProjectDisbursementView({
                                   })()}
                                 </>
                               ) : (
-                                <span className="text-[10px] px-1.5 py-0.5 rounded-md font-medium bg-slate-100 text-ink-muted">
+                                <span className="text-[10px] px-1.5 py-0.5 rounded-md font-medium bg-soft text-ink-muted">
                                   Belum Ada Invoice
                                 </span>
                               )}
                               <span
                                 className={`text-[10px] px-1.5 py-0.5 rounded-md font-bold uppercase ${
                                   group.po.orderCategory === "JASA"
-                                    ? "bg-purple-100 text-purple-800"
-                                    : "bg-blue-100 text-blue-800"
+                                    ? "bg-info-soft text-info"
+                                    : "bg-info-soft text-info"
                                 }`}
                               >
                                 {group.po.orderCategory}
@@ -961,13 +961,13 @@ export default function ProjectDisbursementView({
                             </div>
 
                             <div className="flex items-center justify-between gap-2 mt-1">
-                              <span className="text-xs text-slate-700 font-medium truncate">
+                              <span className="text-xs text-ink-muted font-medium truncate">
                                 {group.po.clientName}
                               </span>
                               <Button variant="unstyled"
                                 type="button"
                                 onClick={(e) => toggleExpandPo(group.po.id, e)}
-                                className="inline-flex items-center gap-1 text-[11px] font-semibold text-accent-strong hover:text-blue-800 hover:underline shrink-0 cursor-pointer"
+                                className="inline-flex items-center gap-1 text-[11px] font-semibold text-accent-strong hover:text-info hover:underline shrink-0 cursor-pointer"
                               >
                                 <span>{group.items.length} item</span>
                                 {isExpanded ? (
@@ -983,7 +983,7 @@ export default function ProjectDisbursementView({
                                 {group.items.map((it) => (
                                   <div
                                     key={it.code}
-                                    className="flex items-center justify-between text-[11px] text-slate-700 py-0.5"
+                                    className="flex items-center justify-between text-[11px] text-ink-muted py-0.5"
                                   >
                                     <div className="flex items-center gap-1.5 truncate">
                                       <span className="font-mono font-bold text-accent-strong">
@@ -1012,7 +1012,7 @@ export default function ProjectDisbursementView({
                             </span>
                             {(group.breakdown.platformFee > 0 ||
                               group.breakdown.pphAmount > 0) && (
-                              <span className="text-[10px] text-rose-500 block font-mono">
+                              <span className="text-[10px] text-danger block font-mono">
                                 Pot: -
                                 {formatIDR(
                                   group.breakdown.platformFee +
@@ -1031,7 +1031,7 @@ export default function ProjectDisbursementView({
           </div>
         ) : (
           /* HISTORY TAB */
-          <div className="border border-line rounded-xl overflow-hidden divide-y divide-slate-100">
+          <div className="border border-line rounded-xl overflow-hidden divide-y divide-line">
             {data.disbursements.length === 0 ? (
               <div className="p-8 text-center text-ink-subtle">
                 <p className="text-sm font-medium">
@@ -1046,14 +1046,14 @@ export default function ProjectDisbursementView({
                 >
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-extrabold text-xs text-blue-900 font-mono">
+                      <span className="font-extrabold text-xs text-info font-mono">
                         {d.id}
                       </span>
                       <span className="text-[11px] text-ink-muted font-medium">
                         {d.date} · {d.bankAccountName || d.bankAccount}
                       </span>
                       {d.referenceNumber && (
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-medium">
+                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-soft text-ink-muted font-medium">
                           Ref: {d.referenceNumber}
                         </span>
                       )}
@@ -1077,7 +1077,7 @@ export default function ProjectDisbursementView({
                       <span className="text-[10px] uppercase font-bold text-ink-subtle block">
                         Total Diterima
                       </span>
-                      <span className="text-sm font-black text-emerald-700 font-mono">
+                      <span className="text-sm font-black text-success font-mono">
                         {formatIDR(d.totalReceived)}
                       </span>
                     </div>
@@ -1085,7 +1085,7 @@ export default function ProjectDisbursementView({
                       <Button variant="unstyled"
                         type="button"
                         onClick={() => setViewDetailRecord(d)}
-                        className="p-2 text-accent-strong bg-accent-soft hover:bg-blue-100 rounded-lg transition cursor-pointer"
+                        className="p-2 text-accent-strong bg-accent-soft hover:bg-info-soft rounded-lg transition cursor-pointer"
                         title="Lihat 6-Poin Rincian Detail Pencairan"
                         aria-label="Lihat Rincian Detail Pencairan"
                       >
@@ -1113,7 +1113,7 @@ export default function ProjectDisbursementView({
                             setDeleteModalError(null);
                             setDeleteRecord(d);
                           }}
-                          className="p-2 text-ink-subtle hover:text-rose-600 hover:bg-rose-50 rounded-lg transition cursor-pointer"
+                          className="p-2 text-ink-subtle hover:text-danger hover:bg-danger-soft rounded-lg transition cursor-pointer"
                           title="Batalkan Pencairan"
                           aria-label="Batalkan Pencairan"
                         >
@@ -1133,42 +1133,42 @@ export default function ProjectDisbursementView({
       {activeTab === "NEW" && selectedQueueRows.length > 0 && (
         <>
           {showFloatingList && (
-            <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-40 bg-slate-900/95 backdrop-blur-md text-white rounded-2xl shadow-2xl border border-slate-700 w-[95vw] max-w-lg p-3.5 max-h-72 overflow-hidden flex flex-col">
-              <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-800 text-xs">
+            <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-40 bg-ink/95 backdrop-blur-md text-white rounded-2xl shadow-2xl border border-ink w-[95vw] max-w-lg p-3.5 max-h-72 overflow-hidden flex flex-col">
+              <div className="flex items-center justify-between pb-2 mb-2 border-b border-ink text-xs">
                 <div className="flex items-center gap-2">
-                  <span className="font-extrabold text-blue-400">
+                  <span className="font-extrabold text-info">
                     Daftar PO Terpilih
                   </span>
-                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-bold">
+                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-ink text-ink-subtle font-bold">
                     {selectedQueueRows.length} PO
                   </span>
                 </div>
                 <Button variant="unstyled"
                   type="button"
                   onClick={() => setShowFloatingList(false)}
-                  className="text-ink-subtle hover:text-white text-xs font-semibold px-2 py-0.5 rounded-md hover:bg-slate-800 cursor-pointer"
+                  className="text-ink-subtle hover:text-white text-xs font-semibold px-2 py-0.5 rounded-md hover:bg-ink cursor-pointer"
                 >
                   Tutup
                 </Button>
               </div>
-              <div className="overflow-y-auto divide-y divide-slate-800/60 pr-1 space-y-1">
+              <div className="overflow-y-auto divide-y divide-ink/60 pr-1 space-y-1">
                 {selectedQueueRows.map((g) => (
                   <div
                     key={g.po.id}
-                    className="py-1.5 px-2 rounded-lg hover:bg-slate-800/80 flex items-center justify-between gap-3 text-xs"
+                    className="py-1.5 px-2 rounded-lg hover:bg-ink/80 flex items-center justify-between gap-3 text-xs"
                   >
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className="font-mono font-black text-blue-400 shrink-0">
+                      <span className="font-mono font-black text-info shrink-0">
                         {g.po.poNumber}
                       </span>
-                      <span className="text-slate-200 truncate font-medium">
+                      <span className="text-on-accent truncate font-medium">
                         {g.po.clientName} ({formatIDR(g.breakdown.netCair)})
                       </span>
                     </div>
                     <Button variant="unstyled"
                       type="button"
                       onClick={() => toggleSelectPo(g.po.id)}
-                      className="text-ink-subtle hover:text-rose-400 p-1 rounded-md hover:bg-slate-700 transition shrink-0 cursor-pointer"
+                      className="text-ink-subtle hover:text-danger p-1 rounded-md hover:bg-ink transition shrink-0 cursor-pointer"
                       title="Hapus dari pilihan"
                     >
                       <X className="w-3.5 h-3.5" />
@@ -1179,21 +1179,21 @@ export default function ProjectDisbursementView({
             </div>
           )}
 
-          <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 bg-slate-900 text-white px-4 py-2.5 rounded-2xl shadow-2xl flex flex-wrap sm:flex-nowrap items-center gap-3 max-w-[95vw] border border-slate-700">
-            <div className="flex items-center gap-2 pr-3 border-r border-slate-700">
-              <span className="w-6 h-6 rounded-full bg-blue-500 text-white font-black text-xs flex items-center justify-center">
+          <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 bg-ink text-white px-4 py-2.5 rounded-2xl shadow-2xl flex flex-wrap sm:flex-nowrap items-center gap-3 max-w-[95vw] border border-ink">
+            <div className="flex items-center gap-2 pr-3 border-r border-ink">
+              <span className="w-6 h-6 rounded-full bg-info text-white font-black text-xs flex items-center justify-center">
                 {selectedQueueRows.length}
               </span>
-              <span className="text-xs font-semibold text-slate-200 whitespace-nowrap">
+              <span className="text-xs font-semibold text-on-accent whitespace-nowrap">
                 PO Dipilih ·{" "}
-                <strong className="font-mono text-emerald-400">
+                <strong className="font-mono text-success">
                   {formatIDR(totalSelectedNetCair)}
                 </strong>
               </span>
               <Button variant="unstyled"
                 type="button"
                 onClick={() => setShowFloatingList((v) => !v)}
-                className="ml-1 px-2 py-1 text-[11px] font-bold rounded-lg bg-slate-800 hover:bg-slate-700 text-blue-300 hover:text-white inline-flex items-center gap-1 transition cursor-pointer"
+                className="ml-1 px-2 py-1 text-[11px] font-bold rounded-lg bg-ink hover:bg-ink text-on-accent hover:text-white inline-flex items-center gap-1 transition cursor-pointer"
               >
                 <span>{showFloatingList ? "Tutup" : "Lihat"}</span>
                 {showFloatingList ? (
@@ -1208,7 +1208,7 @@ export default function ProjectDisbursementView({
               type="button"
               disabled={!canExecute || submitting}
               onClick={handleSubmit}
-              className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-600 text-white rounded-xl text-xs font-bold transition inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-1.5 bg-success hover:bg-success disabled:bg-ink text-white rounded-xl text-xs font-bold transition inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Banknote className="w-3.5 h-3.5" />
               <span>Cairkan Sekarang</span>
@@ -1247,7 +1247,7 @@ export default function ProjectDisbursementView({
               <Button variant="unstyled"
                 type="button"
                 onClick={() => setViewDetailRecord(null)}
-                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-ink text-xs font-bold transition cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-soft hover:bg-soft text-ink text-xs font-bold transition cursor-pointer"
               >
                 Tutup
               </Button>
@@ -1266,11 +1266,11 @@ export default function ProjectDisbursementView({
                 </span>
               </div>
 
-              <div className="bg-rose-50 border border-rose-200 rounded-xl p-3">
-                <span className="text-[10px] font-bold text-rose-700 uppercase block">
+              <div className="bg-danger-soft border border-danger/30 rounded-xl p-3">
+                <span className="text-[10px] font-bold text-danger uppercase block">
                   3. Fee {data.companyProfile.platformFeeLabel}
                 </span>
-                <span className="text-sm font-mono font-extrabold text-rose-700 block mt-0.5">
+                <span className="text-sm font-mono font-extrabold text-danger block mt-0.5">
                   -{formatIDR(viewDetailRecord.drilldown.totalPlatformFee)}
                 </span>
               </div>
@@ -1279,21 +1279,21 @@ export default function ProjectDisbursementView({
                 <span className="text-[10px] font-bold text-accent-strong uppercase block">
                   4. Titipan PPN 12%
                 </span>
-                <span className="text-sm font-mono font-extrabold text-blue-800 block mt-0.5">
+                <span className="text-sm font-mono font-extrabold text-info block mt-0.5">
                   {formatIDR(viewDetailRecord.drilldown.totalPpn)}
                 </span>
                 {viewDetailRecord.drilldown.totalPph > 0 && (
-                  <span className="text-[10px] font-mono text-rose-600 block mt-0.5">
+                  <span className="text-[10px] font-mono text-danger block mt-0.5">
                     PPh: -{formatIDR(viewDetailRecord.drilldown.totalPph)}
                   </span>
                 )}
               </div>
 
-              <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
-                <span className="text-[10px] font-bold text-emerald-800 uppercase block">
+              <div className="bg-success-soft border border-success/30 rounded-xl p-3">
+                <span className="text-[10px] font-bold text-success uppercase block">
                   5. Transfer Bersih Bank
                 </span>
-                <span className="text-sm font-mono font-extrabold text-emerald-700 block mt-0.5">
+                <span className="text-sm font-mono font-extrabold text-success block mt-0.5">
                   {formatIDR(viewDetailRecord.drilldown.totalNetReceived)}
                 </span>
               </div>
@@ -1327,7 +1327,7 @@ export default function ProjectDisbursementView({
             </div>
 
             {viewDetailRecord.notes && (
-              <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs">
+              <div className="p-2.5 rounded-lg bg-warning-soft border border-warning/30 text-warning text-xs">
                 <strong>Catatan:</strong> {viewDetailRecord.notes}
               </div>
             )}
@@ -1349,7 +1349,7 @@ export default function ProjectDisbursementView({
                       <th className="py-2.5 px-3 text-right">Alokasi Bersih</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 font-medium text-slate-700">
+                  <tbody className="divide-y divide-line font-medium text-ink-muted">
                     {viewDetailRecord.paidProjects.map((p, idx) => (
                       <tr key={idx} className="hover:bg-canvas">
                         <td className="py-2 px-3">
@@ -1376,7 +1376,7 @@ export default function ProjectDisbursementView({
                         <td className="py-2 px-3 text-right font-mono font-semibold">
                           {formatIDR(p.billedAmount)}
                         </td>
-                        <td className="py-2 px-3 text-right font-mono font-bold text-emerald-700">
+                        <td className="py-2 px-3 text-right font-mono font-bold text-success">
                           {formatIDR(p.paidAmount)}
                         </td>
                       </tr>

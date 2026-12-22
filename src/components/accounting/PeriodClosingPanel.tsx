@@ -214,17 +214,17 @@ export default function PeriodClosingPanel({
   return (
     <div className="space-y-5">
       {/* Banner */}
-      <div className="p-5 rounded-2xl bg-slate-900 text-white shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="p-5 rounded-2xl bg-ink text-white shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="p-2 rounded-xl bg-white/10 text-emerald-400">
+            <span className="p-2 rounded-xl bg-surface/10 text-success">
               <Archive className="w-5 h-5" />
             </span>
             <h2 className="text-base font-extrabold">
               Tutup Buku Periode &amp; Arsip Historis
             </h2>
           </div>
-          <p className="text-xs text-slate-300 max-w-2xl leading-relaxed">
+          <p className="text-xs text-ink-subtle max-w-2xl leading-relaxed">
             Mengunci mutasi jurnal pada periode yang ditutup (CLOSED),
             membekukan snapshot Neraca &amp; Laba Rugi, serta memindahkan Laba
             Bersih ke Akun 3300 Laba Ditahan.
@@ -241,7 +241,7 @@ export default function PeriodClosingPanel({
                 setModalError(null);
                 setShowCloseModal(true);
               }}
-              className="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-2.5 rounded-xl bg-success hover:bg-success text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Lock className="w-4 h-4" />
               <span>Lakukan Tutup Buku</span>
@@ -255,8 +255,8 @@ export default function PeriodClosingPanel({
           role="alert"
           className={`p-3.5 rounded-xl border text-xs font-semibold flex items-center gap-2 ${
             banner.type === "success"
-              ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-              : "bg-rose-50 border-rose-200 text-rose-800"
+              ? "bg-success-soft border-success/30 text-success"
+              : "bg-danger-soft border-danger/30 text-danger"
           }`}
         >
           {banner.type === "success" ? (
@@ -270,7 +270,7 @@ export default function PeriodClosingPanel({
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="p-4 rounded-xl bg-white border border-line">
+        <div className="p-4 rounded-xl bg-surface border border-line">
           <div className="text-[10px] font-bold uppercase text-ink-subtle">
             Total Arsip Tutup Buku
           </div>
@@ -278,27 +278,27 @@ export default function PeriodClosingPanel({
             {periods.length} Periode
           </div>
         </div>
-        <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
-          <div className="text-[10px] font-bold uppercase text-emerald-700">
+        <div className="p-4 rounded-xl bg-success-soft/70 border border-success/30">
+          <div className="text-[10px] font-bold uppercase text-success">
             Periode Terkunci (CLOSED)
           </div>
-          <div className="text-xl font-extrabold text-emerald-900 mt-1">
+          <div className="text-xl font-extrabold text-success mt-1">
             {closedCount} Periode
           </div>
         </div>
-        <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
-          <div className="text-[10px] font-bold uppercase text-amber-700">
+        <div className="p-4 rounded-xl bg-warning-soft/70 border border-warning/30">
+          <div className="text-[10px] font-bold uppercase text-warning">
             Dibuka Kembali (REOPENED)
           </div>
-          <div className="text-xl font-extrabold text-amber-900 mt-1">
+          <div className="text-xl font-extrabold text-warning mt-1">
             {periods.length - closedCount} Periode
           </div>
         </div>
       </div>
 
       {/* Table */}
-      <div className="bg-white border border-line rounded-2xl shadow-xs overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+      <div className="bg-surface border border-line rounded-2xl shadow-xs overflow-hidden">
+        <div className="px-5 py-4 border-b border-line flex items-center justify-between">
           <div>
             <h3 className="font-bold text-sm text-ink">
               Riwayat Penutupan Buku
@@ -316,13 +316,13 @@ export default function PeriodClosingPanel({
           </div>
         ) : periods.length === 0 ? (
           <div className="py-12 text-center text-xs text-ink-subtle space-y-2">
-            <Archive className="w-8 h-8 text-slate-300 mx-auto" />
+            <Archive className="w-8 h-8 text-ink-subtle mx-auto" />
             <p>Belum ada arsip tutup buku periode.</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left">
-              <thead className="bg-slate-100 text-slate-700 font-bold uppercase text-[10px] border-b border-line">
+              <thead className="bg-soft text-ink-muted font-bold uppercase text-[10px] border-b border-line">
                 <tr>
                   <th className="py-3 px-4">Periode</th>
                   <th className="py-3 px-3">Tanggal Tutup</th>
@@ -335,7 +335,7 @@ export default function PeriodClosingPanel({
                   <th className="py-3 px-4 text-center">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-line">
                 {periods.map((c) => (
                   <tr key={c.id} className="hover:bg-canvas">
                     <td className="py-3 px-4">
@@ -343,8 +343,8 @@ export default function PeriodClosingPanel({
                         <span
                           className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${
                             c.periodType === "YEARLY"
-                              ? "bg-blue-100 text-blue-800"
-                              : "bg-purple-100 text-purple-800"
+                              ? "bg-info-soft text-info"
+                              : "bg-info-soft text-info"
                           }`}
                         >
                           {c.periodType === "YEARLY" ? "TAHUNAN" : "BULANAN"}
@@ -360,13 +360,13 @@ export default function PeriodClosingPanel({
                     <td className="py-3 px-3 font-mono text-ink-muted whitespace-nowrap">
                       {c.closedAt.slice(0, 10)}
                     </td>
-                    <td className="py-3 px-3 font-semibold text-slate-700 whitespace-nowrap">
+                    <td className="py-3 px-3 font-semibold text-ink-muted whitespace-nowrap">
                       {c.closedByName || c.closedBy}
                     </td>
                     <td className="py-3 px-3 text-right font-mono font-semibold text-ink whitespace-nowrap">
                       {formatIDR(c.totalRevenue)}
                     </td>
-                    <td className="py-3 px-3 text-right font-mono font-extrabold text-emerald-700 whitespace-nowrap">
+                    <td className="py-3 px-3 text-right font-mono font-extrabold text-success whitespace-nowrap">
                       {formatIDR(c.netProfit)}
                     </td>
                     <td className="py-3 px-3 text-right font-mono font-bold text-ink whitespace-nowrap">
@@ -377,12 +377,12 @@ export default function PeriodClosingPanel({
                     </td>
                     <td className="py-3 px-3 text-center whitespace-nowrap">
                       {c.status === "CLOSED" ? (
-                        <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px] inline-flex items-center gap-1">
+                        <span className="px-2.5 py-1 rounded-full bg-success-soft text-success font-bold text-[10px] inline-flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3" />
                           <span>CLOSED</span>
                         </span>
                       ) : (
-                        <span className="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-[10px] inline-flex items-center gap-1">
+                        <span className="px-2.5 py-1 rounded-full bg-warning-soft text-warning font-bold text-[10px] inline-flex items-center gap-1">
                           <RotateCcw className="w-3 h-3" />
                           <span>REOPENED</span>
                         </span>
@@ -396,7 +396,7 @@ export default function PeriodClosingPanel({
                             setSnapshotSearch("");
                             setSelectedSnapshot(c);
                           }}
-                          className="p-1.5 rounded-lg bg-accent-soft text-accent-strong hover:bg-blue-100 cursor-pointer"
+                          className="p-1.5 rounded-lg bg-accent-soft text-accent-strong hover:bg-info-soft cursor-pointer"
                           title="Lihat Snapshot Saldo"
                           aria-label="Lihat Snapshot Saldo"
                         >
@@ -405,7 +405,7 @@ export default function PeriodClosingPanel({
                         <Button variant="unstyled"
                           type="button"
                           onClick={() => handleExportSnapshot(c)}
-                          className="p-1.5 rounded-lg bg-slate-100 text-ink-muted hover:bg-slate-200 cursor-pointer"
+                          className="p-1.5 rounded-lg bg-soft text-ink-muted hover:bg-soft cursor-pointer"
                           title="Unduh CSV Snapshot"
                           aria-label="Unduh CSV Snapshot"
                         >
@@ -415,7 +415,7 @@ export default function PeriodClosingPanel({
                           <Button variant="unstyled"
                             type="button"
                             onClick={() => setReopenTarget(c)}
-                            className="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 cursor-pointer"
+                            className="p-1.5 rounded-lg bg-danger-soft text-danger hover:bg-danger-soft cursor-pointer"
                             title="Buka Kembali Periode"
                             aria-label="Buka Kembali Periode"
                           >
@@ -444,7 +444,7 @@ export default function PeriodClosingPanel({
             {modalError && (
               <div
                 role="alert"
-                className="p-3 rounded-xl border bg-rose-50 border-rose-200 text-rose-800 font-semibold flex items-center gap-2"
+                className="p-3 rounded-xl border bg-danger-soft border-danger/30 text-danger font-semibold flex items-center gap-2"
               >
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{modalError}</span>
@@ -452,7 +452,7 @@ export default function PeriodClosingPanel({
             )}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block font-bold text-slate-700 mb-1">
+                <label className="block font-bold text-ink-muted mb-1">
                   Jenis Tutup Buku
                 </label>
                 <select
@@ -462,14 +462,14 @@ export default function PeriodClosingPanel({
                     setPeriodType(nextType);
                     setTransferRetained(nextType === "YEARLY");
                   }}
-                  className="w-full h-10 px-3 border border-slate-300 rounded-xl bg-white font-bold"
+                  className="w-full h-10 px-3 border border-line-strong rounded-xl bg-surface font-bold"
                 >
                   <option value="YEARLY">Tahunan (YEARLY)</option>
                   <option value="MONTHLY">Bulanan (MONTHLY)</option>
                 </select>
               </div>
               <div>
-                <label className="block font-bold text-slate-700 mb-1">
+                <label className="block font-bold text-ink-muted mb-1">
                   Tahun Buku
                 </label>
                 <Input unstyled
@@ -479,20 +479,20 @@ export default function PeriodClosingPanel({
                   max={2100}
                   value={periodYear}
                   onChange={(e) => setPeriodYear(Number(e.target.value))}
-                  className="w-full h-10 px-3 border border-slate-300 rounded-xl bg-white font-mono font-bold"
+                  className="w-full h-10 px-3 border border-line-strong rounded-xl bg-surface font-mono font-bold"
                 />
               </div>
             </div>
 
             {periodType === "MONTHLY" && (
               <div>
-                <label className="block font-bold text-slate-700 mb-1">
+                <label className="block font-bold text-ink-muted mb-1">
                   Bulan Periode
                 </label>
                 <select
                   value={periodMonth}
                   onChange={(e) => setPeriodMonth(Number(e.target.value))}
-                  className="w-full h-10 px-3 border border-slate-300 rounded-xl bg-white font-semibold"
+                  className="w-full h-10 px-3 border border-line-strong rounded-xl bg-surface font-semibold"
                 >
                   {MONTH_OPTIONS.map((m) => (
                     <option key={m.value} value={m.value}>
@@ -503,19 +503,19 @@ export default function PeriodClosingPanel({
               </div>
             )}
 
-            <div className="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+            <div className="p-3.5 rounded-xl bg-success-soft/70 border border-success/30">
               <label className="flex items-start gap-2.5 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={transferRetained}
                   onChange={(e) => setTransferRetained(e.target.checked)}
-                  className="mt-0.5 rounded border-slate-300 cursor-pointer"
+                  className="mt-0.5 rounded border-line-strong cursor-pointer"
                 />
                 <div>
-                  <span className="font-bold text-emerald-950 block">
+                  <span className="font-bold text-success block">
                     Pindahkan Laba Bersih ke Akun 3300 (Laba Ditahan)
                   </span>
-                  <span className="text-[11px] text-emerald-800 block mt-0.5">
+                  <span className="text-[11px] text-success block mt-0.5">
                     Memposting jurnal penutup otomatis antara akun 3400 (Laba
                     Berjalan) dan 3300 (Laba Ditahan).
                   </span>
@@ -524,7 +524,7 @@ export default function PeriodClosingPanel({
             </div>
 
             <div>
-              <label className="block font-bold text-slate-700 mb-1">
+              <label className="block font-bold text-ink-muted mb-1">
                 Catatan Penutupan Buku (Opsional)
               </label>
               <textarea
@@ -532,22 +532,22 @@ export default function PeriodClosingPanel({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Contoh: Tutup buku bulanan setelah rekonsiliasi bank"
-                className="w-full p-3 border border-slate-300 rounded-xl bg-white"
+                className="w-full p-3 border border-line-strong rounded-xl bg-surface"
               />
             </div>
 
-            <div className="pt-2 flex justify-end gap-2 border-t border-slate-100">
+            <div className="pt-2 flex justify-end gap-2 border-t border-line">
               <Button variant="unstyled"
                 type="button"
                 onClick={() => setShowCloseModal(false)}
-                className="px-4 py-2 rounded-xl border border-slate-300 text-ink-muted font-bold hover:bg-canvas cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-line-strong text-ink-muted font-bold hover:bg-canvas cursor-pointer"
               >
                 Batal
               </Button>
               <Button variant="unstyled"
                 type="submit"
                 disabled={closingSubmitting}
-                className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                className="px-5 py-2 rounded-xl bg-success hover:bg-success text-white font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 {closingSubmitting ? (
                   <>
@@ -600,11 +600,11 @@ export default function PeriodClosingPanel({
                   {formatIDR(selectedSnapshot.totalOpex)}
                 </div>
               </div>
-              <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
-                <div className="text-[10px] text-emerald-700 uppercase font-bold">
+              <div className="p-2.5 rounded-xl bg-success-soft border border-success/30">
+                <div className="text-[10px] text-success uppercase font-bold">
                   Laba Bersih
                 </div>
-                <div className="font-mono font-extrabold text-emerald-800 mt-1">
+                <div className="font-mono font-extrabold text-success mt-1">
                   {formatIDR(selectedSnapshot.netProfit)}
                 </div>
               </div>
@@ -612,7 +612,7 @@ export default function PeriodClosingPanel({
                 <div className="text-[10px] text-accent-strong uppercase font-bold">
                   Total Aset
                 </div>
-                <div className="font-mono font-bold text-blue-800 mt-1">
+                <div className="font-mono font-bold text-info mt-1">
                   {formatIDR(selectedSnapshot.totalAssets)}
                 </div>
               </div>
@@ -620,7 +620,7 @@ export default function PeriodClosingPanel({
                 <div className="text-[10px] text-accent-strong uppercase font-bold">
                   Total Ekuitas
                 </div>
-                <div className="font-mono font-bold text-indigo-800 mt-1">
+                <div className="font-mono font-bold text-info mt-1">
                   {formatIDR(selectedSnapshot.totalEquity)}
                 </div>
               </div>
@@ -641,14 +641,14 @@ export default function PeriodClosingPanel({
                   value={snapshotSearch}
                   onChange={(e) => setSnapshotSearch(e.target.value)}
                   placeholder="Cari kode/nama akun..."
-                  className="pl-8 pr-3 py-1 text-xs border border-slate-300 rounded-lg w-52"
+                  className="pl-8 pr-3 py-1 text-xs border border-line-strong rounded-lg w-52"
                 />
               </div>
             </div>
 
             <div className="max-h-80 overflow-y-auto border border-line rounded-xl">
               <table className="w-full text-xs text-left">
-                <thead className="bg-slate-100 text-slate-700 font-bold text-[10px] uppercase sticky top-0 border-b border-line">
+                <thead className="bg-soft text-ink-muted font-bold text-[10px] uppercase sticky top-0 border-b border-line">
                   <tr>
                     <th className="py-2 px-3">Kode</th>
                     <th className="py-2 px-3">Nama Akun</th>
@@ -656,7 +656,7 @@ export default function PeriodClosingPanel({
                     <th className="py-2 px-3 text-right">Saldo Beku</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-line">
                   {selectedSnapshot.accountSnapshots
                     .filter((a) => {
                       if (!snapshotSearch.trim()) return true;

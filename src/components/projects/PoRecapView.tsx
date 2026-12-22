@@ -60,7 +60,7 @@ const ITEM_STAGE_OPTIONS: ReadonlyArray<{
   {
     stage: "PO_BARU",
     label: "Belum",
-    activeClass: "bg-slate-800 text-white shadow-2xs",
+    activeClass: "bg-ink text-white shadow-2xs",
   },
   {
     stage: "SUDAH_DIBELI",
@@ -70,22 +70,22 @@ const ITEM_STAGE_OPTIONS: ReadonlyArray<{
   {
     stage: "KIRIM_PLANT",
     label: "Kirim",
-    activeClass: "bg-emerald-600 text-white shadow-2xs",
+    activeClass: "bg-success text-white shadow-2xs",
   },
   {
     stage: "DIBATALKAN",
     label: "Batal",
-    activeClass: "bg-rose-600 text-white shadow-2xs",
+    activeClass: "bg-danger text-white shadow-2xs",
   },
 ];
 
 const PO_BADGE_CLASSES: Record<PoAggregateStatusKey, string> = {
-  PO_BARU: "bg-slate-100 text-slate-700 border border-line",
-  SEBAGIAN_BELI: "bg-amber-100 text-amber-800 border border-amber-200",
-  SIAP_INVOICE: "bg-cyan-100 text-cyan-800 border border-cyan-200",
-  SUDAH_INVOICE: "bg-indigo-100 text-indigo-800 border border-accent/30",
-  SELESAI: "bg-emerald-100 text-emerald-800 border border-emerald-200",
-  DIBATALKAN: "bg-rose-100 text-rose-800 border border-rose-200",
+  PO_BARU: "bg-soft text-ink-muted border border-line",
+  SEBAGIAN_BELI: "bg-warning-soft text-warning border border-warning/30",
+  SIAP_INVOICE: "bg-info-soft text-info border border-info/30",
+  SUDAH_INVOICE: "bg-info-soft text-info border border-accent/30",
+  SELESAI: "bg-success-soft text-success border border-success/30",
+  DIBATALKAN: "bg-danger-soft text-danger border border-danger/30",
 };
 
 /**
@@ -400,17 +400,17 @@ export default function PoRecapView({
   ];
 
   return (
-    <div className="bg-white border border-line rounded-2xl shadow-xs overflow-hidden">
+    <div className="bg-surface border border-line rounded-2xl shadow-xs overflow-hidden">
       {inlineError && (
-        <div className="mx-4 mt-3 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center justify-between gap-2">
+        <div className="mx-4 mt-3 p-3 rounded-xl bg-danger-soft border border-danger/30 text-danger text-xs flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+            <AlertCircle className="w-4 h-4 text-danger shrink-0" />
             <span>{inlineError}</span>
           </div>
           <Button variant="unstyled"
             type="button"
             onClick={() => setInlineError(null)}
-            className="p-1 rounded hover:bg-rose-100 cursor-pointer"
+            className="p-1 rounded hover:bg-danger-soft cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
           </Button>
@@ -430,11 +430,11 @@ export default function PoRecapView({
               className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition inline-flex items-center gap-1.5 cursor-pointer ${
                 isActive
                   ? isAlertPill
-                    ? "bg-amber-600 text-white border-amber-600"
-                    : "bg-slate-900 text-white border-slate-900"
+                    ? "bg-warning text-white border-warning"
+                    : "bg-ink text-white border-ink"
                   : isAlertPill && (pill.count ?? 0) > 0
-                    ? "bg-amber-50 text-amber-800 border-amber-300 hover:bg-amber-100"
-                    : "bg-white text-slate-700 border-line hover:bg-slate-100"
+                    ? "bg-warning-soft text-warning border-warning/30 hover:bg-warning-soft"
+                    : "bg-surface text-ink-muted border-line hover:bg-soft"
               }`}
             >
               {isAlertPill && <AlertTriangle className="w-3.5 h-3.5" />}
@@ -442,10 +442,10 @@ export default function PoRecapView({
               <span
                 className={`px-1.5 py-0.2 rounded-full text-[10px] font-extrabold ${
                   isActive
-                    ? "bg-white/20 text-white"
+                    ? "bg-surface/20 text-white"
                     : isAlertPill && (pill.count ?? 0) > 0
-                      ? "bg-amber-200/80 text-amber-900"
-                      : "bg-slate-100 text-slate-700"
+                      ? "bg-warning-soft/80 text-warning"
+                      : "bg-soft text-ink-muted"
                 }`}
               >
                 {pill.count ?? 0}
@@ -456,7 +456,7 @@ export default function PoRecapView({
       </div>
 
       {/* Mobile View */}
-      <div className="xl:hidden divide-y divide-slate-100">
+      <div className="xl:hidden divide-y divide-line">
         {paginatedRows.length === 0 ? (
           <div className="py-10 text-center text-ink-subtle text-xs">
             Tidak ada Purchase Order yang sesuai filter.
@@ -469,7 +469,7 @@ export default function PoRecapView({
               <div
                 key={po.id}
                 onClick={() => onOpenPoDetail(row)}
-                className="p-4 bg-white hover:bg-canvas transition cursor-pointer space-y-2"
+                className="p-4 bg-surface hover:bg-canvas transition cursor-pointer space-y-2"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
@@ -477,7 +477,7 @@ export default function PoRecapView({
                       <span className="font-mono font-bold text-xs text-accent-strong bg-accent-soft px-1.5 py-0.5 rounded border border-accent/30">
                         {po.id}
                       </span>
-                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700">
+                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-soft text-ink-muted">
                         {po.orderCategory}
                       </span>
                       <span className="text-[10px] text-ink-muted">
@@ -504,8 +504,8 @@ export default function PoRecapView({
                         <span
                           className={`px-2 py-0.5 rounded-full text-[10px] font-bold inline-flex items-center gap-1 ${
                             alert.due.level === "OVERDUE"
-                              ? "bg-rose-100 text-rose-800 border border-rose-200"
-                              : "bg-amber-100 text-amber-800 border border-amber-200"
+                              ? "bg-danger-soft text-danger border border-danger/30"
+                              : "bg-warning-soft text-warning border border-warning/30"
                           }`}
                         >
                           <Clock className="w-2.5 h-2.5" />
@@ -518,8 +518,8 @@ export default function PoRecapView({
                         <span
                           className={`px-2 py-0.5 rounded-full text-[10px] font-bold inline-flex items-center gap-1 ${
                             alert.aging.level === "OVERDUE_30"
-                              ? "bg-rose-100 text-rose-800 border border-rose-200"
-                              : "bg-amber-100 text-amber-800 border border-amber-200"
+                              ? "bg-danger-soft text-danger border border-danger/30"
+                              : "bg-warning-soft text-warning border border-warning/30"
                           }`}
                         >
                           <AlertTriangle className="w-2.5 h-2.5" />
@@ -528,7 +528,7 @@ export default function PoRecapView({
                       )}
                   </div>
                 </div>
-                <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 text-xs font-mono">
+                <div className="grid grid-cols-2 gap-2 pt-2 border-t border-line text-xs font-mono">
                   <div>
                     <span className="text-[10px] text-ink-subtle font-sans block">
                       Nilai Barang (Non-PPN)
@@ -544,8 +544,8 @@ export default function PoRecapView({
                     <span
                       className={`font-bold ${
                         aggregate.netMargin >= 0
-                          ? "text-emerald-700"
-                          : "text-rose-700"
+                          ? "text-success"
+                          : "text-danger"
                       }`}
                     >
                       {formatIDR(aggregate.netMargin)}
@@ -566,7 +566,7 @@ export default function PoRecapView({
               <th className="py-3 px-3 w-10 text-center" />
               <th
                 onClick={() => toggleSort("code")}
-                className="py-3 px-3 cursor-pointer hover:bg-slate-100"
+                className="py-3 px-3 cursor-pointer hover:bg-soft"
               >
                 <span className="inline-flex items-center gap-1">
                   <span>Kode &amp; PO Klien</span>
@@ -583,7 +583,7 @@ export default function PoRecapView({
               </th>
               <th
                 onClick={() => toggleSort("client")}
-                className="py-3 px-3 cursor-pointer hover:bg-slate-100"
+                className="py-3 px-3 cursor-pointer hover:bg-soft"
               >
                 <span className="inline-flex items-center gap-1">
                   <span>Klien &amp; {locationLabel}</span>
@@ -600,32 +600,32 @@ export default function PoRecapView({
               </th>
               <th
                 onClick={() => toggleSort("itemCount")}
-                className="py-3 px-3 text-center cursor-pointer hover:bg-slate-100"
+                className="py-3 px-3 text-center cursor-pointer hover:bg-soft"
               >
                 Item
               </th>
               <th
                 onClick={() => toggleSort("contract")}
-                className="py-3 px-3 text-right cursor-pointer hover:bg-slate-100"
+                className="py-3 px-3 text-right cursor-pointer hover:bg-soft"
               >
                 Nilai Kontrak (+PPN)
               </th>
               <th
                 onClick={() => toggleSort("margin")}
-                className="py-3 px-3 text-right cursor-pointer hover:bg-slate-100"
+                className="py-3 px-3 text-right cursor-pointer hover:bg-soft"
               >
                 Margin Bersih (Non-PPN)
               </th>
               <th
                 onClick={() => toggleSort("status")}
-                className="py-3 px-3 text-center cursor-pointer hover:bg-slate-100"
+                className="py-3 px-3 text-center cursor-pointer hover:bg-soft"
               >
                 Status
               </th>
               <th className="py-3 px-3 text-center">Aksi</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-line">
             {paginatedRows.length === 0 ? (
               <tr>
                 <td colSpan={8} className="py-12 text-center text-ink-subtle">
@@ -649,7 +649,7 @@ export default function PoRecapView({
                       >
                         <Button variant="unstyled"
                           type="button"
-                          className="p-1 rounded-lg hover:bg-slate-200 text-ink-muted cursor-pointer"
+                          className="p-1 rounded-lg hover:bg-soft text-ink-muted cursor-pointer"
                           title={
                             isExpanded ? "Tutup rincian item" : "Lihat item PO"
                           }
@@ -669,8 +669,8 @@ export default function PoRecapView({
                           <span
                             className={`text-[9px] px-1.5 py-0.5 rounded font-bold uppercase ${
                               po.orderCategory === "JASA"
-                                ? "bg-purple-100 text-purple-800"
-                                : "bg-blue-100 text-blue-800"
+                                ? "bg-info-soft text-info"
+                                : "bg-info-soft text-info"
                             }`}
                           >
                             {po.orderCategory}
@@ -694,7 +694,7 @@ export default function PoRecapView({
                         </div>
                       </td>
                       <td className="py-3 px-3 text-center">
-                        <span className="px-2 py-0.5 rounded-full bg-slate-100 text-ink font-bold text-[11px]">
+                        <span className="px-2 py-0.5 rounded-full bg-soft text-ink font-bold text-[11px]">
                           {items.length}
                         </span>
                       </td>
@@ -710,8 +710,8 @@ export default function PoRecapView({
                         <div
                           className={`font-extrabold ${
                             aggregate.netMargin >= 0
-                              ? "text-emerald-700"
-                              : "text-rose-700"
+                              ? "text-success"
+                              : "text-danger"
                           }`}
                         >
                           {formatIDR(aggregate.netMargin)}
@@ -737,8 +737,8 @@ export default function PoRecapView({
                               <span
                                 className={`px-2 py-0.5 rounded-full text-[10px] font-bold inline-flex items-center gap-1 ${
                                   alert.due.level === "OVERDUE"
-                                    ? "bg-rose-100 text-rose-800 border border-rose-200"
-                                    : "bg-amber-100 text-amber-800 border border-amber-200"
+                                    ? "bg-danger-soft text-danger border border-danger/30"
+                                    : "bg-warning-soft text-warning border border-warning/30"
                                 }`}
                               >
                                 <Clock className="w-2.5 h-2.5" />
@@ -753,8 +753,8 @@ export default function PoRecapView({
                               <span
                                 className={`px-2 py-0.5 rounded-full text-[10px] font-bold inline-flex items-center gap-1 ${
                                   alert.aging.level === "OVERDUE_30"
-                                    ? "bg-rose-100 text-rose-800 border border-rose-200"
-                                    : "bg-amber-100 text-amber-800 border border-amber-200"
+                                    ? "bg-danger-soft text-danger border border-danger/30"
+                                    : "bg-warning-soft text-warning border border-warning/30"
                                 }`}
                               >
                                 <AlertTriangle className="w-2.5 h-2.5" />
@@ -771,7 +771,7 @@ export default function PoRecapView({
                           <Button variant="unstyled"
                             type="button"
                             onClick={() => onOpenPoDetail(row)}
-                            className="p-1.5 rounded-lg bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-accent-strong cursor-pointer"
+                            className="p-1.5 rounded-lg bg-soft hover:bg-info-soft text-ink-muted hover:text-accent-strong cursor-pointer"
                             title="Buka Dossier PO"
                           >
                             <Eye className="w-3.5 h-3.5" />
@@ -782,7 +782,7 @@ export default function PoRecapView({
                               <Button variant="unstyled"
                                 type="button"
                                 onClick={() => onOpenBastSj(row)}
-                                className="p-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 cursor-pointer"
+                                className="p-1.5 rounded-lg bg-success-soft hover:bg-success-soft text-success cursor-pointer"
                                 title="Cetak BAST & Surat Jalan"
                               >
                                 <FileCheck2 className="w-3.5 h-3.5" />
@@ -794,7 +794,7 @@ export default function PoRecapView({
                               <Button variant="unstyled"
                                 type="button"
                                 onClick={() => onEditPo(row)}
-                                className="p-1.5 rounded-lg bg-accent-soft hover:bg-blue-100 text-accent-strong cursor-pointer"
+                                className="p-1.5 rounded-lg bg-accent-soft hover:bg-info-soft text-accent-strong cursor-pointer"
                                 title="Edit PO"
                               >
                                 <Edit3 className="w-3.5 h-3.5" />
@@ -807,7 +807,7 @@ export default function PoRecapView({
                     {isExpanded && (
                       <tr className="bg-canvas/70">
                         <td colSpan={8} className="px-6 py-3">
-                          <div className="border border-line rounded-xl bg-white divide-y divide-slate-100 overflow-hidden">
+                          <div className="border border-line rounded-xl bg-surface divide-y divide-line overflow-hidden">
                             {items.map((item) => (
                               <div
                                 key={item.code}
@@ -819,7 +819,7 @@ export default function PoRecapView({
                                     <span className="font-mono font-bold text-xs text-ink">
                                       {item.code}
                                     </span>
-                                    <span className="text-xs font-semibold text-slate-700 truncate max-w-[320px]">
+                                    <span className="text-xs font-semibold text-ink-muted truncate max-w-[320px]">
                                       {item.name}
                                     </span>
                                     <span className="text-[11px] text-ink-muted">
@@ -863,7 +863,7 @@ export default function PoRecapView({
                                           className={`px-2 py-1 rounded-lg text-[10px] font-bold transition cursor-pointer disabled:opacity-50 ${
                                             isStageActive
                                               ? opt.activeClass
-                                              : "bg-slate-100 text-ink-muted hover:bg-slate-200"
+                                              : "bg-soft text-ink-muted hover:bg-soft"
                                           }`}
                                         >
                                           {isUpdating ? (
@@ -877,7 +877,7 @@ export default function PoRecapView({
                                   <Button variant="unstyled"
                                     type="button"
                                     onClick={() => onOpenItemDetail(item)}
-                                    className="p-1.5 rounded-lg bg-accent-soft hover:bg-blue-100 text-accent-strong cursor-pointer ml-1"
+                                    className="p-1.5 rounded-lg bg-accent-soft hover:bg-info-soft text-accent-strong cursor-pointer ml-1"
                                     title="Buka Dossier Item"
                                   >
                                     <FolderOpen className="w-3.5 h-3.5" />
@@ -898,7 +898,7 @@ export default function PoRecapView({
       </div>
 
       {/* Pagination Footer */}
-      <div className="px-4 py-3 border-t border-line bg-white flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+      <div className="px-4 py-3 border-t border-line bg-surface flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-2 text-ink-muted">
           <span>
             Menampilkan{" "}
@@ -913,7 +913,7 @@ export default function PoRecapView({
               setPageSize(Number(e.target.value));
               setCurrentPage(1);
             }}
-            className="px-2 py-1 border border-slate-300 rounded-lg bg-white text-xs"
+            className="px-2 py-1 border border-line-strong rounded-lg bg-surface text-xs"
           >
             {[10, 15, 25, 50].map((sz) => (
               <option key={sz} value={sz}>
@@ -927,7 +927,7 @@ export default function PoRecapView({
             type="button"
             disabled={safeCurrentPage <= 1}
             onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-            className="px-3 py-1 rounded-lg border border-slate-300 bg-white disabled:opacity-40 cursor-pointer"
+            className="px-3 py-1 rounded-lg border border-line-strong bg-surface disabled:opacity-40 cursor-pointer"
           >
             Sebelumnya
           </Button>
@@ -938,7 +938,7 @@ export default function PoRecapView({
             type="button"
             disabled={safeCurrentPage >= totalPages}
             onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-            className="px-3 py-1 rounded-lg border border-slate-300 bg-white disabled:opacity-40 cursor-pointer"
+            className="px-3 py-1 rounded-lg border border-line-strong bg-surface disabled:opacity-40 cursor-pointer"
           >
             Selanjutnya
           </Button>

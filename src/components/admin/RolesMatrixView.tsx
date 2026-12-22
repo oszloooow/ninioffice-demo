@@ -56,31 +56,31 @@ const MODULE_LABELS: Record<string, string> = {
 const BADGE_PRESETS = [
   {
     label: "Slate",
-    value: "bg-slate-100 text-ink border-line",
+    value: "bg-soft text-ink border-line",
   },
   {
     label: "Emerald",
-    value: "bg-emerald-100 text-emerald-800 border-emerald-200",
+    value: "bg-success-soft text-success border-success/30",
   },
   {
     label: "Blue",
-    value: "bg-blue-100 text-blue-800 border-accent/30",
+    value: "bg-info-soft text-info border-accent/30",
   },
   {
     label: "Amber",
-    value: "bg-amber-100 text-amber-800 border-amber-200",
+    value: "bg-warning-soft text-warning border-warning/30",
   },
   {
     label: "Purple",
-    value: "bg-purple-100 text-purple-800 border-purple-200",
+    value: "bg-info-soft text-info border-info/30",
   },
   {
     label: "Cyan",
-    value: "bg-cyan-100 text-cyan-800 border-cyan-200",
+    value: "bg-info-soft text-info border-info/30",
   },
   {
     label: "Rose",
-    value: "bg-rose-100 text-rose-800 border-rose-200",
+    value: "bg-danger-soft text-danger border-danger/30",
   },
 ];
 
@@ -373,8 +373,8 @@ export default function RolesMatrixView({
       </div>
 
       {!canManage && (
-        <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-medium flex items-center gap-2">
-          <Lock className="w-4 h-4 text-amber-600 shrink-0" />
+        <div className="p-3.5 rounded-xl bg-warning-soft border border-warning/30 text-warning text-xs font-medium flex items-center gap-2">
+          <Lock className="w-4 h-4 text-warning shrink-0" />
           <span>
             Mode Lihat Saja: Hanya akun Superadmin atau Developer yang dapat mengubah matriks permission atau membuat role baru.
           </span>
@@ -386,22 +386,22 @@ export default function RolesMatrixView({
           role="alert"
           className={`p-3.5 rounded-xl text-xs font-semibold flex items-center justify-between gap-3 border ${
             banner.type === "success"
-              ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-              : "bg-rose-50 border-rose-200 text-rose-800"
+              ? "bg-success-soft border-success/30 text-success"
+              : "bg-danger-soft border-danger/30 text-danger"
           }`}
         >
           <div className="flex items-center gap-2">
             {banner.type === "success" ? (
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-success shrink-0" />
             ) : (
-              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+              <AlertCircle className="w-4 h-4 text-danger shrink-0" />
             )}
             <span>{banner.text}</span>
           </div>
           <Button variant="unstyled"
             type="button"
             onClick={() => setBanner(null)}
-            className="p-1 rounded-lg hover:bg-black/5 cursor-pointer"
+            className="p-1 rounded-lg hover:bg-ink/5 cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
           </Button>
@@ -411,7 +411,7 @@ export default function RolesMatrixView({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Left Role Selector */}
         <div className="lg:col-span-4 space-y-2.5">
-          <div className="bg-white border border-line rounded-2xl p-3 shadow-xs space-y-1.5">
+          <div className="bg-surface border border-line rounded-2xl p-3 shadow-xs space-y-1.5">
             <div className="px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-ink-subtle">
               Daftar Role ({roles.length})
             </div>
@@ -425,8 +425,8 @@ export default function RolesMatrixView({
                   onClick={() => selectRole(role)}
                   className={`w-full text-left p-3 rounded-xl border transition cursor-pointer ${
                     isSelected
-                      ? "bg-accent-soft/70 border-indigo-300 shadow-2xs"
-                      : "bg-white border-transparent hover:bg-canvas"
+                      ? "bg-accent-soft/70 border-info/30 shadow-2xs"
+                      : "bg-surface border-transparent hover:bg-canvas"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -439,17 +439,17 @@ export default function RolesMatrixView({
                       {role.isLocked ? (
                         <span
                           title="Akses Penuh Permanen"
-                          className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-800 text-white text-[10px] font-bold"
+                          className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-ink text-white text-[10px] font-bold"
                         >
                           <Lock className="w-2.5 h-2.5" />
                           <span>Locked</span>
                         </span>
                       ) : role.isSystem ? (
-                        <span className="px-1.5 py-0.5 rounded bg-slate-100 text-ink-muted text-[10px] font-semibold">
+                        <span className="px-1.5 py-0.5 rounded bg-soft text-ink-muted text-[10px] font-semibold">
                           Sistem
                         </span>
                       ) : (
-                        <span className="px-1.5 py-0.5 rounded bg-indigo-100 text-accent-strong text-[10px] font-semibold">
+                        <span className="px-1.5 py-0.5 rounded bg-info-soft text-accent-strong text-[10px] font-semibold">
                           Kustom
                         </span>
                       )}
@@ -480,7 +480,7 @@ export default function RolesMatrixView({
         {/* Right Permission Matrix */}
         <div className="lg:col-span-8">
           {selectedRole ? (
-            <div className="bg-white border border-line rounded-2xl shadow-xs overflow-hidden">
+            <div className="bg-surface border border-line rounded-2xl shadow-xs overflow-hidden">
               {/* Role Editor Header */}
               <div className="p-4 sm:p-5 border-b border-line bg-canvas/60 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
@@ -492,13 +492,13 @@ export default function RolesMatrixView({
                         {selectedRole.code}
                       </span>
                       {selectedRole.isLocked && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold">
-                          <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-ink text-white text-[11px] font-bold">
+                          <ShieldCheck className="w-3.5 h-3.5 text-success" />
                           <span>Akses Penuh Permanen</span>
                         </span>
                       )}
                       {!selectedRole.isLocked && sensitiveDraftCount > 0 && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 border border-rose-200 text-[11px] font-bold">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-danger-soft text-danger border border-danger/30 text-[11px] font-bold">
                           <ShieldAlert className="w-3.5 h-3.5" />
                           <span>{sensitiveDraftCount} Izin Sensitif Aktif</span>
                         </span>
@@ -526,7 +526,7 @@ export default function RolesMatrixView({
                             type="text"
                             value={draftName}
                             onChange={(e) => setDraftName(e.target.value)}
-                            className="w-full px-3 py-1.5 text-xs font-semibold border border-slate-300 rounded-lg bg-white text-ink"
+                            className="w-full px-3 py-1.5 text-xs font-semibold border border-line-strong rounded-lg bg-surface text-ink"
                           />
                         </div>
                         <div>
@@ -540,7 +540,7 @@ export default function RolesMatrixView({
                               setDraftDescription(e.target.value)
                             }
                             placeholder="Deskripsi tugas dan ruang lingkup role..."
-                            className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white text-ink"
+                            className="w-full px-3 py-1.5 text-xs border border-line-strong rounded-lg bg-surface text-ink"
                           />
                         </div>
                       </div>
@@ -557,7 +557,7 @@ export default function RolesMatrixView({
                             setDeleteModalError(null);
                             setDeleteTarget(selectedRole);
                           }}
-                          className="px-3 py-2 rounded-xl border border-rose-200 text-rose-700 hover:bg-rose-50 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition"
+                          className="px-3 py-2 rounded-xl border border-danger/30 text-danger hover:bg-danger-soft text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                           <span>Hapus Role</span>
@@ -582,13 +582,13 @@ export default function RolesMatrixView({
                 </div>
 
                 {selectedRole.isLocked && (
-                  <div className="p-3 rounded-xl bg-slate-900 text-slate-100 text-xs flex items-start gap-2.5">
-                    <Lock className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                  <div className="p-3 rounded-xl bg-ink text-on-accent text-xs flex items-start gap-2.5">
+                    <Lock className="w-4 h-4 text-warning shrink-0 mt-0.5" />
                     <div>
                       <div className="font-bold">
                         Perlindungan Anti-Lockout Aktif
                       </div>
-                      <p className="text-[11px] text-slate-300 mt-0.5">
+                      <p className="text-[11px] text-ink-subtle mt-0.5">
                         Role {selectedRole.code} selalu memiliki seluruh{" "}
                         {permissions.length} permission secara permanen dan
                         tidak dapat dikurangi agar pemilik sistem tidak pernah
@@ -607,7 +607,7 @@ export default function RolesMatrixView({
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Cari modul, kode izin (contoh: journal.update), atau deskripsi..."
-                      className="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-xl bg-white text-ink"
+                      className="w-full pl-8 pr-3 py-1.5 text-xs border border-line-strong rounded-xl bg-surface text-ink"
                     />
                   </div>
                   <Button variant="unstyled"
@@ -615,11 +615,11 @@ export default function RolesMatrixView({
                     onClick={() => setOnlySensitive((prev) => !prev)}
                     className={`px-3 py-1.5 rounded-xl border text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition ${
                       onlySensitive
-                        ? "bg-rose-50 border-rose-300 text-rose-800"
-                        : "bg-white border-slate-300 text-ink-muted hover:bg-canvas"
+                        ? "bg-danger-soft border-danger/30 text-danger"
+                        : "bg-surface border-line-strong text-ink-muted hover:bg-canvas"
                     }`}
                   >
-                    <ShieldAlert className="w-3.5 h-3.5 text-rose-600" />
+                    <ShieldAlert className="w-3.5 h-3.5 text-danger" />
                     <span>Filter Izin Sensitif</span>
                   </Button>
                 </div>
@@ -645,7 +645,7 @@ export default function RolesMatrixView({
                       >
                         <div className="px-4 py-2.5 bg-canvas border-b border-line flex items-center justify-between">
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
+                            <span className="text-xs font-bold uppercase tracking-wider text-ink-muted">
                               {moduleTitle}
                             </span>
                             <span className="text-[10px] font-mono text-ink-subtle">
@@ -679,9 +679,9 @@ export default function RolesMatrixView({
                                 } ${
                                   checked
                                     ? perm.isSensitive
-                                      ? "bg-rose-50/70 border-rose-300"
+                                      ? "bg-danger-soft/70 border-danger/30"
                                       : "bg-accent-soft/60 border-accent/30"
-                                    : "bg-white border-line hover:bg-canvas"
+                                    : "bg-surface border-line hover:bg-canvas"
                                 }`}
                               >
                                 <input
@@ -689,7 +689,7 @@ export default function RolesMatrixView({
                                   checked={checked}
                                   disabled={isReadOnlySelected}
                                   onChange={() => togglePermission(perm.code)}
-                                  className="mt-0.5 rounded border-slate-300 text-accent-strong focus:ring-indigo-500"
+                                  className="mt-0.5 rounded border-line-strong text-accent-strong focus:ring-accent"
                                 />
                                 <div className="min-w-0 flex-1 space-y-1">
                                   <div className="flex flex-wrap items-center justify-between gap-1.5">
@@ -697,8 +697,8 @@ export default function RolesMatrixView({
                                       {perm.label}
                                     </span>
                                     {perm.isSensitive && (
-                                      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-rose-100 text-rose-800 border border-rose-200 text-[10px] font-bold">
-                                        <ShieldAlert className="w-3 h-3 text-rose-600" />
+                                      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-danger-soft text-danger border border-danger/30 text-[10px] font-bold">
+                                        <ShieldAlert className="w-3 h-3 text-danger" />
                                         <span>Sensitif</span>
                                       </span>
                                     )}
@@ -721,7 +721,7 @@ export default function RolesMatrixView({
               </div>
             </div>
           ) : (
-            <div className="bg-white border border-line rounded-2xl p-8 text-center text-xs text-ink-muted">
+            <div className="bg-surface border border-line rounded-2xl p-8 text-center text-xs text-ink-muted">
               Pilih salah satu role di sebelah kiri untuk melihat atau mengatur
               matriks izin.
             </div>
@@ -731,8 +731,8 @@ export default function RolesMatrixView({
 
       {/* Modal Buat Role Kustom */}
       {showCreateModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md border border-line overflow-hidden">
+        <div className="fixed inset-0 z-50 bg-ink/70 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-surface rounded-2xl shadow-2xl w-full max-w-md border border-line overflow-hidden">
             <div className="px-5 py-4 border-b border-line flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Shield className="w-4 h-4 text-accent-strong" />
@@ -756,14 +756,14 @@ export default function RolesMatrixView({
               {createModalError && (
                 <div
                   role="alert"
-                  className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold flex items-center gap-2"
+                  className="p-3 rounded-xl bg-danger-soft border border-danger/30 text-danger text-xs font-semibold flex items-center gap-2"
                 >
-                  <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+                  <AlertCircle className="w-4 h-4 text-danger shrink-0" />
                   <span>{createModalError}</span>
                 </div>
               )}
               <div>
-                <label className="block font-bold text-slate-700 mb-1">
+                <label className="block font-bold text-ink-muted mb-1">
                   Kode Role (Unik, Kapital)
                 </label>
                 <Input unstyled
@@ -776,12 +776,12 @@ export default function RolesMatrixView({
                     )
                   }
                   placeholder="Contoh: FINANCE_MANAGER"
-                  className="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono text-xs text-ink"
+                  className="w-full px-3 py-2 border border-line-strong rounded-xl font-mono text-xs text-ink"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">
+                <label className="block font-bold text-ink-muted mb-1">
                   Nama Role
                 </label>
                 <Input unstyled
@@ -790,12 +790,12 @@ export default function RolesMatrixView({
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
                   placeholder="Contoh: Finance Manager"
-                  className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs text-ink"
+                  className="w-full px-3 py-2 border border-line-strong rounded-xl text-xs text-ink"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">
+                <label className="block font-bold text-ink-muted mb-1">
                   Deskripsi Role (Opsional)
                 </label>
                 <textarea
@@ -803,18 +803,18 @@ export default function RolesMatrixView({
                   value={newDesc}
                   onChange={(e) => setNewDesc(e.target.value)}
                   placeholder="Deskripsi tanggung jawab dan wewenang..."
-                  className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs text-ink"
+                  className="w-full px-3 py-2 border border-line-strong rounded-xl text-xs text-ink"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">
+                <label className="block font-bold text-ink-muted mb-1">
                   Salin Izin Awal dari Role (Opsional)
                 </label>
                 <select
                   value={templateRoleId}
                   onChange={(e) => setTemplateRoleId(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white text-xs text-ink cursor-pointer"
+                  className="w-full px-3 py-2 border border-line-strong rounded-xl bg-surface text-xs text-ink cursor-pointer"
                 >
                   <option value="">-- Mulai Kosong (0 Izin) --</option>
                   {roles
@@ -828,7 +828,7 @@ export default function RolesMatrixView({
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1.5">
+                <label className="block font-bold text-ink-muted mb-1.5">
                   Warna Badge
                 </label>
                 <div className="flex flex-wrap gap-1.5">
@@ -841,7 +841,7 @@ export default function RolesMatrixView({
                         preset.value
                       } ${
                         newBadgeColor === preset.value
-                          ? "ring-2 ring-indigo-500 ring-offset-1"
+                          ? "ring-2 ring-accent ring-offset-1"
                           : ""
                       }`}
                     >
@@ -854,14 +854,14 @@ export default function RolesMatrixView({
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-slate-100 flex justify-end gap-2">
+              <div className="pt-2 border-t border-line flex justify-end gap-2">
                 <Button variant="unstyled"
                   type="button"
                   onClick={() => {
                     setShowCreateModal(false);
                     setCreateModalError(null);
                   }}
-                  className="px-4 py-2 rounded-xl border border-slate-300 text-ink-muted font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-line-strong text-ink-muted font-semibold cursor-pointer"
                 >
                   Batal
                 </Button>
@@ -881,20 +881,20 @@ export default function RolesMatrixView({
 
       {/* Modal Konfirmasi Hapus Role */}
       {deleteTarget && (
-        <div className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md border border-line overflow-hidden">
+        <div className="fixed inset-0 z-50 bg-ink/70 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-surface rounded-2xl shadow-2xl w-full max-w-md border border-line overflow-hidden">
             <div className="p-5 space-y-3">
               {deleteModalError && (
                 <div
                   role="alert"
-                  className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold flex items-center gap-2"
+                  className="p-3 rounded-xl bg-danger-soft border border-danger/30 text-danger text-xs font-semibold flex items-center gap-2"
                 >
-                  <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+                  <AlertCircle className="w-4 h-4 text-danger shrink-0" />
                   <span>{deleteModalError}</span>
                 </div>
               )}
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-full bg-danger-soft text-danger flex items-center justify-center shrink-0">
                   <Trash2 className="w-5 h-5" />
                 </div>
                 <div>
@@ -919,7 +919,7 @@ export default function RolesMatrixView({
                   setDeleteTarget(null);
                   setDeleteModalError(null);
                 }}
-                className="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-line-strong text-ink-muted font-semibold cursor-pointer"
               >
                 Batal
               </Button>
@@ -927,7 +927,7 @@ export default function RolesMatrixView({
                 type="button"
                 disabled={deleting}
                 onClick={handleDeleteRole}
-                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                className="px-4 py-2 rounded-xl bg-danger hover:bg-danger text-white font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
               >
                 {deleting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 <span>Ya, Hapus Role</span>

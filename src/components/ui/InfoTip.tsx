@@ -30,7 +30,7 @@ export function InfoTip({ text }: InfoTipProps) {
         <Info className="w-3.5 h-3.5" />
       </Button>
       {open && (
-        <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 z-50 w-56 sm:w-64 p-2.5 rounded-lg bg-slate-900 text-white text-[11px] leading-relaxed font-normal shadow-xl pointer-events-none text-left">
+        <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 z-50 w-56 sm:w-64 p-2.5 rounded-lg bg-ink text-white text-[11px] leading-relaxed font-normal shadow-xl pointer-events-none text-left">
           {text}
         </span>
       )}

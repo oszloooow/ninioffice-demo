@@ -991,10 +991,10 @@ export default function DocumentGeneratorView({
   return (
     <div className="space-y-5">
       {/* Header & Tabs */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-line dark:border-slate-800 p-4 sm:p-5 space-y-4">
+      <div className="bg-surface rounded-2xl border border-line p-4 sm:p-5 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
-            <h1 className="text-lg font-extrabold text-ink dark:text-white tracking-tight">
+            <h1 className="text-lg font-extrabold text-ink tracking-tight">
               Generator Dokumen Bisnis &amp; Ekspor PDF/Excel
             </h1>
             <p className="text-xs text-ink-muted mt-0.5">
@@ -1008,7 +1008,7 @@ export default function DocumentGeneratorView({
           </div>
 
           {activeTab !== "HISTORY" && (
-            <div className="inline-flex items-center bg-slate-100 p-1 rounded-xl self-start">
+            <div className="inline-flex items-center bg-soft p-1 rounded-xl self-start">
               {(["SPLIT", "EDITOR", "PREVIEW"] as const).map((mode) => (
                 <Button variant="unstyled"
                   key={mode}
@@ -1016,7 +1016,7 @@ export default function DocumentGeneratorView({
                   onClick={() => setViewMode(mode)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer inline-flex items-center gap-1 ${
                     viewMode === mode
-                      ? "bg-white text-accent-strong shadow-xs"
+                      ? "bg-surface text-accent-strong shadow-xs"
                       : "text-ink-muted hover:text-ink"
                   }`}
                 >
@@ -1035,14 +1035,14 @@ export default function DocumentGeneratorView({
           )}
         </div>
 
-        <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-3">
+        <div className="flex flex-wrap gap-2 border-t border-line pt-3">
           <Button variant="unstyled"
             type="button"
             onClick={() => setActiveTab("QUOTATION")}
             className={`px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
               activeTab === "QUOTATION"
                 ? "bg-accent-strong text-white shadow-xs"
-                : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                : "bg-soft text-ink-muted hover:bg-soft"
             }`}
           >
             <FileText className="w-3.5 h-3.5" />
@@ -1055,7 +1055,7 @@ export default function DocumentGeneratorView({
             className={`px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
               activeTab === "FAKTUR_KWITANSI"
                 ? "bg-accent-strong text-white shadow-xs"
-                : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                : "bg-soft text-ink-muted hover:bg-soft"
             }`}
           >
             <ReceiptText className="w-3.5 h-3.5" />
@@ -1068,7 +1068,7 @@ export default function DocumentGeneratorView({
             className={`px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
               activeTab === "BAST_SJ"
                 ? "bg-accent-strong text-white shadow-xs"
-                : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                : "bg-soft text-ink-muted hover:bg-soft"
             }`}
           >
             <FileCheck2 className="w-3.5 h-3.5" />
@@ -1083,7 +1083,7 @@ export default function DocumentGeneratorView({
             className={`px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
               activeTab === "SHIPPING_LABEL"
                 ? "bg-accent-strong text-white shadow-xs"
-                : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                : "bg-soft text-ink-muted hover:bg-soft"
             }`}
           >
             <Package className="w-3.5 h-3.5" />
@@ -1096,7 +1096,7 @@ export default function DocumentGeneratorView({
             className={`px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
               activeTab === "HISTORY"
                 ? "bg-accent-strong text-white shadow-xs"
-                : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                : "bg-soft text-ink-muted hover:bg-soft"
             }`}
           >
             <Clock className="w-3.5 h-3.5" />
@@ -1106,14 +1106,14 @@ export default function DocumentGeneratorView({
       </div>
 
       {pageError && (
-        <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2">
+        <div className="p-3 rounded-xl bg-danger-soft border border-danger/30 text-danger text-xs font-semibold flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{pageError}</span>
         </div>
       )}
 
       {saveSuccessMsg && (
-        <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold flex items-center gap-2">
+        <div className="p-3 rounded-xl bg-success-soft border border-success/30 text-success text-xs font-semibold flex items-center gap-2">
           <Check className="w-4 h-4 shrink-0" />
           <span>{saveSuccessMsg}</span>
         </div>
@@ -1128,8 +1128,8 @@ export default function DocumentGeneratorView({
             <div
               className={`${viewMode === "SPLIT" ? "lg:col-span-6 min-w-0" : "w-full min-w-0"} space-y-4`}
             >
-              <div className="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-line space-y-4">
-                <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+              <div className="bg-surface p-4 sm:p-5 rounded-2xl border border-line space-y-4">
+                <div className="flex items-center justify-between pb-2 border-b border-line">
                   <span className="text-sm font-bold text-ink">
                     Detail Surat Penawaran (Quotation)
                   </span>
@@ -1137,7 +1137,7 @@ export default function DocumentGeneratorView({
                     <Button variant="unstyled"
                       type="button"
                       onClick={handleCopyFromQuotation}
-                      className="text-xs font-bold text-accent-strong hover:text-indigo-800 inline-flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-bold text-accent-strong hover:text-info inline-flex items-center gap-1 cursor-pointer"
                     >
                       <span>Salin ke Faktur</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -1145,7 +1145,7 @@ export default function DocumentGeneratorView({
                     <Button variant="unstyled"
                       type="button"
                       onClick={handleResetQForm}
-                      className="text-xs text-ink-muted hover:text-slate-700 font-semibold inline-flex items-center gap-1 cursor-pointer"
+                      className="text-xs text-ink-muted hover:text-ink-muted font-semibold inline-flex items-center gap-1 cursor-pointer"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
                       <span>Reset</span>
@@ -1218,7 +1218,7 @@ export default function DocumentGeneratorView({
                       onChange={(e) =>
                         setQPpnMode(e.target.value as QuotationPpnMode)
                       }
-                      className="w-full px-3 py-2 text-xs rounded-xl border border-line bg-white"
+                      className="w-full px-3 py-2 text-xs rounded-xl border border-line bg-surface"
                     >
                       <option value="NONE">Non-PPN</option>
                       <option value="ADD_12">Tambah PPN 12% (DPP 11/12)</option>
@@ -1265,7 +1265,7 @@ export default function DocumentGeneratorView({
                 />
               </div>
 
-              <div className="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-line space-y-3">
+              <div className="bg-surface p-4 sm:p-5 rounded-2xl border border-line space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-ink">
                     Daftar Item Penawaran ({qItems.length} baris)
@@ -1273,7 +1273,7 @@ export default function DocumentGeneratorView({
                   <Button variant="unstyled"
                     type="button"
                     onClick={handleAddQItem}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-accent-strong bg-accent-soft hover:bg-blue-100 px-2.5 py-1 rounded-lg cursor-pointer"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-accent-strong bg-accent-soft hover:bg-info-soft px-2.5 py-1 rounded-lg cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Tambah Item</span>
@@ -1303,7 +1303,7 @@ export default function DocumentGeneratorView({
                             <Button variant="unstyled"
                               type="button"
                               onClick={() => handleDeleteQItem(idx)}
-                              className="text-rose-500 hover:text-rose-700 p-1 cursor-pointer"
+                              className="text-danger hover:text-danger p-1 cursor-pointer"
                               title="Hapus baris"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -1319,7 +1319,7 @@ export default function DocumentGeneratorView({
                             handleUpdateQItem(idx, "partName", e.target.value)
                           }
                           placeholder="Nama Part / Barang"
-                          className="sm:col-span-6 px-2.5 py-1.5 text-xs rounded-lg border border-line bg-white"
+                          className="sm:col-span-6 px-2.5 py-1.5 text-xs rounded-lg border border-line bg-surface"
                         />
                         <Input unstyled
                           type="text"
@@ -1328,7 +1328,7 @@ export default function DocumentGeneratorView({
                             handleUpdateQItem(idx, "typeBrand", e.target.value)
                           }
                           placeholder="Merk & Tipe"
-                          className="sm:col-span-6 px-2.5 py-1.5 text-xs rounded-lg border border-line bg-white"
+                          className="sm:col-span-6 px-2.5 py-1.5 text-xs rounded-lg border border-line bg-surface"
                         />
                         <Input unstyled
                           type="number"
@@ -1342,7 +1342,7 @@ export default function DocumentGeneratorView({
                               Number(e.target.value)
                             )
                           }
-                          className="sm:col-span-2 px-2.5 py-1.5 text-xs rounded-lg border border-line bg-white font-mono"
+                          className="sm:col-span-2 px-2.5 py-1.5 text-xs rounded-lg border border-line bg-surface font-mono"
                         />
                         <Input unstyled
                           type="text"
@@ -1351,7 +1351,7 @@ export default function DocumentGeneratorView({
                             handleUpdateQItem(idx, "unit", e.target.value)
                           }
                           placeholder="Unit"
-                          className="sm:col-span-2 px-2.5 py-1.5 text-xs rounded-lg border border-line bg-white"
+                          className="sm:col-span-2 px-2.5 py-1.5 text-xs rounded-lg border border-line bg-surface"
                         />
                         <div className="sm:col-span-4">
                           <CurrencyInput
@@ -1359,7 +1359,7 @@ export default function DocumentGeneratorView({
                             onChange={(val) =>
                               handleUpdateQItem(idx, "price", val)
                             }
-                            className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-line bg-white font-mono"
+                            className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-line bg-surface font-mono"
                           />
                         </div>
                         <Input unstyled
@@ -1369,7 +1369,7 @@ export default function DocumentGeneratorView({
                             handleUpdateQItem(idx, "notes", e.target.value)
                           }
                           placeholder="Keterangan"
-                          className="sm:col-span-4 px-2.5 py-1.5 text-xs rounded-lg border border-line bg-white"
+                          className="sm:col-span-4 px-2.5 py-1.5 text-xs rounded-lg border border-line bg-surface"
                         />
                       </div>
                     </div>
@@ -1414,7 +1414,7 @@ export default function DocumentGeneratorView({
                     type="button"
                     disabled={isSaving || isGeneratingPdf}
                     onClick={handleSaveQuotation}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-canvas text-ink text-xs font-bold cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-line-strong bg-surface hover:bg-canvas text-ink text-xs font-bold cursor-pointer disabled:opacity-50"
                   >
                     {isSaving ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1460,8 +1460,8 @@ export default function DocumentGeneratorView({
             <div
               className={`${viewMode === "SPLIT" ? "lg:col-span-6 min-w-0" : "w-full min-w-0"} space-y-4`}
             >
-              <div className="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-line space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+              <div className="bg-surface p-4 sm:p-5 rounded-2xl border border-line space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-line">
                   <span className="text-sm font-bold text-ink">
                     Detail Faktur &amp; Kwitansi
                   </span>
@@ -1475,18 +1475,18 @@ export default function DocumentGeneratorView({
                               fPoNumber.trim().toLowerCase()
                           )?.id || fPoNumber.trim()
                         )}`}
-                        className="px-2.5 py-1 rounded-lg bg-accent-soft hover:bg-indigo-100 text-accent-strong border border-accent/30 text-[11px] font-bold inline-flex items-center gap-1"
+                        className="px-2.5 py-1 rounded-lg bg-accent-soft hover:bg-info-soft text-accent-strong border border-accent/30 text-[11px] font-bold inline-flex items-center gap-1"
                       >
                         <ReceiptText className="w-3 h-3" />
                         <span>Lanjut Terbitkan di Invoicing PO</span>
                       </Link>
                     )}
-                    <label className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                    <label className="inline-flex items-center gap-2 text-xs font-bold text-ink-muted cursor-pointer">
                       <input
                         type="checkbox"
                         checked={fHasPpn}
                         onChange={(e) => setFHasPpn(e.target.checked)}
-                        className="w-4 h-4 rounded border-slate-300 text-accent-strong"
+                        className="w-4 h-4 rounded border-line-strong text-accent-strong"
                       />
                       <span>Kenakan PPN 12% (DPP 11/12)</span>
                     </label>
@@ -1620,7 +1620,7 @@ export default function DocumentGeneratorView({
                 />
               </div>
 
-              <div className="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-line space-y-3">
+              <div className="bg-surface p-4 sm:p-5 rounded-2xl border border-line space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-ink">
                     Rincian Barang / Jasa ({fItems.length} baris)
@@ -1628,7 +1628,7 @@ export default function DocumentGeneratorView({
                   <Button variant="unstyled"
                     type="button"
                     onClick={handleAddFItem}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-accent-strong bg-accent-soft hover:bg-blue-100 px-2.5 py-1 rounded-lg cursor-pointer"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-accent-strong bg-accent-soft hover:bg-info-soft px-2.5 py-1 rounded-lg cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Tambah Item</span>
@@ -1649,7 +1649,7 @@ export default function DocumentGeneratorView({
                           <Button variant="unstyled"
                             type="button"
                             onClick={() => handleDeleteFItem(idx)}
-                            className="text-rose-500 hover:text-rose-700 p-1 cursor-pointer"
+                            className="text-danger hover:text-danger p-1 cursor-pointer"
                             title="Hapus item"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -1664,7 +1664,7 @@ export default function DocumentGeneratorView({
                             handleUpdateFItem(idx, "name", e.target.value)
                           }
                           placeholder="Nama Barang / Jasa"
-                          className="sm:col-span-12 px-2.5 py-1.5 text-xs rounded-lg border border-line bg-white"
+                          className="sm:col-span-12 px-2.5 py-1.5 text-xs rounded-lg border border-line bg-surface"
                         />
                         <Input unstyled
                           type="number"
@@ -1678,7 +1678,7 @@ export default function DocumentGeneratorView({
                               Number(e.target.value)
                             )
                           }
-                          className="sm:col-span-3 px-2.5 py-1.5 text-xs rounded-lg border border-line bg-white font-mono"
+                          className="sm:col-span-3 px-2.5 py-1.5 text-xs rounded-lg border border-line bg-surface font-mono"
                         />
                         <Input unstyled
                           type="text"
@@ -1686,7 +1686,7 @@ export default function DocumentGeneratorView({
                           onChange={(e) =>
                             handleUpdateFItem(idx, "unit", e.target.value)
                           }
-                          className="sm:col-span-3 px-2.5 py-1.5 text-xs rounded-lg border border-line bg-white"
+                          className="sm:col-span-3 px-2.5 py-1.5 text-xs rounded-lg border border-line bg-surface"
                         />
                         <div className="sm:col-span-6">
                           <CurrencyInput
@@ -1694,7 +1694,7 @@ export default function DocumentGeneratorView({
                             onChange={(val) =>
                               handleUpdateFItem(idx, "price", val)
                             }
-                            className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-line bg-white font-mono"
+                            className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-line bg-surface font-mono"
                           />
                         </div>
                       </div>
@@ -1740,7 +1740,7 @@ export default function DocumentGeneratorView({
                     type="button"
                     disabled={isSaving || isGeneratingPdf}
                     onClick={handleSaveFakturKwitansi}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-canvas text-ink text-xs font-bold cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-line-strong bg-surface hover:bg-canvas text-ink text-xs font-bold cursor-pointer disabled:opacity-50"
                   >
                     {isSaving ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1812,7 +1812,7 @@ export default function DocumentGeneratorView({
 
       {/* TAB 4: HISTORY & EXCEL EXPORT */}
       {activeTab === "HISTORY" && (
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-line p-4 sm:p-5 space-y-4">
+        <div className="bg-surface rounded-2xl border border-line p-4 sm:p-5 space-y-4">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2 flex-1">
               <div className="relative flex-1 min-w-[200px]">
@@ -1838,7 +1838,7 @@ export default function DocumentGeneratorView({
                       | "SHIPPING_LABEL"
                   )
                 }
-                className="px-3 py-2 text-xs rounded-xl border border-line bg-white"
+                className="px-3 py-2 text-xs rounded-xl border border-line bg-surface"
               >
                 <option value="ALL">Semua Jenis</option>
                 <option value="QUOTATION">Surat Penawaran</option>
@@ -1852,7 +1852,7 @@ export default function DocumentGeneratorView({
                 onChange={(e) =>
                   setTaxFilter(e.target.value as "ALL" | "PPN" | "NON_PPN")
                 }
-                className="px-3 py-2 text-xs rounded-xl border border-line bg-white"
+                className="px-3 py-2 text-xs rounded-xl border border-line bg-surface"
               >
                 <option value="ALL">Semua Pajak</option>
                 <option value="PPN">PPN</option>
@@ -1863,7 +1863,7 @@ export default function DocumentGeneratorView({
             <Button variant="unstyled"
               type="button"
               onClick={handleExportHistoryExcel}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer self-start md:self-auto"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-success hover:bg-success text-white text-xs font-bold cursor-pointer self-start md:self-auto"
             >
               <FileSpreadsheet className="w-3.5 h-3.5" />
               <span>Ekspor Excel (.xlsx)</span>
@@ -1882,7 +1882,7 @@ export default function DocumentGeneratorView({
                   <th className="py-2.5 px-3 text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-line">
                 {filteredSavedDocs.length === 0 ? (
                   <tr>
                     <td
@@ -1895,7 +1895,7 @@ export default function DocumentGeneratorView({
                 ) : (
                   filteredSavedDocs.map((doc) => (
                     <tr key={doc.id} className="hover:bg-canvas">
-                      <td className="py-2.5 px-3 font-bold text-slate-700 whitespace-nowrap">
+                      <td className="py-2.5 px-3 font-bold text-ink-muted whitespace-nowrap">
                         {doc.docType}
                       </td>
                       <td className="py-2.5 px-3 font-mono font-semibold text-ink whitespace-nowrap">
@@ -1920,7 +1920,7 @@ export default function DocumentGeneratorView({
                           <Button variant="unstyled"
                             type="button"
                             onClick={() => handleLoadDocToEditor(doc)}
-                            className="px-2 py-1 rounded-lg bg-accent-soft hover:bg-blue-100 text-accent-strong font-bold cursor-pointer"
+                            className="px-2 py-1 rounded-lg bg-accent-soft hover:bg-info-soft text-accent-strong font-bold cursor-pointer"
                           >
                             Muat
                           </Button>
@@ -1928,7 +1928,7 @@ export default function DocumentGeneratorView({
                             type="button"
                             disabled={isGeneratingPdf}
                             onClick={() => handleInstantDownload(doc)}
-                            className="p-1.5 rounded-lg border border-line hover:bg-slate-100 text-slate-700 cursor-pointer"
+                            className="p-1.5 rounded-lg border border-line hover:bg-soft text-ink-muted cursor-pointer"
                             title="Unduh PDF"
                           >
                             <Download className="w-3.5 h-3.5" />
@@ -1937,7 +1937,7 @@ export default function DocumentGeneratorView({
                             <Button variant="unstyled"
                               type="button"
                               onClick={() => setDeleteTarget(doc)}
-                              className="p-1.5 rounded-lg border border-rose-200 hover:bg-rose-50 text-rose-600 cursor-pointer"
+                              className="p-1.5 rounded-lg border border-danger/30 hover:bg-danger-soft text-danger cursor-pointer"
                               title="Hapus Dokumen"
                             >
                               <Trash2 className="w-3.5 h-3.5" />

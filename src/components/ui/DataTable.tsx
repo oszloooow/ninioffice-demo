@@ -124,7 +124,7 @@ export default function DataTable<T>({
                   style={col.width ? { width: col.width } : undefined}
                   className={`px-4 py-3 select-none ${alignClass} ${
                     col.sortable
-                      ? "cursor-pointer hover:bg-slate-100 transition-colors"
+                      ? "cursor-pointer hover:bg-soft transition-colors"
                       : ""
                   } ${col.headerClassName || ""}`}
                   onClick={() => handleHeaderClick(col)}
@@ -158,7 +158,7 @@ export default function DataTable<T>({
             })}
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-100">
+        <tbody className="divide-y divide-line">
           {sortedData.length === 0 ? (
             <tr>
               <td

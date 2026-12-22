@@ -548,8 +548,8 @@ export default function CompanyProfileView({
           <span
             className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border ${
               company.gdriveConfigured
-                ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                : "bg-slate-100 text-ink-muted border-line"
+                ? "bg-success-soft text-success border-success/30"
+                : "bg-soft text-ink-muted border-line"
             }`}
           >
             <Cloud className="w-3.5 h-3.5" />
@@ -562,8 +562,8 @@ export default function CompanyProfileView({
       </div>
 
       {!canUpdate && (
-        <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center gap-2.5">
-          <Lock className="w-4 h-4 text-amber-600 shrink-0" />
+        <div className="p-3.5 rounded-xl bg-warning-soft border border-warning/30 text-warning text-xs flex items-center gap-2.5">
+          <Lock className="w-4 h-4 text-warning shrink-0" />
           <span>
             Mode Lihat Saja: Anda memiliki akses membaca profil perusahaan,
             tetapi memerlukan izin{" "}
@@ -577,14 +577,14 @@ export default function CompanyProfileView({
         <div
           className={`p-3.5 rounded-xl border text-xs font-semibold flex items-center gap-2.5 ${
             banner.type === "success"
-              ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-              : "bg-rose-50 border-rose-200 text-rose-800"
+              ? "bg-success-soft border-success/30 text-success"
+              : "bg-danger-soft border-danger/30 text-danger"
           }`}
         >
           {banner.type === "success" ? (
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-success shrink-0" />
           ) : (
-            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+            <AlertCircle className="w-4 h-4 text-danger shrink-0" />
           )}
           <span>{banner.text}</span>
         </div>
@@ -593,10 +593,10 @@ export default function CompanyProfileView({
       {/* Main Profile & Config Form */}
       <form
         onSubmit={handleSaveProfile}
-        className="bg-white border border-line rounded-2xl p-4 sm:p-6 shadow-xs space-y-6"
+        className="bg-surface border border-line rounded-2xl p-4 sm:p-6 shadow-xs space-y-6"
       >
         {/* Logo & Identitas Utama */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 pb-5 border-b border-slate-100">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 pb-5 border-b border-line">
           <div className="w-20 h-20 rounded-2xl border border-line bg-canvas flex items-center justify-center overflow-hidden shrink-0">
             {logoUrl && isSafeAssetUrl(logoUrl, { allowPdfDataUri: false }) ? (
               /* eslint-disable-next-line @next/next/no-img-element */
@@ -619,7 +619,7 @@ export default function CompanyProfileView({
             </div>
             {canUpdate && (
               <div className="flex flex-wrap items-center gap-2 pt-1">
-                <label className="px-3 py-1.5 rounded-lg bg-accent-soft hover:bg-blue-100 text-accent-strong font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer transition">
+                <label className="px-3 py-1.5 rounded-lg bg-accent-soft hover:bg-info-soft text-accent-strong font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer transition">
                   <Upload className="w-3.5 h-3.5" />
                   <span>Ganti Logo PT</span>
                   <input
@@ -633,7 +633,7 @@ export default function CompanyProfileView({
                   <Button variant="unstyled"
                     type="button"
                     onClick={() => setLogoUrl("")}
-                    className="px-2.5 py-1.5 rounded-lg text-xs text-rose-600 hover:bg-rose-50 font-semibold cursor-pointer transition"
+                    className="px-2.5 py-1.5 rounded-lg text-xs text-danger hover:bg-danger-soft font-semibold cursor-pointer transition"
                   >
                     Hapus Logo
                   </Button>
@@ -659,7 +659,7 @@ export default function CompanyProfileView({
                 disabled={!canUpdate}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-3 py-2 text-base sm:text-xs border border-slate-300 rounded-lg font-bold disabled:bg-canvas"
+                className="w-full px-3 py-2 text-base sm:text-xs border border-line-strong rounded-lg font-bold disabled:bg-canvas"
               />
             </div>
 
@@ -672,7 +672,7 @@ export default function CompanyProfileView({
                 disabled={!canUpdate}
                 value={subtitle}
                 onChange={(e) => setSubtitle(e.target.value)}
-                className="w-full px-3 py-2 text-base sm:text-xs border border-slate-300 rounded-lg disabled:bg-canvas"
+                className="w-full px-3 py-2 text-base sm:text-xs border border-line-strong rounded-lg disabled:bg-canvas"
               />
             </div>
 
@@ -685,7 +685,7 @@ export default function CompanyProfileView({
                 disabled={!canUpdate}
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
-                className="w-full px-3 py-2 text-base sm:text-xs border border-slate-300 rounded-lg disabled:bg-canvas"
+                className="w-full px-3 py-2 text-base sm:text-xs border border-line-strong rounded-lg disabled:bg-canvas"
               />
             </div>
 
@@ -700,14 +700,14 @@ export default function CompanyProfileView({
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                   placeholder="Contoh: Cilacap"
-                  className="w-full min-w-0 px-3 py-2 text-base sm:text-xs border border-slate-300 rounded-lg disabled:bg-canvas"
+                  className="w-full min-w-0 px-3 py-2 text-base sm:text-xs border border-line-strong rounded-lg disabled:bg-canvas"
                 />
                 <Input unstyled
                   type="number"
                   disabled={!canUpdate}
                   value={periodYear}
                   onChange={(e) => setPeriodYear(e.target.value)}
-                  className="w-full min-w-0 px-3 py-2 text-base sm:text-xs border border-slate-300 rounded-lg font-mono disabled:bg-canvas"
+                  className="w-full min-w-0 px-3 py-2 text-base sm:text-xs border border-line-strong rounded-lg font-mono disabled:bg-canvas"
                 />
               </div>
             </div>
@@ -721,7 +721,7 @@ export default function CompanyProfileView({
                 disabled={!canUpdate}
                 value={directorName}
                 onChange={(e) => setDirectorName(e.target.value)}
-                className="w-full px-3 py-2 text-base sm:text-xs border border-slate-300 rounded-lg font-semibold disabled:bg-canvas"
+                className="w-full px-3 py-2 text-base sm:text-xs border border-line-strong rounded-lg font-semibold disabled:bg-canvas"
               />
             </div>
 
@@ -735,7 +735,7 @@ export default function CompanyProfileView({
                 value={directorTitle}
                 onChange={(e) => setDirectorTitle(e.target.value)}
                 placeholder="Direktur Utama"
-                className="w-full px-3 py-2 text-base sm:text-xs border border-slate-300 rounded-lg disabled:bg-canvas"
+                className="w-full px-3 py-2 text-base sm:text-xs border border-line-strong rounded-lg disabled:bg-canvas"
               />
             </div>
 
@@ -749,7 +749,7 @@ export default function CompanyProfileView({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="finance@perusahaan.co.id"
-                className="w-full px-3 py-2 text-base sm:text-xs border border-slate-300 rounded-lg disabled:bg-canvas"
+                className="w-full px-3 py-2 text-base sm:text-xs border border-line-strong rounded-lg disabled:bg-canvas"
               />
             </div>
 
@@ -767,7 +767,7 @@ export default function CompanyProfileView({
         </div>
 
         {/* 2. Data Legalitas Perusahaan */}
-        <div className="pt-4 border-t border-slate-100">
+        <div className="pt-4 border-t border-line">
           <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-subtle mb-3">
             2. Data Legalitas Perusahaan (NIB, SIUP, SBU, IUJK, NPWP, PKP, KBLI)
           </h3>
@@ -782,7 +782,7 @@ export default function CompanyProfileView({
                 value={nib}
                 onChange={(e) => setNib(e.target.value)}
                 placeholder="9120..."
-                className="w-full px-3 py-2 text-base sm:text-xs border border-slate-300 rounded-lg font-mono font-bold disabled:bg-canvas"
+                className="w-full px-3 py-2 text-base sm:text-xs border border-line-strong rounded-lg font-mono font-bold disabled:bg-canvas"
               />
             </div>
             <div>
@@ -794,7 +794,7 @@ export default function CompanyProfileView({
                 disabled={!canUpdate}
                 value={siup}
                 onChange={(e) => setSiup(e.target.value)}
-                className="w-full px-3 py-2 text-base sm:text-xs border border-slate-300 rounded-lg font-mono disabled:bg-canvas"
+                className="w-full px-3 py-2 text-base sm:text-xs border border-line-strong rounded-lg font-mono disabled:bg-canvas"
               />
             </div>
             <div>
@@ -806,7 +806,7 @@ export default function CompanyProfileView({
                 disabled={!canUpdate}
                 value={sbu}
                 onChange={(e) => setSbu(e.target.value)}
-                className="w-full px-3 py-2 text-base sm:text-xs border border-slate-300 rounded-lg font-mono disabled:bg-canvas"
+                className="w-full px-3 py-2 text-base sm:text-xs border border-line-strong rounded-lg font-mono disabled:bg-canvas"
               />
             </div>
             <div>
@@ -818,7 +818,7 @@ export default function CompanyProfileView({
                 disabled={!canUpdate}
                 value={iujk}
                 onChange={(e) => setIujk(e.target.value)}
-                className="w-full px-3 py-2 text-base sm:text-xs border border-slate-300 rounded-lg font-mono disabled:bg-canvas"
+                className="w-full px-3 py-2 text-base sm:text-xs border border-line-strong rounded-lg font-mono disabled:bg-canvas"
               />
             </div>
             <div>
@@ -830,7 +830,7 @@ export default function CompanyProfileView({
                 disabled={!canUpdate}
                 value={npwp}
                 onChange={(e) => setNpwp(e.target.value)}
-                className="w-full px-3 py-2 text-base sm:text-xs border border-slate-300 rounded-lg font-mono font-bold disabled:bg-canvas"
+                className="w-full px-3 py-2 text-base sm:text-xs border border-line-strong rounded-lg font-mono font-bold disabled:bg-canvas"
               />
             </div>
             <div>
@@ -842,7 +842,7 @@ export default function CompanyProfileView({
                 disabled={!canUpdate}
                 value={pkp}
                 onChange={(e) => setPkp(e.target.value)}
-                className="w-full px-3 py-2 text-base sm:text-xs border border-slate-300 rounded-lg font-mono disabled:bg-canvas"
+                className="w-full px-3 py-2 text-base sm:text-xs border border-line-strong rounded-lg font-mono disabled:bg-canvas"
               />
             </div>
             <div className="sm:col-span-2">
@@ -855,17 +855,17 @@ export default function CompanyProfileView({
                 value={kbli}
                 onChange={(e) => setKbli(e.target.value)}
                 placeholder="Contoh: 41011, 46599"
-                className="w-full px-3 py-2 text-base sm:text-xs border border-slate-300 rounded-lg disabled:bg-canvas"
+                className="w-full px-3 py-2 text-base sm:text-xs border border-line-strong rounded-lg disabled:bg-canvas"
               />
             </div>
           </div>
         </div>
 
         {/* 3. Identitas Visual & Skema Warna ERP */}
-        <div className="pt-4 border-t border-slate-100 space-y-4">
+        <div className="pt-4 border-t border-line space-y-4">
           <div className="flex items-center gap-2">
             <Palette className="w-4 h-4 text-accent-strong" />
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-muted">
               3. Identitas Visual &amp; Skema Warna ERP
             </h3>
             <InfoTip text="Sesuaikan warna navigasi dan tombol aplikasi dengan identitas korporat PT Anda. Perubahan warna langsung aktif di seluruh menu setelah disimpan." />
@@ -887,8 +887,8 @@ export default function CompanyProfileView({
                     canUpdate ? "cursor-pointer" : "cursor-default"
                   } ${
                     isSelected
-                      ? "border-blue-600 bg-accent-soft/40 shadow-xs"
-                      : "border-line bg-white hover:border-slate-300"
+                      ? "border-info bg-accent-soft/40 shadow-xs"
+                      : "border-line bg-surface hover:border-line-strong"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -904,17 +904,17 @@ export default function CompanyProfileView({
                   <div className="text-[11px] text-ink-muted line-clamp-2">
                     {preset.description}
                   </div>
-                  <div className="flex items-center gap-3 pt-1 border-t border-slate-100">
+                  <div className="flex items-center gap-3 pt-1 border-t border-line">
                     <div className="flex items-center gap-1.5 text-[10px] text-ink-muted">
                       <span
-                        className="w-4 h-4 rounded-full border border-black/10 shrink-0"
+                        className="w-4 h-4 rounded-full border border-line-strong/10 shrink-0"
                         style={{ backgroundColor: preset.sidebar }}
                       />
                       <span>Sidebar</span>
                     </div>
                     <div className="flex items-center gap-1.5 text-[10px] text-ink-muted">
                       <span
-                        className="w-4 h-4 rounded-full border border-black/10 shrink-0"
+                        className="w-4 h-4 rounded-full border border-line-strong/10 shrink-0"
                         style={{ backgroundColor: preset.primary }}
                       />
                       <span>Tombol</span>
@@ -932,8 +932,8 @@ export default function CompanyProfileView({
                 canUpdate ? "cursor-pointer" : "cursor-default"
               } ${
                 themePalette === "CUSTOM"
-                  ? "border-blue-600 bg-accent-soft/40 shadow-xs"
-                  : "border-line bg-white hover:border-slate-300"
+                  ? "border-info bg-accent-soft/40 shadow-xs"
+                  : "border-line bg-surface hover:border-line-strong"
               }`}
             >
               <div className="flex items-center justify-between gap-2">
@@ -950,10 +950,10 @@ export default function CompanyProfileView({
                 Tentukan kode warna heksadesimal primer dan sidebar sendiri sesuai
                 identitas PT.
               </div>
-              <div className="flex items-center gap-3 pt-1 border-t border-slate-100">
+              <div className="flex items-center gap-3 pt-1 border-t border-line">
                 <div className="flex items-center gap-1.5 text-[10px] text-ink-muted">
                   <span
-                    className="w-4 h-4 rounded-full border border-black/10 shrink-0"
+                    className="w-4 h-4 rounded-full border border-line-strong/10 shrink-0"
                     style={{
                       backgroundColor: isValidHexColor(customSidebarColor)
                         ? customSidebarColor
@@ -965,7 +965,7 @@ export default function CompanyProfileView({
                 </div>
                 <div className="flex items-center gap-1.5 text-[10px] text-ink-muted">
                   <span
-                    className="w-4 h-4 rounded-full border border-black/10 shrink-0"
+                    className="w-4 h-4 rounded-full border border-line-strong/10 shrink-0"
                     style={{
                       backgroundColor: isValidHexColor(customPrimaryColor)
                         ? customPrimaryColor
@@ -982,7 +982,7 @@ export default function CompanyProfileView({
           {themePalette === "CUSTOM" && (
             <div className="p-4 rounded-xl bg-canvas border border-line grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block font-bold text-xs text-slate-700 mb-1.5">
+                <label className="block font-bold text-xs text-ink-muted mb-1.5">
                   Warna Primer / Tombol Aksi
                 </label>
                 <div className="flex items-center gap-2">
@@ -996,7 +996,7 @@ export default function CompanyProfileView({
                         : "#2563eb"
                     }
                     onChange={(e) => setCustomPrimaryColor(e.target.value)}
-                    className="w-9 h-9 p-0.5 rounded-lg border border-slate-300 cursor-pointer bg-white"
+                    className="w-9 h-9 p-0.5 rounded-lg border border-line-strong cursor-pointer bg-surface"
                   />
                   <Input unstyled
                     type="text"
@@ -1005,13 +1005,13 @@ export default function CompanyProfileView({
                     onChange={(e) => setCustomPrimaryColor(e.target.value)}
 // nini-ignore: swatch preview pemilih warna tema perusahaan
                     placeholder="#2563eb"
-                    className="w-full px-3 py-2 text-xs font-mono border border-slate-300 rounded-lg bg-white"
+                    className="w-full px-3 py-2 text-xs font-mono border border-line-strong rounded-lg bg-surface"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-bold text-xs text-slate-700 mb-1.5">
+                <label className="block font-bold text-xs text-ink-muted mb-1.5">
                   Warna Latar Sidebar Desktop
                 </label>
                 <div className="flex items-center gap-2">
@@ -1025,7 +1025,7 @@ export default function CompanyProfileView({
                         : "#10243a"
                     }
                     onChange={(e) => setCustomSidebarColor(e.target.value)}
-                    className="w-9 h-9 p-0.5 rounded-lg border border-slate-300 cursor-pointer bg-white"
+                    className="w-9 h-9 p-0.5 rounded-lg border border-line-strong cursor-pointer bg-surface"
                   />
                   <Input unstyled
                     type="text"
@@ -1034,7 +1034,7 @@ export default function CompanyProfileView({
                     onChange={(e) => setCustomSidebarColor(e.target.value)}
 // nini-ignore: swatch preview pemilih warna tema perusahaan
                     placeholder="#10243a"
-                    className="w-full px-3 py-2 text-xs font-mono border border-slate-300 rounded-lg bg-white"
+                    className="w-full px-3 py-2 text-xs font-mono border border-line-strong rounded-lg bg-surface"
                   />
                 </div>
               </div>
@@ -1047,8 +1047,8 @@ export default function CompanyProfileView({
               <div className="text-xs font-bold text-ink">
                 Pratinjau Langsung (Live Visual Preview)
               </div>
-              <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+              <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-success-soft text-success text-[10px] font-extrabold">
+                <ShieldCheck className="w-3.5 h-3.5 text-success" />
                 <span>Kontras Teks Terjamin (WCAG 2.1)</span>
               </div>
             </div>
@@ -1069,13 +1069,13 @@ export default function CompanyProfileView({
                   }}
                 >
                   <span>Dashboard Proyek</span>
-                  <span className="px-1.5 py-0.5 text-[9px] font-black rounded-full bg-rose-600 text-white">
+                  <span className="px-1.5 py-0.5 text-[9px] font-black rounded-full bg-danger text-white">
                     12 PO
                   </span>
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-white border border-line flex flex-col justify-between gap-3 shadow-xs">
+              <div className="p-3.5 rounded-xl bg-surface border border-line flex flex-col justify-between gap-3 shadow-xs">
                 <div className="text-[10px] font-extrabold uppercase tracking-wider text-ink-subtle">
                   Tombol Utama (Action)
                 </div>
@@ -1092,7 +1092,7 @@ export default function CompanyProfileView({
                 </Button>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-white border border-line flex flex-col justify-between gap-3 shadow-xs">
+              <div className="p-3.5 rounded-xl bg-surface border border-line flex flex-col justify-between gap-3 shadow-xs">
                 <div className="text-[10px] font-extrabold uppercase tracking-wider text-ink-subtle">
                   Indikator Status (Badge)
                 </div>
@@ -1117,10 +1117,10 @@ export default function CompanyProfileView({
         </div>
 
         {/* 4. Kop Surat, Footer, Bank & Format Dokumen Tagihan */}
-        <div className="pt-4 border-t border-slate-100 space-y-4">
+        <div className="pt-4 border-t border-line space-y-4">
           <div className="flex items-center gap-2">
             <FileText className="w-4 h-4 text-accent-strong" />
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-muted">
               4. Kop Surat, Footer, Bank &amp; Format Dokumen Tagihan
             </h3>
             <InfoTip text="Digunakan pada Generator Dokumen (Faktur, Kwitansi, BAST, Surat Jalan, dan Quotation)." />
@@ -1130,7 +1130,7 @@ export default function CompanyProfileView({
             {/* Vendor Number, Invoice Format & Bank */}
             <div className="space-y-3 p-4 rounded-xl bg-canvas border border-line">
               <div>
-                <label className="block font-bold text-xs text-slate-700 mb-1">
+                <label className="block font-bold text-xs text-ink-muted mb-1">
                   Nomor Vendor Klien Default
                 </label>
                 <Input unstyled
@@ -1139,7 +1139,7 @@ export default function CompanyProfileView({
                   value={vendorNumber}
                   onChange={(e) => setVendorNumber(e.target.value)}
                   placeholder="Contoh: 5110187"
-                  className="w-full px-3 py-2 text-xs font-mono border border-slate-300 rounded-lg bg-white"
+                  className="w-full px-3 py-2 text-xs font-mono border border-line-strong rounded-lg bg-surface"
                 />
                 <p className="text-[10px] text-ink-subtle mt-1">
                   Dicantumkan pada sudut kanan atas dokumen Kwitansi resmi (No.
@@ -1148,7 +1148,7 @@ export default function CompanyProfileView({
               </div>
 
               <div>
-                <label className="block font-bold text-xs text-slate-700 mb-1">
+                <label className="block font-bold text-xs text-ink-muted mb-1">
                   Format Nomor Faktur &amp; Kwitansi
                 </label>
                 <Input unstyled
@@ -1157,7 +1157,7 @@ export default function CompanyProfileView({
                   value={invoiceNumberFormat}
                   onChange={(e) => setInvoiceNumberFormat(e.target.value)}
                   placeholder={DEFAULT_INVOICE_FORMAT}
-                  className="w-full px-3 py-2 text-xs font-mono font-bold border border-slate-300 rounded-lg bg-white"
+                  className="w-full px-3 py-2 text-xs font-mono font-bold border border-line-strong rounded-lg bg-surface"
                 />
 
                 {canUpdate && (
@@ -1184,7 +1184,7 @@ export default function CompanyProfileView({
                             );
                           }
                         }}
-                        className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-white border border-slate-300 hover:bg-accent-soft hover:border-blue-300 hover:text-accent-strong text-slate-700 cursor-pointer transition shadow-2xs"
+                        className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-surface border border-line-strong hover:bg-accent-soft hover:border-info/30 hover:text-accent-strong text-ink-muted cursor-pointer transition shadow-2xs"
                         title={item.desc}
                       >
                         {item.tag}
@@ -1206,7 +1206,7 @@ export default function CompanyProfileView({
                   <span className="text-ink-muted font-semibold text-[11px]">
                     Contoh Hasil Nomor:
                   </span>
-                  <span className="font-mono font-black text-blue-900 tracking-wide">
+                  <span className="font-mono font-black text-info tracking-wide">
                     {formatInvoicePreview(
                       invoiceNumberFormat,
                       shortName,
@@ -1231,7 +1231,7 @@ export default function CompanyProfileView({
                       value={bankName}
                       onChange={(e) => setBankName(e.target.value)}
                       placeholder="Contoh: Bank Mandiri"
-                      className="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white"
+                      className="w-full px-2.5 py-1.5 text-xs border border-line-strong rounded-lg bg-surface"
                     />
                   </div>
                   <div>
@@ -1244,7 +1244,7 @@ export default function CompanyProfileView({
                       value={bankAccountNumber}
                       onChange={(e) => setBankAccountNumber(e.target.value)}
                       placeholder="Contoh: 139-00-1234567-8"
-                      className="w-full px-2.5 py-1.5 text-xs font-mono font-semibold border border-slate-300 rounded-lg bg-white"
+                      className="w-full px-2.5 py-1.5 text-xs font-mono font-semibold border border-line-strong rounded-lg bg-surface"
                     />
                   </div>
                 </div>
@@ -1258,7 +1258,7 @@ export default function CompanyProfileView({
                     value={bankAccountHolder}
                     onChange={(e) => setBankAccountHolder(e.target.value)}
                     placeholder="Contoh: PT DEMO NINIWORKS"
-                    className="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white"
+                    className="w-full px-2.5 py-1.5 text-xs border border-line-strong rounded-lg bg-surface"
                   />
                 </div>
               </div>
@@ -1268,11 +1268,11 @@ export default function CompanyProfileView({
             <div className="space-y-3 p-4 rounded-xl bg-canvas border border-line">
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="font-bold text-xs text-slate-700">
+                  <label className="font-bold text-xs text-ink-muted">
                     Banner Kop Surat (Header Dokumen)
                   </label>
                   {canUpdate && (
-                    <label className="text-[11px] font-bold text-accent-strong hover:text-blue-800 cursor-pointer flex items-center gap-1">
+                    <label className="text-[11px] font-bold text-accent-strong hover:text-info cursor-pointer flex items-center gap-1">
                       <Upload className="w-3 h-3" /> Ganti Gambar
                       <input
                         type="file"
@@ -1285,7 +1285,7 @@ export default function CompanyProfileView({
                     </label>
                   )}
                 </div>
-                <div className="w-full h-16 rounded-lg border border-slate-300 bg-white overflow-hidden flex items-center justify-center p-1">
+                <div className="w-full h-16 rounded-lg border border-line-strong bg-surface overflow-hidden flex items-center justify-center p-1">
                   {letterheadHeaderUrl &&
                   isSafeAssetUrl(letterheadHeaderUrl, {
                     allowPdfDataUri: false,
@@ -1306,11 +1306,11 @@ export default function CompanyProfileView({
 
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="font-bold text-xs text-slate-700">
+                  <label className="font-bold text-xs text-ink-muted">
                     Banner Footer Surat (Bawah Dokumen)
                   </label>
                   {canUpdate && (
-                    <label className="text-[11px] font-bold text-accent-strong hover:text-blue-800 cursor-pointer flex items-center gap-1">
+                    <label className="text-[11px] font-bold text-accent-strong hover:text-info cursor-pointer flex items-center gap-1">
                       <Upload className="w-3 h-3" /> Ganti Gambar
                       <input
                         type="file"
@@ -1323,7 +1323,7 @@ export default function CompanyProfileView({
                     </label>
                   )}
                 </div>
-                <div className="w-full h-10 rounded-lg border border-slate-300 bg-white overflow-hidden flex items-center justify-center p-1">
+                <div className="w-full h-10 rounded-lg border border-line-strong bg-surface overflow-hidden flex items-center justify-center p-1">
                   {letterheadFooterUrl &&
                   isSafeAssetUrl(letterheadFooterUrl, {
                     allowPdfDataUri: false,
@@ -1352,7 +1352,7 @@ export default function CompanyProfileView({
                   value={sjSignerName}
                   onChange={(e) => setSjSignerName(e.target.value)}
                   placeholder="Contoh: PENANDATANGAN"
-                  className="w-full px-2.5 py-1.5 text-xs font-bold border border-slate-300 rounded-lg bg-white uppercase"
+                  className="w-full px-2.5 py-1.5 text-xs font-bold border border-line-strong rounded-lg bg-surface uppercase"
                 />
               </div>
             </div>
@@ -1391,12 +1391,12 @@ export default function CompanyProfileView({
               ].map((asset) => (
                 <div
                   key={asset.label}
-                  className="p-3 rounded-xl border border-line bg-white space-y-2"
+                  className="p-3 rounded-xl border border-line bg-surface space-y-2"
                 >
-                  <div className="text-[11px] font-bold text-slate-700 leading-tight">
+                  <div className="text-[11px] font-bold text-ink-muted leading-tight">
                     {asset.label}
                   </div>
-                  <div className="h-16 rounded-lg border border-dashed border-slate-300 bg-canvas flex items-center justify-center p-1.5 overflow-hidden">
+                  <div className="h-16 rounded-lg border border-dashed border-line-strong bg-canvas flex items-center justify-center p-1.5 overflow-hidden">
                     {asset.url &&
                     isSafeAssetUrl(asset.url, { allowPdfDataUri: false }) ? (
                       /* eslint-disable-next-line @next/next/no-img-element */
@@ -1411,7 +1411,7 @@ export default function CompanyProfileView({
                   </div>
                   {canUpdate && (
                     <div className="flex flex-wrap items-center justify-between gap-1.5">
-                      <label className="text-[11px] font-bold text-accent-strong hover:text-blue-800 cursor-pointer flex items-center gap-1">
+                      <label className="text-[11px] font-bold text-accent-strong hover:text-info cursor-pointer flex items-center gap-1">
                         <Upload className="w-3 h-3" />
                         <span>Unggah</span>
                         <input
@@ -1436,7 +1436,7 @@ export default function CompanyProfileView({
                           <Button variant="unstyled"
                             type="button"
                             onClick={() => asset.setter("")}
-                            className="text-[11px] font-semibold text-rose-500 hover:text-rose-700 cursor-pointer"
+                            className="text-[11px] font-semibold text-danger hover:text-danger cursor-pointer"
                             title="Hapus gambar"
                           >
                             Hapus
@@ -1452,10 +1452,10 @@ export default function CompanyProfileView({
         </div>
 
         {/* 5. Konfigurasi Tenant / SaaS */}
-        <div className="pt-4 border-t border-slate-100 space-y-4">
+        <div className="pt-4 border-t border-line space-y-4">
           <div className="flex items-center gap-2">
             <Sliders className="w-4 h-4 text-accent-strong" />
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-muted">
               5. Konfigurasi Tenant / SaaS (Per-PT)
             </h3>
             <InfoTip text="Pengaturan perilaku bisnis per perusahaan: tarif Platform Fee, terminologi lokasi klien, kategori default, dan aktivasi fitur modul." />
@@ -1480,9 +1480,9 @@ export default function CompanyProfileView({
                     disabled={!canUpdate}
                     checked={platformFeeEnabled}
                     onChange={(e) => setPlatformFeeEnabled(e.target.checked)}
-                    className="w-4 h-4 rounded border-slate-300 text-accent-strong cursor-pointer"
+                    className="w-4 h-4 rounded border-line-strong text-accent-strong cursor-pointer"
                   />
-                  <span className="font-bold text-slate-700">
+                  <span className="font-bold text-ink-muted">
                     {platformFeeEnabled ? "Aktif" : "Nonaktif"}
                   </span>
                 </label>
@@ -1499,7 +1499,7 @@ export default function CompanyProfileView({
                     value={platformFeeLabel}
                     onChange={(e) => setPlatformFeeLabel(e.target.value)}
                     placeholder="Contoh: PaDi UMKM"
-                    className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white disabled:bg-slate-100"
+                    className="w-full px-3 py-2 text-xs border border-line-strong rounded-lg bg-surface disabled:bg-soft"
                   />
                 </div>
                 <div>
@@ -1515,7 +1515,7 @@ export default function CompanyProfileView({
                       value={platformFeeRatePct}
                       onChange={(e) => setPlatformFeeRatePct(e.target.value)}
                       placeholder="1.5"
-                      className="w-full px-3 py-2 pr-8 text-xs font-mono font-bold border border-slate-300 rounded-lg bg-white disabled:bg-slate-100"
+                      className="w-full px-3 py-2 pr-8 text-xs font-mono font-bold border border-line-strong rounded-lg bg-surface disabled:bg-soft"
                     />
                     <span className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-subtle font-bold">
                       %
@@ -1535,7 +1535,7 @@ export default function CompanyProfileView({
                     value={clientLocationLabel}
                     onChange={(e) => setClientLocationLabel(e.target.value)}
                     placeholder="Plant"
-                    className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white disabled:bg-slate-100"
+                    className="w-full px-3 py-2 text-xs border border-line-strong rounded-lg bg-surface disabled:bg-soft"
                   />
                   {canUpdate && (
                     <div className="flex flex-wrap gap-1.5 mt-1.5">
@@ -1547,8 +1547,8 @@ export default function CompanyProfileView({
                             onClick={() => setClientLocationLabel(preset)}
                             className={`px-2 py-0.5 rounded text-[10px] font-semibold border cursor-pointer transition ${
                               clientLocationLabel === preset
-                                ? "bg-accent-soft border-blue-300 text-accent-strong"
-                                : "bg-white border-line text-ink-muted hover:border-slate-300"
+                                ? "bg-accent-soft border-info/30 text-accent-strong"
+                                : "bg-surface border-line text-ink-muted hover:border-line-strong"
                             }`}
                           >
                             {preset}
@@ -1569,7 +1569,7 @@ export default function CompanyProfileView({
                     value={defaultClientCategory}
                     onChange={(e) => setDefaultClientCategory(e.target.value)}
                     placeholder="SBI"
-                    className="w-full px-3 py-2 text-xs font-mono font-bold uppercase border border-slate-300 rounded-lg bg-white disabled:bg-slate-100"
+                    className="w-full px-3 py-2 text-xs font-mono font-bold uppercase border border-line-strong rounded-lg bg-surface disabled:bg-soft"
                   />
                   {canUpdate && (
                     <div className="flex flex-wrap gap-1.5 mt-1.5">
@@ -1580,8 +1580,8 @@ export default function CompanyProfileView({
                           onClick={() => setDefaultClientCategory(cat)}
                           className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold border cursor-pointer transition ${
                             defaultClientCategory === cat
-                              ? "bg-accent-soft border-blue-300 text-accent-strong"
-                              : "bg-white border-line text-ink-muted hover:border-slate-300"
+                              ? "bg-accent-soft border-info/30 text-accent-strong"
+                              : "bg-surface border-line text-ink-muted hover:border-line-strong"
                           }`}
                         >
                           {cat}
@@ -1621,7 +1621,7 @@ export default function CompanyProfileView({
                   return (
                     <label
                       key={flag.key}
-                      className="flex items-start justify-between gap-3 p-2.5 rounded-lg bg-white border border-line cursor-pointer"
+                      className="flex items-start justify-between gap-3 p-2.5 rounded-lg bg-surface border border-line cursor-pointer"
                     >
                       <div className="min-w-0">
                         <div className="font-bold text-ink">
@@ -1641,7 +1641,7 @@ export default function CompanyProfileView({
                             [flag.key]: e.target.checked,
                           }))
                         }
-                        className="w-4 h-4 mt-0.5 rounded border-slate-300 text-accent-strong shrink-0 cursor-pointer"
+                        className="w-4 h-4 mt-0.5 rounded border-line-strong text-accent-strong shrink-0 cursor-pointer"
                       />
                     </label>
                   );
@@ -1651,14 +1651,14 @@ export default function CompanyProfileView({
               {/* Read-only Legacy Cutoff Date */}
               <div className="pt-2 border-t border-line/80 flex items-center justify-between gap-3">
                 <div>
-                  <div className="font-bold text-slate-700">
+                  <div className="font-bold text-ink-muted">
                     Batas Cutoff Data Legacy (Read-Only)
                   </div>
                   <div className="text-[11px] text-ink-muted">
                     Penanda tanggal migrasi invoice/jurnal historis tenant.
                   </div>
                 </div>
-                <span className="px-2.5 py-1 rounded-lg bg-white border border-line font-mono font-bold text-ink shrink-0">
+                <span className="px-2.5 py-1 rounded-lg bg-surface border border-line font-mono font-bold text-ink shrink-0">
                   {company.legacyCutoffDate || "Tidak Disetel"}
                 </span>
               </div>
@@ -1695,7 +1695,7 @@ export default function CompanyProfileView({
       </form>
 
       {/* Arsip Dokumen Legalitas & Lampiran File */}
-      <div className="bg-white border border-line rounded-2xl p-4 sm:p-6 shadow-xs space-y-4">
+      <div className="bg-surface border border-line rounded-2xl p-4 sm:p-6 shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <FileBadge2 className="w-4 h-4 text-accent-strong" />
@@ -1707,7 +1707,7 @@ export default function CompanyProfileView({
             <Button variant="unstyled"
               type="button"
               onClick={showDocForm ? () => setShowDocForm(false) : openNewDocForm}
-              className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
+              className="px-3 py-1.5 rounded-lg bg-ink hover:bg-ink text-white font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>{showDocForm ? "Tutup Form" : "Tambah Dokumen"}</span>
@@ -1727,7 +1727,7 @@ export default function CompanyProfileView({
               <select
                 value={docType}
                 onChange={(e) => setDocType(e.target.value)}
-                className="w-full px-3 py-2 text-base sm:text-xs border border-slate-300 rounded-lg bg-white font-semibold"
+                className="w-full px-3 py-2 text-base sm:text-xs border border-line-strong rounded-lg bg-surface font-semibold"
               >
                 <option value="NIB">NIB</option>
                 <option value="SIUP">SIUP</option>
@@ -1746,7 +1746,7 @@ export default function CompanyProfileView({
                 required
                 value={docNumber}
                 onChange={(e) => setDocNumber(e.target.value)}
-                className="w-full px-3 py-2 text-base sm:text-xs border border-slate-300 rounded-lg font-mono bg-white"
+                className="w-full px-3 py-2 text-base sm:text-xs border border-line-strong rounded-lg font-mono bg-surface"
               />
             </div>
             <div>
@@ -1757,7 +1757,7 @@ export default function CompanyProfileView({
                 type="text"
                 value={issuedBy}
                 onChange={(e) => setIssuedBy(e.target.value)}
-                className="w-full px-3 py-2 text-base sm:text-xs border border-slate-300 rounded-lg bg-white"
+                className="w-full px-3 py-2 text-base sm:text-xs border border-line-strong rounded-lg bg-surface"
               />
             </div>
             <div>
@@ -1769,7 +1769,7 @@ export default function CompanyProfileView({
                 value={issuedDate}
                 onChange={(e) => setIssuedDate(e.target.value)}
                 placeholder="2024-01-15"
-                className="w-full px-3 py-2 text-base sm:text-xs border border-slate-300 rounded-lg bg-white"
+                className="w-full px-3 py-2 text-base sm:text-xs border border-line-strong rounded-lg bg-surface"
               />
             </div>
             <div>
@@ -1781,7 +1781,7 @@ export default function CompanyProfileView({
                 value={expiryDate}
                 onChange={(e) => setExpiryDate(e.target.value)}
                 placeholder="2029-01-15 / Seumur Hidup"
-                className="w-full px-3 py-2 text-base sm:text-xs border border-slate-300 rounded-lg bg-white"
+                className="w-full px-3 py-2 text-base sm:text-xs border border-line-strong rounded-lg bg-surface"
               />
             </div>
             <div>
@@ -1809,7 +1809,7 @@ export default function CompanyProfileView({
                 className="w-full text-xs"
               />
               {docFileName && (
-                <div className="text-[10px] text-emerald-700 mt-1 truncate">
+                <div className="text-[10px] text-success mt-1 truncate">
                   File: {docFileName}
                 </div>
               )}
@@ -1823,14 +1823,14 @@ export default function CompanyProfileView({
                 value={docNotes}
                 onChange={(e) => setDocNotes(e.target.value)}
                 placeholder="Opsional"
-                className="w-full px-3 py-2 text-base sm:text-xs border border-slate-300 rounded-lg bg-white"
+                className="w-full px-3 py-2 text-base sm:text-xs border border-line-strong rounded-lg bg-surface"
               />
             </div>
             <div className="flex items-end justify-end gap-2">
               <Button variant="unstyled"
                 type="button"
                 onClick={() => setShowDocForm(false)}
-                className="px-3 py-2 border border-slate-300 rounded-lg text-ink-muted bg-white cursor-pointer"
+                className="px-3 py-2 border border-line-strong rounded-lg text-ink-muted bg-surface cursor-pointer"
               >
                 Batal
               </Button>
@@ -1855,7 +1855,7 @@ export default function CompanyProfileView({
             {docs.map((d) => (
               <div
                 key={d.id}
-                className="p-3.5 rounded-xl border border-line flex items-start justify-between gap-3 hover:border-blue-300 transition"
+                className="p-3.5 rounded-xl border border-line flex items-start justify-between gap-3 hover:border-info/30 transition"
               >
                 <div className="space-y-0.5 text-xs min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
@@ -1890,7 +1890,7 @@ export default function CompanyProfileView({
                         download={d.fileName || `${d.docType}.pdf`}
                         target="_blank"
                         rel="noreferrer"
-                        className="px-2 py-1 rounded bg-emerald-50 text-emerald-700 text-[10px] font-bold inline-flex items-center gap-1"
+                        className="px-2 py-1 rounded bg-success-soft text-success text-[10px] font-bold inline-flex items-center gap-1"
                       >
                         <span>Lihat</span>
                         <ExternalLink className="w-3 h-3" />
@@ -1910,7 +1910,7 @@ export default function CompanyProfileView({
                         type="button"
                         onClick={() => setDeleteTarget(d)}
                         title="Hapus dokumen"
-                        className="p-1.5 text-ink-subtle hover:text-rose-600 cursor-pointer"
+                        className="p-1.5 text-ink-subtle hover:text-danger cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </Button>

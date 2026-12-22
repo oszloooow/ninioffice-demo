@@ -125,7 +125,7 @@ export default function ConfirmModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-70 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-100"
+      className="fixed inset-0 z-70 bg-ink/65 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-100"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget && !loading) {
           if (onCancel) onCancel();

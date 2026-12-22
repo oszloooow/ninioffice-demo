@@ -600,7 +600,7 @@ export default function ReportsView({
           <img
             src={safeLogoUrl}
             alt={company.name}
-            className="w-12 h-12 object-contain rounded-xl border border-line p-1 bg-white"
+            className="w-12 h-12 object-contain rounded-xl border border-line p-1 bg-surface"
           />
         )}
         <div>
@@ -625,7 +625,7 @@ export default function ReportsView({
   );
 
   const SignatureBlock = () => (
-    <div className="text-right text-xs text-slate-700 self-end">
+    <div className="text-right text-xs text-ink-muted self-end">
       <div>{signatureDateLabel}</div>
       {(safeDirectorSigUrl || safeStampUrl) && (
         <div className="flex items-center justify-end gap-2 my-2">
@@ -703,13 +703,13 @@ export default function ReportsView({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex flex-wrap rounded-xl bg-slate-200/80 p-1 gap-1">
+          <div className="inline-flex flex-wrap rounded-xl bg-soft/80 p-1 gap-1">
             <Button variant="unstyled"
               type="button"
               onClick={() => setActiveTab("neraca")}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
                 activeTab === "neraca"
-                  ? "bg-white text-accent-strong shadow-xs"
+                  ? "bg-surface text-accent-strong shadow-xs"
                   : "text-ink-muted hover:text-ink"
               }`}
             >
@@ -721,7 +721,7 @@ export default function ReportsView({
               onClick={() => setActiveTab("labarugi")}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
                 activeTab === "labarugi"
-                  ? "bg-white text-accent-strong shadow-xs"
+                  ? "bg-surface text-accent-strong shadow-xs"
                   : "text-ink-muted hover:text-ink"
               }`}
             >
@@ -733,7 +733,7 @@ export default function ReportsView({
               onClick={() => setActiveTab("bukubesar")}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
                 activeTab === "bukubesar"
-                  ? "bg-white text-accent-strong shadow-xs"
+                  ? "bg-surface text-accent-strong shadow-xs"
                   : "text-ink-muted hover:text-ink"
               }`}
             >
@@ -745,7 +745,7 @@ export default function ReportsView({
               onClick={() => setActiveTab("hutang_piutang")}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
                 activeTab === "hutang_piutang"
-                  ? "bg-white text-accent-strong shadow-xs"
+                  ? "bg-surface text-accent-strong shadow-xs"
                   : "text-ink-muted hover:text-ink"
               }`}
             >
@@ -757,7 +757,7 @@ export default function ReportsView({
               onClick={() => setActiveTab("pajak")}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
                 activeTab === "pajak"
-                  ? "bg-white text-accent-strong shadow-xs"
+                  ? "bg-surface text-accent-strong shadow-xs"
                   : "text-ink-muted hover:text-ink"
               }`}
             >
@@ -770,7 +770,7 @@ export default function ReportsView({
             <Button variant="unstyled"
               type="button"
               onClick={handleExportActiveTab}
-              className="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs flex items-center gap-1.5 cursor-pointer shadow-xs transition"
+              className="px-3.5 py-2 rounded-xl bg-success hover:bg-success text-white font-semibold text-xs flex items-center gap-1.5 cursor-pointer shadow-xs transition"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export Excel</span>
@@ -780,7 +780,7 @@ export default function ReportsView({
           <Button variant="unstyled"
             type="button"
             onClick={() => window.print()}
-            className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs flex items-center gap-1.5 cursor-pointer"
+            className="px-3.5 py-2 rounded-xl bg-ink hover:bg-ink text-white font-semibold text-xs flex items-center gap-1.5 cursor-pointer"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Cetak / PDF</span>
@@ -789,9 +789,9 @@ export default function ReportsView({
       </div>
 
       {/* Period Filter Bar + Precision Toggle */}
-      <div className="bg-white border border-line rounded-2xl p-4 shadow-2xs flex flex-col xl:flex-row xl:items-center justify-between gap-3 no-print">
+      <div className="bg-surface border border-line rounded-2xl p-4 shadow-2xs flex flex-col xl:flex-row xl:items-center justify-between gap-3 no-print">
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-ink-muted">
             <Calendar className="w-4 h-4 text-accent-strong" />
             <span>Periode Laporan:</span>
           </div>
@@ -803,7 +803,7 @@ export default function ReportsView({
             onChange={(e) =>
               handlePeriodChange({ yearFilter: e.target.value })
             }
-            className="px-3 py-2 text-xs font-bold border border-slate-300 rounded-xl bg-canvas text-ink cursor-pointer disabled:opacity-50"
+            className="px-3 py-2 text-xs font-bold border border-line-strong rounded-xl bg-canvas text-ink cursor-pointer disabled:opacity-50"
           >
             <option value="ALL">Semua Tahun</option>
             {availableYears.map((yr) => (
@@ -819,7 +819,7 @@ export default function ReportsView({
             onChange={(e) =>
               handlePeriodChange({ monthFilter: e.target.value })
             }
-            className="px-3.5 py-2 text-xs font-bold border border-slate-300 rounded-xl bg-canvas text-ink cursor-pointer"
+            className="px-3.5 py-2 text-xs font-bold border border-line-strong rounded-xl bg-canvas text-ink cursor-pointer"
           >
             {MONTH_OPTIONS.map((m) => (
               <option key={m.value} value={m.value}>
@@ -837,7 +837,7 @@ export default function ReportsView({
                 onChange={(e) =>
                   handlePeriodChange({ customStart: e.target.value })
                 }
-                className="px-3 py-1.5 border border-slate-300 rounded-xl"
+                className="px-3 py-1.5 border border-line-strong rounded-xl"
               />
               <span className="text-ink-muted font-semibold">s/d</span>
               <Input unstyled
@@ -847,7 +847,7 @@ export default function ReportsView({
                 onChange={(e) =>
                   handlePeriodChange({ customEnd: e.target.value })
                 }
-                className="px-3 py-1.5 border border-slate-300 rounded-xl"
+                className="px-3 py-1.5 border border-line-strong rounded-xl"
               />
             </div>
           )}
@@ -856,7 +856,7 @@ export default function ReportsView({
             <Button variant="unstyled"
               type="button"
               onClick={handleApplyCutoffPreset}
-              className="px-3 py-1.5 rounded-xl border border-accent/30 bg-accent-soft hover:bg-indigo-100 text-indigo-800 font-bold text-[11px] cursor-pointer transition"
+              className="px-3 py-1.5 rounded-xl border border-accent/30 bg-accent-soft hover:bg-info-soft text-info font-bold text-[11px] cursor-pointer transition"
               title={`Lihat posisi laporan tepat pada cut-off historis ${company.legacyCutoffDate}`}
             >
               Cut-off {company.legacyCutoffDate}
@@ -867,7 +867,7 @@ export default function ReportsView({
             <Button variant="unstyled"
               type="button"
               onClick={handleResetFilters}
-              className="px-2.5 py-1.5 rounded-xl border border-line bg-canvas hover:bg-slate-100 text-ink-muted font-semibold text-[11px] inline-flex items-center gap-1 cursor-pointer"
+              className="px-2.5 py-1.5 rounded-xl border border-line bg-canvas hover:bg-soft text-ink-muted font-semibold text-[11px] inline-flex items-center gap-1 cursor-pointer"
             >
               <RotateCcw className="w-3 h-3" />
               <span>Reset</span>
@@ -884,7 +884,7 @@ export default function ReportsView({
 
         <div className="flex flex-wrap items-center gap-2 self-start xl:self-auto">
           <div
-            className="inline-flex flex-wrap items-center rounded-xl bg-slate-100 border border-line p-0.5 text-xs font-bold"
+            className="inline-flex flex-wrap items-center rounded-xl bg-soft border border-line p-0.5 text-xs font-bold"
             role="group"
             aria-label="Mode Presisi Desimal Laporan Keuangan"
           >
@@ -894,7 +894,7 @@ export default function ReportsView({
               aria-pressed={decimalDisplayMode === "ROUNDED"}
               className={`px-2.5 py-1.5 rounded-lg transition cursor-pointer whitespace-nowrap ${
                 decimalDisplayMode === "ROUNDED"
-                  ? "bg-white text-accent-strong shadow-2xs"
+                  ? "bg-surface text-accent-strong shadow-2xs"
                   : "text-ink-muted hover:text-ink"
               }`}
             >
@@ -906,7 +906,7 @@ export default function ReportsView({
               aria-pressed={decimalDisplayMode === "REAL"}
               className={`px-2.5 py-1.5 rounded-lg transition cursor-pointer whitespace-nowrap ${
                 decimalDisplayMode === "REAL"
-                  ? "bg-white text-accent-strong shadow-2xs"
+                  ? "bg-surface text-accent-strong shadow-2xs"
                   : "text-ink-muted hover:text-ink"
               }`}
             >
@@ -917,8 +917,8 @@ export default function ReportsView({
       </div>
 
       {errorBanner && (
-        <div className="bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl px-4 py-3 text-xs flex items-center gap-2 no-print">
-          <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+        <div className="bg-danger-soft border border-danger/30 text-danger rounded-2xl px-4 py-3 text-xs flex items-center gap-2 no-print">
+          <AlertCircle className="w-4 h-4 text-danger shrink-0" />
           <span>{errorBanner}</span>
         </div>
       )}
@@ -927,7 +927,7 @@ export default function ReportsView({
       {activeTab === "neraca" && (
         <div className="space-y-5">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 no-print">
-            <div className="bg-white border border-accent/30 rounded-2xl p-4 shadow-2xs">
+            <div className="bg-surface border border-accent/30 rounded-2xl p-4 shadow-2xs">
               <div className="text-[11px] font-bold uppercase text-accent-strong flex items-center">
                 <span>1. Modal Barang Tertahan (1114)</span>
                 <InfoTip text="Modal pengadaan barang proyek berjalan yang belum diterbitkan invoice atau dicairkan." />
@@ -940,7 +940,7 @@ export default function ReportsView({
               </div>
             </div>
 
-            <div className="bg-white border border-accent/30 rounded-2xl p-4 shadow-2xs">
+            <div className="bg-surface border border-accent/30 rounded-2xl p-4 shadow-2xs">
               <div className="text-[11px] font-bold uppercase text-accent-strong flex items-center">
                 <span>2. Modal Piutang Invoice (1115)</span>
                 <InfoTip text="Akumulasi modal HPP proyek yang sudah ditagihkan (Invoice Terbit) dan menunggu pencairan rekening." />
@@ -953,7 +953,7 @@ export default function ReportsView({
               </div>
             </div>
 
-            <div className="bg-white border border-line rounded-2xl p-4 shadow-2xs">
+            <div className="bg-surface border border-line rounded-2xl p-4 shadow-2xs">
               <div className="text-[11px] font-bold uppercase text-ink-muted flex items-center">
                 <span>3. Nilai Buku Inventaris (1220 - 1230)</span>
                 <InfoTip text="Harga perolehan Inventory / Aset Tetap dikurangi Akumulasi Penyusutan." />
@@ -968,7 +968,7 @@ export default function ReportsView({
             </div>
           </div>
 
-          <div className="bg-white border border-line rounded-2xl p-5 sm:p-8 shadow-xs print-panel">
+          <div className="bg-surface border border-line rounded-2xl p-5 sm:p-8 shadow-xs print-panel">
             <ReportKop title="Laporan Neraca" />
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -977,7 +977,7 @@ export default function ReportsView({
                 <div className="overflow-x-auto">
                   <table className="w-full text-xs border-collapse">
                     <thead>
-                      <tr className="bg-slate-900 text-white uppercase">
+                      <tr className="bg-ink text-white uppercase">
                         <th className="py-2.5 px-3.5 text-left font-bold w-20">
                           Kode
                         </th>
@@ -989,8 +989,8 @@ export default function ReportsView({
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
-                      <tr className="bg-slate-100 font-bold text-ink">
+                    <tbody className="divide-y divide-line">
+                      <tr className="bg-soft font-bold text-ink">
                         <td className="py-2 px-3.5 font-mono">1100</td>
                         <td className="py-2 px-3.5 uppercase" colSpan={2}>
                           Aktiva Lancar
@@ -1011,7 +1011,7 @@ export default function ReportsView({
                             <td
                               className={`py-2.5 px-3.5 text-right font-mono font-semibold whitespace-nowrap ${
                                 balance < 0
-                                  ? "text-rose-600"
+                                  ? "text-danger"
                                   : "text-ink"
                               }`}
                             >
@@ -1024,12 +1024,12 @@ export default function ReportsView({
                         <td colSpan={2} className="py-2.5 px-3.5 uppercase">
                           JUMLAH AKTIVA LANCAR
                         </td>
-                        <td className="py-2.5 px-3.5 text-right font-mono text-blue-800 whitespace-nowrap">
+                        <td className="py-2.5 px-3.5 text-right font-mono text-info whitespace-nowrap">
                           {formatMoney(balanceSheet.totalCurrentAssets)}
                         </td>
                       </tr>
 
-                      <tr className="bg-slate-100 font-bold text-ink">
+                      <tr className="bg-soft font-bold text-ink">
                         <td className="py-2 px-3.5 font-mono">1200</td>
                         <td className="py-2 px-3.5 uppercase" colSpan={2}>
                           Aktiva Tetap
@@ -1048,7 +1048,7 @@ export default function ReportsView({
                           </td>
                           <td
                             className={`py-2.5 px-3.5 text-right font-mono font-semibold whitespace-nowrap ${
-                              balance < 0 ? "text-rose-600" : "text-ink"
+                              balance < 0 ? "text-danger" : "text-ink"
                             }`}
                           >
                             {formatMoney(balance)}
@@ -1059,7 +1059,7 @@ export default function ReportsView({
                         <td colSpan={2} className="py-2.5 px-3.5 uppercase">
                           JUMLAH AKTIVA TETAP
                         </td>
-                        <td className="py-2.5 px-3.5 text-right font-mono text-blue-800 whitespace-nowrap">
+                        <td className="py-2.5 px-3.5 text-right font-mono text-info whitespace-nowrap">
                           {formatMoney(balanceSheet.totalFixedAssets)}
                         </td>
                       </tr>
@@ -1067,9 +1067,9 @@ export default function ReportsView({
                   </table>
                 </div>
 
-                <div className="bg-slate-900 text-white p-4 flex items-center justify-between text-xs font-extrabold">
+                <div className="bg-ink text-white p-4 flex items-center justify-between text-xs font-extrabold">
                   <span>TOTAL AKTIVA</span>
-                  <span className="text-emerald-300 text-sm font-mono">
+                  <span className="text-on-accent text-sm font-mono">
                     {formatMoney(balanceSheet.totalAssets)}
                   </span>
                 </div>
@@ -1080,7 +1080,7 @@ export default function ReportsView({
                 <div className="overflow-x-auto">
                   <table className="w-full text-xs border-collapse">
                     <thead>
-                      <tr className="bg-slate-900 text-white uppercase">
+                      <tr className="bg-ink text-white uppercase">
                         <th className="py-2.5 px-3.5 text-left font-bold w-20">
                           Kode
                         </th>
@@ -1092,8 +1092,8 @@ export default function ReportsView({
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
-                      <tr className="bg-slate-100 font-bold text-ink">
+                    <tbody className="divide-y divide-line">
+                      <tr className="bg-soft font-bold text-ink">
                         <td className="py-2 px-3.5 font-mono">2000</td>
                         <td className="py-2 px-3.5 uppercase" colSpan={2}>
                           Hutang
@@ -1112,7 +1112,7 @@ export default function ReportsView({
                           </td>
                           <td
                             className={`py-2.5 px-3.5 text-right font-mono font-semibold whitespace-nowrap ${
-                              balance < 0 ? "text-rose-600" : "text-ink"
+                              balance < 0 ? "text-danger" : "text-ink"
                             }`}
                           >
                             {formatMoney(balance)}
@@ -1123,12 +1123,12 @@ export default function ReportsView({
                         <td colSpan={2} className="py-2.5 px-3.5 uppercase">
                           JUMLAH HUTANG
                         </td>
-                        <td className="py-2.5 px-3.5 text-right font-mono text-blue-800 whitespace-nowrap">
+                        <td className="py-2.5 px-3.5 text-right font-mono text-info whitespace-nowrap">
                           {formatMoney(balanceSheet.totalLiabilities)}
                         </td>
                       </tr>
 
-                      <tr className="bg-slate-100 font-bold text-ink">
+                      <tr className="bg-soft font-bold text-ink">
                         <td className="py-2 px-3.5 font-mono">3000</td>
                         <td className="py-2 px-3.5 uppercase" colSpan={2}>
                           Ekuitas
@@ -1149,7 +1149,7 @@ export default function ReportsView({
                           </td>
                           <td
                             className={`py-2.5 px-3.5 text-right font-mono font-semibold whitespace-nowrap ${
-                              balance < 0 ? "text-rose-600" : "text-ink"
+                              balance < 0 ? "text-danger" : "text-ink"
                             }`}
                           >
                             {formatMoney(balance)}
@@ -1163,8 +1163,8 @@ export default function ReportsView({
                         <td
                           className={`py-2.5 px-3.5 text-right font-mono whitespace-nowrap ${
                             balanceSheet.totalEquity < 0
-                              ? "text-rose-600"
-                              : "text-blue-800"
+                              ? "text-danger"
+                              : "text-info"
                           }`}
                         >
                           {formatMoney(balanceSheet.totalEquity)}
@@ -1174,9 +1174,9 @@ export default function ReportsView({
                   </table>
                 </div>
 
-                <div className="bg-slate-900 text-white p-4 flex items-center justify-between text-xs font-extrabold">
+                <div className="bg-ink text-white p-4 flex items-center justify-between text-xs font-extrabold">
                   <span>TOTAL HUTANG + EKUITAS</span>
-                  <span className="text-emerald-300 text-sm font-mono">
+                  <span className="text-on-accent text-sm font-mono">
                     {formatMoney(balanceSheet.totalLiabilitiesAndEquity)}
                   </span>
                 </div>
@@ -1190,14 +1190,14 @@ export default function ReportsView({
                   <div
                     className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border text-xs font-extrabold ${
                       balanceSheet.isBalanced
-                        ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-                        : "bg-rose-50 border-rose-300 text-rose-800"
+                        ? "bg-success-soft border-success/30 text-success"
+                        : "bg-danger-soft border-danger/30 text-danger"
                     }`}
                   >
                     {balanceSheet.isBalanced ? (
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-success shrink-0" />
                     ) : (
-                      <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
+                      <AlertTriangle className="w-4 h-4 text-danger shrink-0" />
                     )}
                     <span>
                       STATUS NERACA:{" "}
@@ -1212,7 +1212,7 @@ export default function ReportsView({
                     onClick={() =>
                       setShowDiagnosticDetails(!showDiagnosticDetails)
                     }
-                    className="px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-canvas text-slate-700 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-2xs no-print"
+                    className="px-3 py-1.5 rounded-xl border border-line-strong bg-surface hover:bg-canvas text-ink-muted text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-2xs no-print"
                   >
                     <Calculator className="w-3.5 h-3.5 text-accent-strong" />
                     <span>
@@ -1238,7 +1238,7 @@ export default function ReportsView({
                   className={`p-4 sm:p-5 rounded-2xl border text-xs space-y-4 ${
                     balanceSheet.isBalanced
                       ? "bg-canvas border-line"
-                      : "bg-rose-50/50 border-rose-200"
+                      : "bg-danger-soft/50 border-danger/30"
                   }`}
                 >
                   <div className="flex items-center justify-between border-b pb-3 border-line">
@@ -1246,8 +1246,8 @@ export default function ReportsView({
                       <ShieldAlert
                         className={`w-4 h-4 ${
                           balanceSheet.isBalanced
-                            ? "text-emerald-600"
-                            : "text-rose-600"
+                            ? "text-success"
+                            : "text-danger"
                         }`}
                       />
                       <span className="font-extrabold uppercase text-ink">
@@ -1260,11 +1260,11 @@ export default function ReportsView({
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
-                    <div className="p-3 rounded-xl bg-white border border-line shadow-2xs">
+                    <div className="p-3 rounded-xl bg-surface border border-line shadow-2xs">
                       <div className="text-[10px] uppercase font-bold text-ink-muted">
                         Total Aktiva (Aset)
                       </div>
-                      <div className="text-sm font-extrabold text-blue-900 mt-1 font-mono">
+                      <div className="text-sm font-extrabold text-info mt-1 font-mono">
                         {formatMoney(balanceSheet.totalAssets)}
                       </div>
                       <div className="text-[10px] text-ink-subtle mt-0.5">
@@ -1273,11 +1273,11 @@ export default function ReportsView({
                       </div>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-white border border-line shadow-2xs">
+                    <div className="p-3 rounded-xl bg-surface border border-line shadow-2xs">
                       <div className="text-[10px] uppercase font-bold text-ink-muted">
                         Total Kewajiban (Hutang)
                       </div>
-                      <div className="text-sm font-extrabold text-amber-900 mt-1 font-mono">
+                      <div className="text-sm font-extrabold text-warning mt-1 font-mono">
                         {formatMoney(balanceSheet.totalLiabilities)}
                       </div>
                       <div className="text-[10px] text-ink-subtle mt-0.5">
@@ -1285,11 +1285,11 @@ export default function ReportsView({
                       </div>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-white border border-line shadow-2xs">
+                    <div className="p-3 rounded-xl bg-surface border border-line shadow-2xs">
                       <div className="text-[10px] uppercase font-bold text-ink-muted">
                         Total Ekuitas (Termasuk Laba)
                       </div>
-                      <div className="text-sm font-extrabold text-indigo-900 mt-1 font-mono">
+                      <div className="text-sm font-extrabold text-info mt-1 font-mono">
                         {formatMoney(balanceSheet.totalEquity)}
                       </div>
                       <div className="text-[10px] text-ink-subtle mt-0.5">
@@ -1308,8 +1308,8 @@ export default function ReportsView({
                     <div
                       className={`p-3 rounded-xl border shadow-2xs ${
                         balanceSheet.isBalanced
-                          ? "bg-emerald-50/70 border-emerald-200"
-                          : "bg-rose-100/70 border-rose-300"
+                          ? "bg-success-soft/70 border-success/30"
+                          : "bg-danger-soft/70 border-danger/30"
                       }`}
                     >
                       <div className="text-[10px] uppercase font-bold text-ink-muted">
@@ -1318,8 +1318,8 @@ export default function ReportsView({
                       <div
                         className={`text-sm font-extrabold mt-1 font-mono ${
                           balanceSheet.isBalanced
-                            ? "text-emerald-700"
-                            : "text-rose-700"
+                            ? "text-success"
+                            : "text-danger"
                         }`}
                       >
                         {formatMoney(Math.abs(balanceSheet.diagnostic.diff))}
@@ -1337,8 +1337,8 @@ export default function ReportsView({
                   {balanceSheet.diagnostic.unbalancedTransactions.length >
                     0 && (
                     <div className="space-y-2 pt-2 border-t border-line">
-                      <div className="font-extrabold text-rose-900 text-xs flex items-center gap-1.5">
-                        <AlertTriangle className="w-3.5 h-3.5 text-rose-600" />
+                      <div className="font-extrabold text-danger text-xs flex items-center gap-1.5">
+                        <AlertTriangle className="w-3.5 h-3.5 text-danger" />
                         <span>
                           Ditemukan{" "}
                           {
@@ -1348,21 +1348,21 @@ export default function ReportsView({
                           Transaksi Jurnal Timpang (Debit != Kredit):
                         </span>
                       </div>
-                      <div className="max-h-48 overflow-y-auto border border-rose-200 rounded-xl bg-white">
+                      <div className="max-h-48 overflow-y-auto border border-danger/30 rounded-xl bg-surface">
                         <table className="w-full text-left text-xs">
-                          <thead className="bg-rose-50 text-rose-950 font-bold sticky top-0">
+                          <thead className="bg-danger-soft text-danger font-bold sticky top-0">
                             <tr>
                               <th className="py-2 px-3">ID / Bukti</th>
                               <th className="py-2 px-3">Tanggal</th>
                               <th className="py-2 px-3">Keterangan</th>
                               <th className="py-2 px-3 text-right">Debit</th>
                               <th className="py-2 px-3 text-right">Kredit</th>
-                              <th className="py-2 px-3 text-right text-rose-700">
+                              <th className="py-2 px-3 text-right text-danger">
                                 Selisih
                               </th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-rose-100">
+                          <tbody className="divide-y divide-danger/30">
                             {balanceSheet.diagnostic.unbalancedTransactions.map(
                               (tx) => (
                                 <tr key={tx.id}>
@@ -1381,7 +1381,7 @@ export default function ReportsView({
                                   <td className="py-2 px-3 text-right font-mono">
                                     {formatMoney(tx.credit)}
                                   </td>
-                                  <td className="py-2 px-3 text-right font-mono font-extrabold text-rose-700">
+                                  <td className="py-2 px-3 text-right font-mono font-extrabold text-danger">
                                     {formatMoney(tx.diff)}
                                   </td>
                                 </tr>
@@ -1394,14 +1394,14 @@ export default function ReportsView({
                   )}
 
                   {balanceSheet.diagnostic.unmappedAccounts.length > 0 && (
-                    <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 space-y-1">
-                      <div className="font-extrabold text-xs flex items-center gap-1.5 text-amber-900">
-                        <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
+                    <div className="p-3 rounded-xl bg-warning-soft border border-warning/30 text-warning space-y-1">
+                      <div className="font-extrabold text-xs flex items-center gap-1.5 text-warning">
+                        <AlertTriangle className="w-3.5 h-3.5 text-warning" />
                         <span>
                           Kode Akun Transaksi Belum Terdaftar di Bagan Akun:
                         </span>
                       </div>
-                      <div className="font-mono text-xs text-amber-900">
+                      <div className="font-mono text-xs text-warning">
                         {balanceSheet.diagnostic.unmappedAccounts.join(", ")}
                       </div>
                     </div>
@@ -1415,13 +1415,13 @@ export default function ReportsView({
 
       {/* TAB 2: LABA RUGI (INCOME STATEMENT) */}
       {activeTab === "labarugi" && (
-        <div className="bg-white border border-line rounded-2xl p-5 sm:p-8 shadow-xs max-w-4xl mx-auto print-panel">
+        <div className="bg-surface border border-line rounded-2xl p-5 sm:p-8 shadow-xs max-w-4xl mx-auto print-panel">
           <ReportKop title="Laporan Laba Rugi" />
 
           <div className="overflow-x-auto">
             <table className="w-full text-xs border-collapse">
               <thead>
-                <tr className="bg-slate-900 text-white uppercase">
+                <tr className="bg-ink text-white uppercase">
                   <th className="py-2.5 px-3.5 text-left font-bold w-24">
                     Kode
                   </th>
@@ -1433,8 +1433,8 @@ export default function ReportsView({
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
-                <tr className="bg-slate-100 font-bold text-ink">
+              <tbody className="divide-y divide-line">
+                <tr className="bg-soft font-bold text-ink">
                   <td className="py-2 px-3.5 font-mono">4000</td>
                   <td className="py-2 px-3.5 uppercase" colSpan={2}>
                     Pendapatan
@@ -1457,12 +1457,12 @@ export default function ReportsView({
                   <td colSpan={2} className="py-2.5 px-3.5">
                     Jumlah Pendapatan
                   </td>
-                  <td className="py-2.5 px-3.5 text-right font-mono text-blue-800 whitespace-nowrap">
+                  <td className="py-2.5 px-3.5 text-right font-mono text-info whitespace-nowrap">
                     {formatMoney(incomeStatement.totalRevenue)}
                   </td>
                 </tr>
 
-                <tr className="bg-slate-100 font-bold text-ink">
+                <tr className="bg-soft font-bold text-ink">
                   <td className="py-2 px-3.5 font-mono">5000</td>
                   <td className="py-2 px-3.5 uppercase" colSpan={2}>
                     Beban Project (HPP, Biaya Kirim, PADI)
@@ -1492,22 +1492,22 @@ export default function ReportsView({
                   </td>
                 </tr>
 
-                <tr className="bg-amber-50/80 font-extrabold text-ink border-y border-amber-200">
+                <tr className="bg-warning-soft/80 font-extrabold text-ink border-y border-warning/30">
                   <td colSpan={2} className="py-3 px-3.5 uppercase">
                     Laba Kotor (Gross Profit)
                   </td>
                   <td
                     className={`py-3 px-3.5 text-right font-mono whitespace-nowrap ${
                       incomeStatement.grossProfit < 0
-                        ? "text-rose-600"
-                        : "text-emerald-700"
+                        ? "text-danger"
+                        : "text-success"
                     }`}
                   >
                     {formatMoney(incomeStatement.grossProfit)}
                   </td>
                 </tr>
 
-                <tr className="bg-slate-100 font-bold text-ink">
+                <tr className="bg-soft font-bold text-ink">
                   <td className="py-2 px-3.5 font-mono">51xx</td>
                   <td className="py-2 px-3.5 uppercase" colSpan={2}>
                     Beban Operasional
@@ -1544,8 +1544,8 @@ export default function ReportsView({
                   <td
                     className={`py-3 px-3.5 text-right font-mono whitespace-nowrap ${
                       incomeStatement.profitBeforeTax < 0
-                        ? "text-rose-600"
-                        : "text-emerald-700"
+                        ? "text-danger"
+                        : "text-success"
                     }`}
                   >
                     {formatMoney(incomeStatement.profitBeforeTax)}
@@ -1553,22 +1553,22 @@ export default function ReportsView({
                 </tr>
                 <tr className="hover:bg-canvas">
                   <td className="py-2.5 px-3.5 font-mono text-ink-subtle">-</td>
-                  <td className="py-2.5 px-3.5 text-slate-700">
+                  <td className="py-2.5 px-3.5 text-ink-muted">
                     Beban PPh 21
                   </td>
-                  <td className="py-2.5 px-3.5 text-right font-mono font-semibold text-slate-700 whitespace-nowrap">
+                  <td className="py-2.5 px-3.5 text-right font-mono font-semibold text-ink-muted whitespace-nowrap">
                     {formatMoney(incomeStatement.pph21Expense)}
                   </td>
                 </tr>
-                <tr className="bg-slate-900 text-white font-extrabold text-sm">
+                <tr className="bg-ink text-white font-extrabold text-sm">
                   <td colSpan={2} className="py-3.5 px-3.5 uppercase">
                     LABA SETELAH PAJAK (LABA BERSIH)
                   </td>
                   <td
                     className={`py-3.5 px-3.5 text-right font-mono whitespace-nowrap ${
                       incomeStatement.netProfitAfterTax < 0
-                        ? "text-rose-300"
-                        : "text-emerald-300"
+                        ? "text-on-accent"
+                        : "text-on-accent"
                     }`}
                   >
                     {formatMoney(incomeStatement.netProfitAfterTax)}
@@ -1587,7 +1587,7 @@ export default function ReportsView({
       {/* TAB 3: BUKU BESAR (GENERAL LEDGER) */}
       {activeTab === "bukubesar" && (
         <div className="space-y-4">
-          <div className="bg-white border border-line rounded-2xl p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+          <div className="bg-surface border border-line rounded-2xl p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
             <div className="flex items-center gap-1.5">
               <h3 className="text-sm font-bold text-ink">
                 Filter Akun Buku Besar
@@ -1598,7 +1598,7 @@ export default function ReportsView({
               aria-label="Pilih Akun Buku Besar"
               value={selectedLedgerAccount}
               onChange={(e) => handleLedgerAccountChange(e.target.value)}
-              className="px-3.5 py-2 text-base sm:text-xs border border-slate-300 rounded-xl bg-white font-semibold"
+              className="px-3.5 py-2 text-base sm:text-xs border border-line-strong rounded-xl bg-surface font-semibold"
             >
               <option value="ALL_ACTIVE">Semua Akun Bermutasi</option>
               <option value="ALL">
@@ -1613,16 +1613,16 @@ export default function ReportsView({
           </div>
 
           {ledgers.length === 0 ? (
-            <div className="bg-white border border-line rounded-2xl p-10 text-center text-xs text-ink-muted">
+            <div className="bg-surface border border-line rounded-2xl p-10 text-center text-xs text-ink-muted">
               Tidak ada mutasi akun pada filter periode yang dipilih.
             </div>
           ) : (
             ledgers.map((ledger) => (
               <div
                 key={ledger.account.code}
-                className="bg-white border border-line rounded-2xl overflow-hidden shadow-xs print-panel"
+                className="bg-surface border border-line rounded-2xl overflow-hidden shadow-xs print-panel"
               >
-                <div className="bg-slate-900 text-white px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div className="bg-ink text-white px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
                     <span className="px-2.5 py-0.5 rounded bg-accent-strong font-mono text-xs font-extrabold">
                       {ledger.account.code}
@@ -1632,7 +1632,7 @@ export default function ReportsView({
                     </span>
                   </div>
                   <div className="flex flex-wrap items-center gap-4 text-xs font-bold">
-                    <span className="text-slate-300">
+                    <span className="text-ink-subtle">
                       Saldo Awal:{" "}
                       <span className="font-mono text-white">
                         {formatMoney(ledger.openingBalance)}
@@ -1640,7 +1640,7 @@ export default function ReportsView({
                     </span>
                     <span>
                       Saldo Akhir:{" "}
-                      <span className="text-emerald-300 font-mono ml-1">
+                      <span className="text-on-accent font-mono ml-1">
                         {formatMoney(ledger.closingBalance)}
                       </span>
                     </span>
@@ -1674,7 +1674,7 @@ export default function ReportsView({
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-line">
                       {ledger.entries.length === 0 ? (
                         <tr>
                           <td
@@ -1718,7 +1718,7 @@ export default function ReportsView({
                       )}
                     </tbody>
                     <tfoot>
-                      <tr className="bg-slate-100 font-bold text-ink border-t border-line">
+                      <tr className="bg-soft font-bold text-ink border-t border-line">
                         <td
                           colSpan={4}
                           className="py-2.5 px-3.5 text-right uppercase"
@@ -1732,7 +1732,7 @@ export default function ReportsView({
                         <td className="py-2.5 px-3.5 text-right font-mono whitespace-nowrap">
                           {formatMoney(ledger.totalCredit)}
                         </td>
-                        <td className="py-2.5 px-3.5 text-right font-mono text-blue-800 whitespace-nowrap">
+                        <td className="py-2.5 px-3.5 text-right font-mono text-info whitespace-nowrap">
                           {formatMoney(ledger.closingBalance)}
                         </td>
                       </tr>
@@ -1749,11 +1749,11 @@ export default function ReportsView({
       {activeTab === "hutang_piutang" && (
         <div className="space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 no-print">
-            <div className="p-4 rounded-2xl bg-white border border-line shadow-xs">
+            <div className="p-4 rounded-2xl bg-surface border border-line shadow-xs">
               <span className="text-[11px] font-bold text-ink-muted uppercase tracking-wider block mb-1">
                 Total Sisa Hutang
               </span>
-              <span className="text-xl font-extrabold text-rose-600 font-mono">
+              <span className="text-xl font-extrabold text-danger font-mono">
                 {formatMoney(debtSummary.totalHutang)}
               </span>
               <p className="text-[10px] text-ink-subtle mt-1">
@@ -1761,11 +1761,11 @@ export default function ReportsView({
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white border border-line shadow-xs">
+            <div className="p-4 rounded-2xl bg-surface border border-line shadow-xs">
               <span className="text-[11px] font-bold text-ink-muted uppercase tracking-wider block mb-1">
                 Total Sisa Piutang
               </span>
-              <span className="text-xl font-extrabold text-emerald-600 font-mono">
+              <span className="text-xl font-extrabold text-success font-mono">
                 {formatMoney(debtSummary.totalPiutang)}
               </span>
               <p className="text-[10px] text-ink-subtle mt-1">
@@ -1773,7 +1773,7 @@ export default function ReportsView({
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white border border-line shadow-xs">
+            <div className="p-4 rounded-2xl bg-surface border border-line shadow-xs">
               <span className="text-[11px] font-bold text-ink-muted uppercase tracking-wider block mb-1">
                 Total Rekening Terdaftar
               </span>
@@ -1786,7 +1786,7 @@ export default function ReportsView({
             </div>
           </div>
 
-          <div className="bg-white border border-line rounded-2xl p-5 sm:p-6 shadow-xs space-y-5 print-panel">
+          <div className="bg-surface border border-line rounded-2xl p-5 sm:p-6 shadow-xs space-y-5 print-panel">
             <ReportKop title="Rekapitulasi Hutang & Piutang" />
 
             {debtSummary.accountReconciliation.length > 0 && (
@@ -1829,12 +1829,12 @@ export default function ReportsView({
                       key={rec.accountCode}
                       className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-bold ${
                         matchesCoa
-                          ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-                          : "bg-canvas border-line text-slate-700"
+                          ? "bg-success-soft border-success/30 text-success"
+                          : "bg-canvas border-line text-ink-muted"
                       }`}
                     >
                       {matchesCoa && (
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-success" />
                       )}
                       <span>
                         Akun COA {rec.accountCode}:{" "}
@@ -1865,7 +1865,7 @@ export default function ReportsView({
             <div className="overflow-x-auto rounded-xl border border-line">
               <table className="w-full text-xs border-collapse">
                 <thead>
-                  <tr className="bg-slate-900 text-white uppercase text-[11px]">
+                  <tr className="bg-ink text-white uppercase text-[11px]">
                     <th className="py-3 px-4 text-left font-bold">Kode</th>
                     <th className="py-3 px-4 text-left font-bold">Tipe</th>
                     <th className="py-3 px-4 text-left font-bold">Atas Nama</th>
@@ -1887,7 +1887,7 @@ export default function ReportsView({
                     <th className="py-3 px-4 text-center font-bold">Mutasi</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-line">
                   {debtSummary.rows.length === 0 ? (
                     <tr>
                       <td
@@ -1917,8 +1917,8 @@ export default function ReportsView({
                             <span
                               className={`px-2 py-0.5 rounded font-bold text-[10px] ${
                                 item.type === "PIUTANG"
-                                  ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                                  : "bg-rose-50 text-rose-700 border border-rose-200"
+                                  ? "bg-success-soft text-success border border-success/30"
+                                  : "bg-danger-soft text-danger border border-danger/30"
                               }`}
                             >
                               {item.type}
@@ -1935,10 +1935,10 @@ export default function ReportsView({
                           <td className="py-3 px-4 text-right font-mono text-ink-muted whitespace-nowrap">
                             {formatMoney(item.openingBalance)}
                           </td>
-                          <td className="py-3 px-4 text-right font-mono text-slate-700 whitespace-nowrap">
+                          <td className="py-3 px-4 text-right font-mono text-ink-muted whitespace-nowrap">
                             {formatMoney(addition)}
                           </td>
-                          <td className="py-3 px-4 text-right font-mono text-emerald-700 whitespace-nowrap">
+                          <td className="py-3 px-4 text-right font-mono text-success whitespace-nowrap">
                             {formatMoney(payment)}
                           </td>
                           <td className="py-3 px-4 text-right font-mono font-extrabold text-ink whitespace-nowrap">
@@ -1951,7 +1951,7 @@ export default function ReportsView({
                                 onClick={() =>
                                   handleDrillDownLedger(item.accountCode)
                                 }
-                                className="px-2 py-0.5 rounded bg-accent-soft hover:bg-blue-100 text-accent-strong font-bold cursor-pointer transition"
+                                className="px-2 py-0.5 rounded bg-accent-soft hover:bg-info-soft text-accent-strong font-bold cursor-pointer transition"
                                 title={`Lihat Buku Besar akun ${item.accountCode}`}
                               >
                                 {item.accountCode}
@@ -1982,7 +1982,7 @@ export default function ReportsView({
       {activeTab === "pajak" && (
         <div>
           {taxPanelSlot || (
-            <div className="bg-white border border-line rounded-2xl p-8 text-center space-y-2 shadow-xs">
+            <div className="bg-surface border border-line rounded-2xl p-8 text-center space-y-2 shadow-xs">
               <div className="w-11 h-11 rounded-2xl bg-accent-soft text-accent-strong flex items-center justify-center mx-auto">
                 <ReceiptText className="w-5 h-5" />
               </div>

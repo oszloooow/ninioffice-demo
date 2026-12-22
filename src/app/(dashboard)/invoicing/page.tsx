@@ -17,13 +17,13 @@ export default async function InvoicingPage() {
   if (!hasPermission(session, "invoicing.read")) {
     return (
       <div className="max-w-3xl mx-auto p-6">
-        <div className="bg-rose-50 border border-rose-200 rounded-2xl p-6 flex items-start gap-3">
-          <Lock className="w-6 h-6 text-rose-600 shrink-0 mt-0.5" />
+        <div className="bg-danger-soft border border-danger/30 rounded-2xl p-6 flex items-start gap-3">
+          <Lock className="w-6 h-6 text-danger shrink-0 mt-0.5" />
           <div>
-            <h2 className="text-base font-bold text-rose-900">
+            <h2 className="text-base font-bold text-danger">
               Akses Terbatas
             </h2>
-            <p className="text-xs text-rose-700 mt-1">
+            <p className="text-xs text-danger mt-1">
               Anda tidak memiliki izin untuk melihat halaman Invoicing PO.
             </p>
           </div>

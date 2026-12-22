@@ -32,13 +32,13 @@ export default function FakturKwitansiPreview({
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between bg-slate-100 p-1 rounded-xl gap-1">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between bg-soft p-1 rounded-xl gap-1">
         <Button variant="unstyled"
           type="button"
           onClick={() => setActivePage("KWITANSI")}
           className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
             activePage === "KWITANSI"
-              ? "bg-white text-accent-strong shadow-xs"
+              ? "bg-surface text-accent-strong shadow-xs"
               : "text-ink-muted hover:text-ink"
           }`}
         >
@@ -51,7 +51,7 @@ export default function FakturKwitansiPreview({
           onClick={() => setActivePage("FAKTUR")}
           className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
             activePage === "FAKTUR"
-              ? "bg-white text-accent-strong shadow-xs"
+              ? "bg-surface text-accent-strong shadow-xs"
               : "text-ink-muted hover:text-ink"
           }`}
         >
@@ -60,8 +60,8 @@ export default function FakturKwitansiPreview({
         </Button>
       </div>
 
-      <div className="bg-slate-200 p-2.5 sm:p-4 rounded-2xl overflow-x-auto">
-        <div className="w-full min-w-[500px] max-w-[650px] mx-auto bg-white text-ink shadow-md rounded-sm border border-slate-300 flex flex-col justify-between min-h-[750px] p-5 sm:p-8 text-xs relative font-sans leading-relaxed overflow-hidden">
+      <div className="bg-soft p-2.5 sm:p-4 rounded-2xl overflow-x-auto">
+        <div className="w-full min-w-[500px] max-w-[650px] mx-auto bg-surface text-ink shadow-md rounded-sm border border-line-strong flex flex-col justify-between min-h-[750px] p-5 sm:p-8 text-xs relative font-sans leading-relaxed overflow-hidden">
           <div className="-mx-6 sm:-mx-8 -mt-6 sm:-mt-8 mb-5">
             {headerUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -90,7 +90,7 @@ export default function FakturKwitansiPreview({
                     {data.clientAddressCity}
                   </div>
                 </div>
-                <div className="text-right text-slate-700">
+                <div className="text-right text-ink-muted">
                   {data.dateFormatted}
                 </div>
               </div>
@@ -111,10 +111,10 @@ export default function FakturKwitansiPreview({
                 </div>
               </div>
 
-              <div className="border-t border-b border-slate-800 pt-1 pb-1">
+              <div className="border-t border-b border-ink pt-1 pb-1">
                 <table className="w-full text-xs">
                   <thead>
-                    <tr className="border-b border-slate-800 text-[11px] font-bold">
+                    <tr className="border-b border-ink text-[11px] font-bold">
                       <th className="py-1 text-left w-8">No.</th>
                       <th className="py-1 text-left w-20">Banyaknya</th>
                       <th className="py-1 text-left">Nama Barang</th>
@@ -122,7 +122,7 @@ export default function FakturKwitansiPreview({
                       <th className="py-1 text-right w-28">J u m l a h</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-200">
+                  <tbody className="divide-y divide-line">
                     {data.items.map((it) => (
                       <tr key={it.no} className="align-top">
                         <td className="py-1.5">{it.no}.</td>
@@ -162,7 +162,7 @@ export default function FakturKwitansiPreview({
                       </div>
                     </>
                   )}
-                  <div className="flex justify-between pt-1 border-t border-slate-800 font-bold text-sm">
+                  <div className="flex justify-between pt-1 border-t border-ink font-bold text-sm">
                     <span>Jumlah Rp.</span>
                     <span className="font-mono font-black text-ink">
                       {formatPdfCurrency(data.total)}
@@ -206,7 +206,7 @@ export default function FakturKwitansiPreview({
                   No :{" "}
                   <span className="font-mono">{data.invoiceNumber || "-"}</span>
                 </div>
-                <div className="text-slate-700 font-mono">
+                <div className="text-ink-muted font-mono">
                   No. Vendor : {data.vendorNumber}
                 </div>
               </div>
@@ -237,7 +237,7 @@ export default function FakturKwitansiPreview({
                       <span className="font-mono">{data.poNumber}</span>
                     </div>
                     {data.paymentNote && (
-                      <div className="text-slate-700 text-[11px]">
+                      <div className="text-ink-muted text-[11px]">
                         {data.paymentNote}
                       </div>
                     )}
@@ -259,7 +259,7 @@ export default function FakturKwitansiPreview({
                 </div>
 
                 <div className="text-right flex flex-col justify-between min-h-[115px] min-w-[160px]">
-                  <div className="text-slate-700 text-xs">
+                  <div className="text-ink-muted text-xs">
                     {data.dateFormatted}
                   </div>
                   <SignatureStampOverlay

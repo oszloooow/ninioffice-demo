@@ -393,7 +393,7 @@ export default function UsersView({
           <Button variant="unstyled"
             type="button"
             onClick={() => setShowProfileModal(true)}
-            className="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-canvas text-slate-700 font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer transition"
+            className="px-3.5 py-2 rounded-xl border border-line-strong bg-surface hover:bg-canvas text-ink-muted font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer transition"
           >
             <UserIcon className="w-4 h-4 text-accent-strong" />
             <span>Profil Saya</span>
@@ -416,22 +416,22 @@ export default function UsersView({
           role="alert"
           className={`p-3.5 rounded-xl text-xs font-semibold flex items-center justify-between gap-3 border ${
             banner.type === "success"
-              ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-              : "bg-rose-50 border-rose-200 text-rose-800"
+              ? "bg-success-soft border-success/30 text-success"
+              : "bg-danger-soft border-danger/30 text-danger"
           }`}
         >
           <div className="flex items-center gap-2">
             {banner.type === "success" ? (
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-success shrink-0" />
             ) : (
-              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+              <AlertCircle className="w-4 h-4 text-danger shrink-0" />
             )}
             <span>{banner.text}</span>
           </div>
           <Button variant="unstyled"
             type="button"
             onClick={() => setBanner(null)}
-            className="p-1 rounded-lg hover:bg-black/5 cursor-pointer"
+            className="p-1 rounded-lg hover:bg-ink/5 cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
           </Button>
@@ -439,7 +439,7 @@ export default function UsersView({
       )}
 
       {/* Role Legend + Search */}
-      <div className="bg-white border border-line rounded-2xl p-4 shadow-xs space-y-3">
+      <div className="bg-surface border border-line rounded-2xl p-4 shadow-xs space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="text-[11px] font-bold text-ink-subtle uppercase flex items-center gap-1.5">
             <Shield className="w-3.5 h-3.5 text-accent-strong" />
@@ -452,7 +452,7 @@ export default function UsersView({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari nama, username, atau role..."
-              className="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-xl bg-white text-ink"
+              className="w-full pl-8 pr-3 py-1.5 text-xs border border-line-strong rounded-xl bg-surface text-ink"
             />
           </div>
         </div>
@@ -475,7 +475,7 @@ export default function UsersView({
 
       {/* Create / Edit User Form */}
       {showForm && canManage && (
-        <div className="bg-white border-2 border-accent/30 rounded-2xl p-5 shadow-sm space-y-4">
+        <div className="bg-surface border-2 border-accent/30 rounded-2xl p-5 shadow-sm space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold text-ink">
               {editId ? `Edit User: ${name}` : "Buat Akun User Baru"}
@@ -493,7 +493,7 @@ export default function UsersView({
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               <div>
                 <label className="block font-bold text-ink-muted mb-1">
-                  Username Login <span className="text-rose-500">*</span>
+                  Username Login <span className="text-danger">*</span>
                 </label>
                 <Input unstyled
                   type="text"
@@ -502,17 +502,17 @@ export default function UsersView({
                   value={username}
                   onChange={(e) => setUsername(e.target.value.toLowerCase())}
                   placeholder="budi_finance"
-                  className={`w-full px-3 py-2 border border-slate-300 rounded-lg font-mono ${
+                  className={`w-full px-3 py-2 border border-line-strong rounded-lg font-mono ${
                     editId
-                      ? "bg-slate-100 text-ink-muted cursor-not-allowed"
-                      : "bg-white text-ink"
+                      ? "bg-soft text-ink-muted cursor-not-allowed"
+                      : "bg-surface text-ink"
                   }`}
                 />
               </div>
 
               <div>
                 <label className="block font-bold text-ink-muted mb-1">
-                  Nama Lengkap <span className="text-rose-500">*</span>
+                  Nama Lengkap <span className="text-danger">*</span>
                 </label>
                 <Input unstyled
                   type="text"
@@ -520,7 +520,7 @@ export default function UsersView({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Nama Lengkap"
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg font-bold text-ink"
+                  className="w-full px-3 py-2 border border-line-strong rounded-lg font-bold text-ink"
                 />
               </div>
 
@@ -533,7 +533,7 @@ export default function UsersView({
                   value={email}
                   onChange={(e) => setEmail(e.target.value.toLowerCase())}
                   placeholder="Kosongkan jika login username saja"
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-ink"
+                  className="w-full px-3 py-2 border border-line-strong rounded-lg text-ink"
                 />
               </div>
 
@@ -546,7 +546,7 @@ export default function UsersView({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+62 812-3456-7890"
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg font-mono text-ink"
+                  className="w-full px-3 py-2 border border-line-strong rounded-lg font-mono text-ink"
                 />
               </div>
 
@@ -559,7 +559,7 @@ export default function UsersView({
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Otomatis dari role"
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-ink"
+                  className="w-full px-3 py-2 border border-line-strong rounded-lg text-ink"
                 />
               </div>
 
@@ -581,7 +581,7 @@ export default function UsersView({
 
             {/* Personal Bank */}
             <div className="p-3 bg-canvas border border-line rounded-xl space-y-2">
-              <div className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+              <div className="text-xs font-bold text-ink-muted flex items-center gap-1.5">
                 <CreditCard className="w-3.5 h-3.5 text-accent-strong" />
                 <span>
                   Rekening Bank Pribadi (Otomatis Prefill di Form Pengajuan Dana)
@@ -595,7 +595,7 @@ export default function UsersView({
                   <select
                     value={bankName}
                     onChange={(e) => setBankName(e.target.value)}
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white font-semibold text-ink cursor-pointer"
+                    className="w-full px-3 py-2 border border-line-strong rounded-lg bg-surface font-semibold text-ink cursor-pointer"
                   >
                     <option value="">-- Pilih Bank --</option>
                     {!hasCurrentBankInList && (
@@ -617,7 +617,7 @@ export default function UsersView({
                     value={accountNumber}
                     onChange={(e) => setAccountNumber(e.target.value)}
                     placeholder="Contoh: 8420918234"
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white font-mono font-bold text-ink"
+                    className="w-full px-3 py-2 border border-line-strong rounded-lg bg-surface font-mono font-bold text-ink"
                   />
                 </div>
                 <div>
@@ -629,7 +629,7 @@ export default function UsersView({
                     value={accountHolder}
                     onChange={(e) => setAccountHolder(e.target.value)}
                     placeholder={name || "Nama Pemilik Rekening"}
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white font-semibold text-ink"
+                    className="w-full px-3 py-2 border border-line-strong rounded-lg bg-surface font-semibold text-ink"
                   />
                 </div>
               </div>
@@ -650,7 +650,7 @@ export default function UsersView({
                       onClick={() => toggleRoleInForm(r.code)}
                       className={`p-2.5 rounded-xl border text-left transition flex items-start gap-2.5 cursor-pointer ${
                         checked
-                          ? "border-blue-600 bg-accent-soft/70"
+                          ? "border-info bg-accent-soft/70"
                           : "border-line hover:bg-canvas"
                       }`}
                     >
@@ -658,7 +658,7 @@ export default function UsersView({
                         className={`w-4 h-4 rounded flex items-center justify-center mt-0.5 shrink-0 ${
                           checked
                             ? "bg-accent-strong text-white"
-                            : "border border-slate-300 bg-white"
+                            : "border border-line-strong bg-surface"
                         }`}
                       >
                         {checked && <Check className="w-3 h-3" />}
@@ -677,7 +677,7 @@ export default function UsersView({
 
             <div className="pt-2 border-t border-line flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-4">
-                <label className="inline-flex items-center gap-2 cursor-pointer font-semibold text-slate-700">
+                <label className="inline-flex items-center gap-2 cursor-pointer font-semibold text-ink-muted">
                   <input
                     type="checkbox"
                     checked={active}
@@ -685,7 +685,7 @@ export default function UsersView({
                   />
                   <span>Akun Aktif</span>
                 </label>
-                <label className="inline-flex items-center gap-2 cursor-pointer font-semibold text-slate-700">
+                <label className="inline-flex items-center gap-2 cursor-pointer font-semibold text-ink-muted">
                   <input
                     type="checkbox"
                     disabled={!email.trim()}
@@ -699,7 +699,7 @@ export default function UsersView({
                 <Button variant="unstyled"
                   type="button"
                   onClick={() => setShowForm(false)}
-                  className="px-4 py-2 border border-slate-300 rounded-xl text-ink-muted font-semibold cursor-pointer"
+                  className="px-4 py-2 border border-line-strong rounded-xl text-ink-muted font-semibold cursor-pointer"
                 >
                   Batal
                 </Button>
@@ -735,8 +735,8 @@ export default function UsersView({
           return (
             <div
               key={u.id}
-              className={`bg-white border rounded-2xl p-4 shadow-xs flex flex-col justify-between gap-3 ${
-                !u.active ? "border-rose-200 bg-rose-50/20 opacity-85" : "border-line"
+              className={`bg-surface border rounded-2xl p-4 shadow-xs flex flex-col justify-between gap-3 ${
+                !u.active ? "border-danger/30 bg-danger-soft/20 opacity-85" : "border-line"
               }`}
             >
               <div className="flex items-start justify-between gap-2">
@@ -749,12 +749,12 @@ export default function UsersView({
                       @{u.username}
                     </span>
                     {!u.active && (
-                      <span className="px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-[10px] font-bold">
+                      <span className="px-2 py-0.5 rounded bg-danger-soft text-danger text-[10px] font-bold">
                         NONAKTIF
                       </span>
                     )}
                     {isProtected && (
-                      <span className="px-2 py-0.5 rounded bg-slate-800 text-white text-[10px] font-bold">
+                      <span className="px-2 py-0.5 rounded bg-ink text-white text-[10px] font-bold">
                         SYSTEM DEVELOPER
                       </span>
                     )}
@@ -770,22 +770,22 @@ export default function UsersView({
                     <Mail className="w-3.5 h-3.5 text-ink-subtle shrink-0" />
                     {u.email ? (
                       <div className="flex items-center gap-1.5">
-                        <span className="font-mono text-slate-700">
+                        <span className="font-mono text-ink-muted">
                           {u.email}
                         </span>
                         {u.emailVerified ? (
-                          <span className="px-1.5 py-0.5 rounded text-[9px] font-black bg-emerald-100 text-emerald-800 border border-emerald-200 inline-flex items-center gap-0.5">
+                          <span className="px-1.5 py-0.5 rounded text-[9px] font-black bg-success-soft text-success border border-success/30 inline-flex items-center gap-0.5">
                             <ShieldCheck className="w-2.5 h-2.5" />
                             Verified
                           </span>
                         ) : (
-                          <span className="px-1.5 py-0.5 rounded text-[9px] font-black bg-amber-100 text-amber-800 border border-amber-200">
+                          <span className="px-1.5 py-0.5 rounded text-[9px] font-black bg-warning-soft text-warning border border-warning/30">
                             Not Verified
                           </span>
                         )}
                       </div>
                     ) : (
-                      <span className="text-amber-600 italic">
+                      <span className="text-warning italic">
                         Email belum didaftarkan
                       </span>
                     )}
@@ -794,13 +794,13 @@ export default function UsersView({
                   {u.phone && (
                     <div className="flex items-center gap-1.5 text-[11px] text-ink-muted mt-0.5">
                       <Phone className="w-3.5 h-3.5 text-ink-subtle shrink-0" />
-                      <span className="font-mono text-slate-700">{u.phone}</span>
+                      <span className="font-mono text-ink-muted">{u.phone}</span>
                     </div>
                   )}
 
                   {u.bankName && u.accountNumber && (
                     <div className="flex items-center gap-1.5 text-[11px] text-ink-muted mt-0.5 flex-wrap">
-                      <CreditCard className="w-3.5 h-3.5 text-blue-500 shrink-0" />
+                      <CreditCard className="w-3.5 h-3.5 text-info shrink-0" />
                       <span className="font-mono text-ink font-semibold">
                         {u.bankName} - {u.accountNumber}
                       </span>
@@ -812,7 +812,7 @@ export default function UsersView({
 
                   <div className="text-[11px] text-ink-muted mt-1">
                     {u.roleCodes.length === 0 ? (
-                      <span className="text-amber-600 font-semibold">
+                      <span className="text-warning font-semibold">
                         Role masih kosong
                       </span>
                     ) : (
@@ -840,8 +840,8 @@ export default function UsersView({
                           onClick={() => toggleUserActive(u)}
                           className={`p-1.5 rounded-lg cursor-pointer ${
                             u.active
-                              ? "text-ink-subtle hover:text-amber-600 hover:bg-amber-50"
-                              : "text-emerald-600 hover:bg-emerald-50"
+                              ? "text-ink-subtle hover:text-warning hover:bg-warning-soft"
+                              : "text-success hover:bg-success-soft"
                           }`}
                           title={
                             u.active ? "Nonaktifkan User" : "Aktifkan Kembali"
@@ -860,7 +860,7 @@ export default function UsersView({
                             setDeleteModalError(null);
                             setDeleteTarget(u);
                           }}
-                          className="p-1.5 text-ink-subtle hover:text-rose-600 rounded-lg hover:bg-rose-50 cursor-pointer"
+                          className="p-1.5 text-ink-subtle hover:text-danger rounded-lg hover:bg-danger-soft cursor-pointer"
                           title="Hapus User"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -872,7 +872,7 @@ export default function UsersView({
               </div>
 
               {/* Interactive Multi-Role Pills */}
-              <div className="pt-2 border-t border-slate-100 flex flex-wrap gap-1.5">
+              <div className="pt-2 border-t border-line flex flex-wrap gap-1.5">
                 {assignableRoles.map((r) => {
                   const has = u.roleCodes.includes(r.code);
                   const badgeStyle =
@@ -890,7 +890,7 @@ export default function UsersView({
                       } ${
                         has
                           ? badgeStyle
-                          : "bg-canvas text-ink-subtle border-line hover:border-slate-300 hover:text-ink-muted"
+                          : "bg-canvas text-ink-subtle border-line hover:border-line-strong hover:text-ink-muted"
                       }`}
                     >
                       {has && <Check className="w-3 h-3" />}
@@ -906,20 +906,20 @@ export default function UsersView({
 
       {/* Delete Confirmation Modal */}
       {deleteTarget && (
-        <div className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md border border-line overflow-hidden">
+        <div className="fixed inset-0 z-50 bg-ink/70 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-surface rounded-2xl shadow-2xl w-full max-w-md border border-line overflow-hidden">
             <div className="p-5 space-y-3">
               {deleteModalError && (
                 <div
                   role="alert"
-                  className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold flex items-center gap-2"
+                  className="p-3 rounded-xl bg-danger-soft border border-danger/30 text-danger text-xs font-semibold flex items-center gap-2"
                 >
-                  <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+                  <AlertCircle className="w-4 h-4 text-danger shrink-0" />
                   <span>{deleteModalError}</span>
                 </div>
               )}
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-full bg-danger-soft text-danger flex items-center justify-center shrink-0">
                   <Trash2 className="w-5 h-5" />
                 </div>
                 <div>
@@ -941,7 +941,7 @@ export default function UsersView({
                   setDeleteTarget(null);
                   setDeleteModalError(null);
                 }}
-                className="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-line-strong text-ink-muted font-semibold cursor-pointer"
               >
                 Batal
               </Button>
@@ -949,7 +949,7 @@ export default function UsersView({
                 type="button"
                 disabled={busyUserId === deleteTarget.id}
                 onClick={handleConfirmDelete}
-                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                className="px-4 py-2 rounded-xl bg-danger hover:bg-danger text-white font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
               >
                 {busyUserId === deleteTarget.id && (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />

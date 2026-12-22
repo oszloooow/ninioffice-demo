@@ -34,16 +34,16 @@ export default function ShippingLabelPreview({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted dark:text-slate-300 bg-slate-100 dark:bg-slate-800/70 px-3 py-2 rounded-xl border border-line dark:border-slate-700">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted bg-soft px-3 py-2 rounded-xl border border-line">
         <div className="font-semibold">
-          Total: <span className="text-ink dark:text-white">{expanded.length}</span> label{" "}
+          Total: <span className="text-ink">{expanded.length}</span> label{" "}
           &middot;{" "}
-          <span className="text-ink dark:text-white">{layout.totalPages}</span> halaman{" "}
+          <span className="text-ink">{layout.totalPages}</span> halaman{" "}
           <span className="text-ink-subtle">
             ({layout.pageWidthMm.toFixed(0)} &times; {layout.pageHeightMm.toFixed(0)} mm)
           </span>
         </div>
-        <div className="font-mono text-[11px] text-ink-muted dark:text-ink-subtle">
+        <div className="font-mono text-[11px] text-ink-muted">
           Ukuran label: {layout.labelWidthMm.toFixed(1)} &times; {layout.labelHeightMm.toFixed(1)} mm{" "}
           ({layout.cols}&times;{layout.rows}/hal)
         </div>
@@ -52,11 +52,11 @@ export default function ShippingLabelPreview({
       <div className="flex flex-col items-center gap-6 overflow-x-auto pb-2">
         {layout.pages.map((pageSlots, pageIdx) => (
           <div key={pageIdx} className="flex flex-col items-center gap-1.5">
-            <div className="text-[11px] font-semibold text-ink-muted dark:text-ink-subtle">
+            <div className="text-[11px] font-semibold text-ink-muted">
               Halaman {pageIdx + 1} dari {layout.totalPages}
             </div>
             <div
-              className="relative bg-white shadow-md border border-slate-300 overflow-hidden shrink-0"
+              className="relative bg-surface shadow-md border border-line-strong overflow-hidden shrink-0"
               style={{
                 width: `${pageW}px`,
                 height: `${pageH}px`,
@@ -96,7 +96,7 @@ export default function ShippingLabelPreview({
                     <React.Fragment key={`${pageIdx}-${slot.cardIndex}`}>
                       {settings.showCutLines && settings.gapMm >= 2 && (
                         <div
-                          className="absolute pointer-events-none border border-dashed border-slate-300"
+                          className="absolute pointer-events-none border border-dashed border-line-strong"
                           style={{
                             left: `${(slot.xMm - settings.gapMm / 2) * pxPerMm}px`,
                             top: `${(slot.yMm - settings.gapMm / 2) * pxPerMm}px`,
@@ -107,7 +107,7 @@ export default function ShippingLabelPreview({
                       )}
 
                       <div
-                        className="absolute border border-slate-900 bg-white text-ink flex flex-col overflow-hidden"
+                        className="absolute border border-ink bg-surface text-ink flex flex-col overflow-hidden"
                         style={{
                           left: `${left}px`,
                           top: `${top}px`,
@@ -120,7 +120,7 @@ export default function ShippingLabelPreview({
                       >
                         {/* Pengirim */}
                         <div
-                          className="border-b border-slate-900 shrink-0 overflow-hidden"
+                          className="border-b border-ink shrink-0 overflow-hidden"
                           style={{ padding: `${padY}px ${padX}px` }}
                         >
                           <div>Pengirim :</div>
@@ -129,7 +129,7 @@ export default function ShippingLabelPreview({
 
                         {/* Penerima */}
                         <div
-                          className="border-b border-slate-900 shrink-0 overflow-hidden"
+                          className="border-b border-ink shrink-0 overflow-hidden"
                           style={{
                             padding: `${padY}px ${padX}px`,
                             maxHeight: `${height * 0.52}px`,
@@ -154,7 +154,7 @@ export default function ShippingLabelPreview({
                           style={{ padding: `${padY}px ${padX}px` }}
                         >
                           {contentBlocks.length === 0 ? (
-                            <span className="text-slate-300">-</span>
+                            <span className="text-ink-subtle">-</span>
                           ) : (
                             contentBlocks.map((block, bIdx) => (
                               <div

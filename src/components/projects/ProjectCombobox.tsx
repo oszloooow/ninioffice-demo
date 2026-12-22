@@ -238,12 +238,12 @@ export default function ProjectCombobox({
       <Button variant="unstyled"
         type="button"
         onClick={() => setIsOpen((v) => !v)}
-        className="w-full min-h-[38px] px-3 py-2 text-left text-xs bg-white border border-slate-300 rounded-xl hover:border-slate-400 focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-accent transition flex items-center justify-between gap-2 cursor-pointer shadow-2xs"
+        className="w-full min-h-[38px] px-3 py-2 text-left text-xs bg-surface border border-line-strong rounded-xl hover:border-line-strong focus:outline-hidden focus:ring-2 focus:ring-accent/20 focus:border-accent transition flex items-center justify-between gap-2 cursor-pointer shadow-2xs"
       >
         <div className="flex items-center gap-2 min-w-0 flex-1">
           {multiPo && selectedPoKeys.length > 0 ? (
             <div className="flex items-center gap-1.5 min-w-0 flex-1">
-              <span className="px-1.5 py-0.5 rounded font-mono font-bold text-[10px] bg-blue-100 text-blue-800 border border-accent/30 shrink-0">
+              <span className="px-1.5 py-0.5 rounded font-mono font-bold text-[10px] bg-info-soft text-info border border-accent/30 shrink-0">
                 {selectedPoKeys.length} PO Terpilih
               </span>
               <span className="text-ink-muted truncate font-medium">
@@ -257,14 +257,14 @@ export default function ProjectCombobox({
                   selectedDisplay.type === "project"
                     ? "bg-accent-soft text-accent-strong border border-accent/30"
                     : selectedDisplay.type === "debt"
-                      ? "bg-purple-50 text-purple-700 border border-purple-200"
-                      : "bg-slate-100 text-slate-700 border border-line"
+                      ? "bg-info-soft text-info border border-info/30"
+                      : "bg-soft text-ink-muted border border-line"
                 }`}
               >
                 {selectedDisplay.code}
               </span>
               {"hasDp" in selectedDisplay && selectedDisplay.hasDp && (
-                <span className="px-1.5 py-0.5 rounded font-mono font-bold text-[9px] bg-amber-100 text-amber-800 border border-amber-300 shrink-0">
+                <span className="px-1.5 py-0.5 rounded font-mono font-bold text-[9px] bg-warning-soft text-warning border border-warning/30 shrink-0">
                   [DP]
                 </span>
               )}
@@ -338,7 +338,7 @@ export default function ProjectCombobox({
             return (
               <span
                 key={poKey}
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-accent-soft border border-accent/30 text-blue-900 text-[11px] font-semibold"
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-accent-soft border border-accent/30 text-info text-[11px] font-semibold"
               >
                 <span>
                   {poLabel}
@@ -351,7 +351,7 @@ export default function ProjectCombobox({
                       e.stopPropagation();
                       onRemovePoKey(poKey);
                     }}
-                    className="p-0.5 hover:bg-blue-200 text-accent-strong hover:text-blue-900 rounded-full cursor-pointer transition"
+                    className="p-0.5 hover:bg-info-soft text-accent-strong hover:text-info rounded-full cursor-pointer transition"
                     title={`Hapus ${poLabel}`}
                   >
                     <X className="w-3 h-3" />
@@ -364,8 +364,8 @@ export default function ProjectCombobox({
       )}
 
       {isOpen && (
-        <div className="absolute left-0 right-0 top-full mt-1.5 bg-white border border-line rounded-xl shadow-xl z-50 overflow-hidden">
-          <div className="p-2 border-b border-slate-100 bg-canvas flex items-center gap-2">
+        <div className="absolute left-0 right-0 top-full mt-1.5 bg-surface border border-line rounded-xl shadow-xl z-50 overflow-hidden">
+          <div className="p-2 border-b border-line bg-canvas flex items-center gap-2">
             <Search className="w-3.5 h-3.5 text-ink-subtle shrink-0 ml-1" />
             <Input unstyled
               ref={searchInputRef}
@@ -373,7 +373,7 @@ export default function ProjectCombobox({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari kode (A..), no PO, atau nama barang..."
-              className="w-full text-xs bg-transparent border-0 focus:outline-hidden text-ink placeholder-slate-400"
+              className="w-full text-xs bg-transparent border-0 focus:outline-hidden text-ink placeholder-ink-subtle"
             />
             {searchQuery && (
               <Button variant="unstyled"
@@ -386,7 +386,7 @@ export default function ProjectCombobox({
             )}
           </div>
 
-          <div className="max-h-64 overflow-y-auto divide-y divide-slate-100 text-xs">
+          <div className="max-h-64 overflow-y-auto divide-y divide-line text-xs">
             {category === "PEMBELIAN_PO_PROJECT" && !isDebtOnly && (
               <div>
                 <div className="px-3 py-1.5 bg-canvas text-[10px] font-bold text-ink-muted uppercase tracking-wider flex items-center gap-1.5">
@@ -460,11 +460,11 @@ export default function ProjectCombobox({
                               PO {p.poNumber}
                             </span>
                           )}
-                          <span className="text-[10px] px-1.5 py-0.2 rounded bg-slate-100 text-ink-muted">
+                          <span className="text-[10px] px-1.5 py-0.2 rounded bg-soft text-ink-muted">
                             {p.statusLabel}
                           </span>
                         </div>
-                        <div className="text-slate-700 truncate">{p.name}</div>
+                        <div className="text-ink-muted truncate">{p.name}</div>
                       </div>
                       {isSelected && (
                         <Check className="w-3.5 h-3.5 text-accent-strong shrink-0" />
@@ -491,18 +491,18 @@ export default function ProjectCombobox({
                         onChange(d.code);
                         setIsOpen(false);
                       }}
-                      className={`w-full px-3 py-2 text-left flex items-center justify-between gap-2 hover:bg-purple-50 cursor-pointer ${
-                        isSelected ? "bg-purple-50/70" : ""
+                      className={`w-full px-3 py-2 text-left flex items-center justify-between gap-2 hover:bg-info-soft cursor-pointer ${
+                        isSelected ? "bg-info-soft/70" : ""
                       }`}
                     >
                       <div className="min-w-0">
-                        <span className="font-mono font-bold text-purple-700 mr-2">
+                        <span className="font-mono font-bold text-info mr-2">
                           {d.code}
                         </span>
-                        <span className="text-slate-700">{d.ownerName}</span>
+                        <span className="text-ink-muted">{d.ownerName}</span>
                       </div>
                       {isSelected && (
-                        <Check className="w-3.5 h-3.5 text-purple-600 shrink-0" />
+                        <Check className="w-3.5 h-3.5 text-info shrink-0" />
                       )}
                     </Button>
                   );
@@ -533,7 +533,7 @@ export default function ProjectCombobox({
           value={customCode}
           onChange={(e) => onCustomCodeChange(e.target.value.toUpperCase())}
           placeholder="Masukkan kode manual..."
-          className="mt-1.5 w-full px-3 py-1.5 text-xs font-mono border border-blue-300 rounded-lg focus:outline-hidden focus:ring-1 focus:ring-blue-500"
+          className="mt-1.5 w-full px-3 py-1.5 text-xs font-mono border border-info/30 rounded-lg focus:outline-hidden focus:ring-1 focus:ring-accent"
         />
       )}
     </div>
