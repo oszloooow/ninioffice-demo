@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { Banknote, Check, Plus, XCircle } from "lucide-react";
 import {
   Badge,
+  ActionButton,
   ActionGroup,
   Button,
   DataTable,
@@ -256,35 +257,34 @@ export default function PengajuanPage() {
       cell: (r) => (
         <ActionGroup>
           {r.status === "menunggu" && canApprove && (
-            <Button size="sm" variant="secondary" onClick={() => handleApprove(r)}>
-              <Check className="h-3.5 w-3.5" aria-hidden />
-              <span>Setujui</span>
-            </Button>
+            <ActionButton
+              label="Setujui"
+              tone="info"
+              icon={<Check aria-hidden />}
+              onClick={() => handleApprove(r)}
+            />
           )}
           {(r.status === "disetujui" || r.status === "menunggu") && canDisburse && (
-            <Button
-              size="sm"
+            <ActionButton
+              label="Cairkan"
+              tone="success"
+              icon={<Banknote aria-hidden />}
               onClick={() => {
                 setAccountId(activeAccounts[0]?.id ?? "");
                 setDisburseTarget(r);
               }}
-            >
-              <Banknote className="h-3.5 w-3.5" aria-hidden />
-              <span>Cairkan</span>
-            </Button>
+            />
           )}
           {(r.status === "menunggu" || r.status === "disetujui") && canReject && (
-            <Button
-              size="sm"
-              variant="ghost"
+            <ActionButton
+              label="Tolak"
+              tone="danger"
+              icon={<XCircle aria-hidden />}
               onClick={() => {
                 setRejectReason("");
                 setRejectTarget(r);
               }}
-            >
-              <XCircle className="h-3.5 w-3.5 text-danger" aria-hidden />
-              <span className="text-danger">Tolak</span>
-            </Button>
+            />
           )}
           {!canApprove && !canDisburse && r.status !== "dicairkan" && r.status !== "ditolak" && (
             <span className="text-xs text-ink-subtle">Menunggu pemeriksa</span>

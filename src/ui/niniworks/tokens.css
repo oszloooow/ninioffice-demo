@@ -190,6 +190,15 @@
     background-color: var(--nw-tone);
   }
 
+  /* Tombol aksi ikon baris tabel (ActionButton): tenang di pro, bergaris tegas + bayangan di fun. */
+  .nw-action-btn {
+    border: 1.5px solid transparent;
+  }
+  .nw-action-btn:hover:not(:disabled),
+  .nw-action-btn:focus-visible {
+    border-color: var(--color-line-strong);
+  }
+
   /* Tepi tanda grafik: celah 2px warna permukaan (pro) atau garis tinta (fun). */
   :root {
     --nw-mark-edge: var(--nw-surface);
@@ -223,6 +232,14 @@
     }
     .nw-btn-primary {
       box-shadow: 4px 4px 0 var(--color-accent);
+    }
+    .nw-action-btn {
+      border: 1.5px solid var(--color-ink);
+      box-shadow: 0 2px 0 var(--color-ink);
+    }
+    .nw-action-btn:active:not(:disabled) {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 var(--color-ink);
     }
     .nw-card-btn[aria-pressed="true"] {
       border: 2px solid var(--color-ink);

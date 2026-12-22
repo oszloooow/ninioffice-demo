@@ -4,14 +4,16 @@ import { useMemo, useState } from "react";
 import {
   ArrowLeft,
   CheckCircle2,
+  FileCheck2,
   FileText,
   Plus,
   Printer,
   Trash2,
 } from "lucide-react";
 import {
-  Badge,
+  ActionButton,
   ActionGroup,
+  Badge,
   Button,
   Card,
   DataTable,
@@ -320,33 +322,34 @@ export default function TagihanPage() {
       align: "right",
       cell: (i) => {
         const canRecognize = canCreate && remainingAdvance(i) > 0;
-        // Tinggal dua tombol (tanpa Lunas): tumpuk penuh, "Akui Pendapatan" tidak muat setengah lebar.
-        const stacked = canRecognize && !(i.status === "belum_lunas" && canMarkPaid);
-        const full = stacked ? "@max-2xl:col-span-2" : undefined;
         return (
-        <ActionGroup>
-          <Button size="sm" variant="secondary" className={full} onClick={() => setPrintInvoice(i)}>
-            <Printer className="h-3.5 w-3.5" aria-hidden />
-            <span>Cetak A4</span>
-          </Button>
-          {i.status === "belum_lunas" && canMarkPaid && (
-            <Button
-              size="sm"
-              onClick={() => {
-                setPayAccountId(activeAccounts[0]?.id ?? "");
-                setPayTarget(i);
-              }}
-            >
-              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden />
-              <span>Lunas</span>
-            </Button>
-          )}
-          {canRecognize && (
-            <Button size="sm" variant="soft" className={full} onClick={() => setRecognizeTarget(i)}>
-              <span>Akui Pendapatan</span>
-            </Button>
-          )}
-        </ActionGroup>
+          <ActionGroup>
+            <ActionButton
+              label="Cetak A4"
+              tone="neutral"
+              icon={<Printer aria-hidden />}
+              onClick={() => setPrintInvoice(i)}
+            />
+            {i.status === "belum_lunas" && canMarkPaid && (
+              <ActionButton
+                label="Tandai Lunas"
+                tone="success"
+                icon={<CheckCircle2 aria-hidden />}
+                onClick={() => {
+                  setPayAccountId(activeAccounts[0]?.id ?? "");
+                  setPayTarget(i);
+                }}
+              />
+            )}
+            {canRecognize && (
+              <ActionButton
+                label="Akui Pendapatan"
+                tone="accent"
+                icon={<FileCheck2 aria-hidden />}
+                onClick={() => setRecognizeTarget(i)}
+              />
+            )}
+          </ActionGroup>
         );
       },
     },

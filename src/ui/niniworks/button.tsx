@@ -37,12 +37,23 @@ export function buttonClass(
 }
 
 /**
- * Kumpulan tombol aksi per baris data. Semua tombol sama lebar:
- * di HP dua kolom penuh (sisa ganjil melebar), di tabel ditumpuk selebar label terpanjang.
+ * Kumpulan tombol aksi per baris data (disarankan berisi <ActionButton /> berbasis ikon).
+ * Tersusun sejajar horizontal dan rata kanan agar baris tabel tetap ringkas.
  */
-export function ActionGroup({ children }: { children: ReactNode }) {
+export function ActionGroup({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
   return (
-    <div className="grid w-full grid-cols-2 gap-2 @max-2xl:[&>:last-child:nth-child(odd)]:col-span-2 @2xl:ml-auto @2xl:w-max @2xl:grid-cols-1">
+    <div
+      className={cn(
+        "inline-flex flex-wrap items-center justify-end gap-1.5",
+        className,
+      )}
+    >
       {children}
     </div>
   );

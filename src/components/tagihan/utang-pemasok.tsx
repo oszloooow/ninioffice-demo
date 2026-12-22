@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CheckCircle2, Plus } from "lucide-react";
 import {
+  ActionButton,
   ActionGroup,
   Badge,
   Button,
@@ -121,16 +122,15 @@ export function UtangPemasok() {
       cell: (b) =>
         b.status === "belum_lunas" && canMutate ? (
           <ActionGroup>
-            <Button
-              size="sm"
+            <ActionButton
+              label="Bayar Tagihan"
+              tone="success"
+              icon={<CheckCircle2 aria-hidden />}
               onClick={() => {
                 setAccountId(accounts[0]?.id ?? "");
                 setPayTarget(b);
               }}
-            >
-              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden />
-              <span>Bayar</span>
-            </Button>
+            />
           </ActionGroup>
         ) : null,
     },
