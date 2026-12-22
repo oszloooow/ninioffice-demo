@@ -261,10 +261,9 @@ export default function QuickShipModal({
               <span className="text-[11px] font-bold text-ink-muted uppercase">
                 Ekspedisi &amp; Resi Pengiriman
               </span>
-              <Button variant="unstyled"
+              <Button variant="soft" size="sm"
                 type="button"
                 onClick={handleApplyInternalCourier}
-                className="px-2.5 py-1 rounded-lg bg-success-soft hover:bg-success-soft text-success border border-success/30 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
               >
                 <PackageCheck className="w-3.5 h-3.5" />
                 <span>Kurir Internal / Antar Langsung</span>
@@ -389,18 +388,16 @@ export default function QuickShipModal({
         )}
 
         <div className="flex items-center justify-end gap-2 pt-2 border-t border-line">
-          <Button variant="unstyled"
+          <Button variant="ghost" size="sm"
             type="button"
             onClick={onClose}
             disabled={submitting}
-            className="px-4 py-2 rounded-xl border border-line-strong text-xs font-bold text-ink-muted hover:bg-canvas cursor-pointer"
           >
             Batal
           </Button>
-          <Button variant="unstyled"
+          <Button variant="secondary" size="sm"
             type="submit"
             disabled={submitting}
-            className="px-4 py-2 rounded-xl bg-success hover:bg-success text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             {submitting ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />

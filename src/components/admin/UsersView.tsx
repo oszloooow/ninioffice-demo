@@ -390,19 +390,17 @@ export default function UsersView({
         </div>
 
         <div className="flex items-center gap-2 self-start sm:self-auto">
-          <Button variant="unstyled"
+          <Button variant="secondary" size="sm"
             type="button"
             onClick={() => setShowProfileModal(true)}
-            className="px-3.5 py-2 rounded-xl border border-line-strong bg-surface hover:bg-canvas text-ink-muted font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer transition"
           >
             <UserIcon className="w-4 h-4 text-accent-strong" />
             <span>Profil Saya</span>
           </Button>
           {canManage && (
-            <Button variant="unstyled"
+            <Button variant="primary" size="sm"
               type="button"
               onClick={showForm && !editId ? () => setShowForm(false) : openCreateForm}
-              className="px-4 py-2 rounded-xl bg-accent-strong hover:bg-accent-strong-hover text-white font-semibold text-xs inline-flex items-center gap-2 cursor-pointer shadow-xs transition"
             >
               <UserPlus className="w-4 h-4" />
               <span>Tambah User</span>
@@ -696,17 +694,15 @@ export default function UsersView({
                 </label>
               </div>
               <div className="flex gap-2">
-                <Button variant="unstyled"
+                <Button variant="ghost" size="sm"
                   type="button"
                   onClick={() => setShowForm(false)}
-                  className="px-4 py-2 border border-line-strong rounded-xl text-ink-muted font-semibold cursor-pointer"
                 >
                   Batal
                 </Button>
-                <Button variant="unstyled"
+                <Button variant="primary" size="sm"
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2 bg-accent-strong hover:bg-accent-strong-hover text-white font-bold rounded-xl cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-60"
                 >
                   {submitting && (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -935,21 +931,19 @@ export default function UsersView({
               </div>
             </div>
             <div className="px-5 py-3 bg-canvas border-t border-line flex justify-end gap-2 text-xs">
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={() => {
                   setDeleteTarget(null);
                   setDeleteModalError(null);
                 }}
-                className="px-4 py-2 rounded-xl border border-line-strong text-ink-muted font-semibold cursor-pointer"
               >
                 Batal
               </Button>
-              <Button variant="unstyled"
+              <Button variant="danger" size="sm"
                 type="button"
                 disabled={busyUserId === deleteTarget.id}
                 onClick={handleConfirmDelete}
-                className="px-4 py-2 rounded-xl bg-danger hover:bg-danger text-white font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
               >
                 {busyUserId === deleteTarget.id && (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />

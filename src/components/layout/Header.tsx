@@ -242,12 +242,11 @@ export default function Header({
 
       {/* Right: Quick Search + Theme Toggle + Refresh + User Menu */}
       <div className="flex shrink-0 items-center gap-1 sm:gap-2 relative" ref={dropdownRef}>
-        <Button variant="unstyled"
+        <Button variant="secondary" size="sm"
           type="button"
           onClick={onOpenGlobalSearch}
           aria-label="Cari cepat (Ctrl+K)"
           title="Cari Cepat PO, Item, Invoice, Pengajuan (Ctrl+K)"
-          className="inline-flex items-center gap-2 min-h-10 px-2.5 sm:px-3 py-1.5 rounded-control bg-canvas hover:bg-soft text-ink-muted border border-line text-xs transition cursor-pointer"
         >
           <Search className="w-3.5 h-3.5 shrink-0" />
           <span className="hidden xl:inline text-[11px] font-medium text-ink-muted">
@@ -258,7 +257,7 @@ export default function Header({
           </kbd>
         </Button>
 
-        <Button variant="unstyled"
+        <Button variant="ghost" size="sm"
           type="button"
           onClick={onToggleTheme}
           aria-label={
@@ -271,7 +270,6 @@ export default function Header({
               ? "Ganti ke Mode Terang (Light Mode)"
               : "Ganti ke Mode Gelap (Dark Mode)"
           }
-          className="p-2 text-ink-muted hover:text-ink hover:bg-soft rounded-control transition cursor-pointer"
         >
           {theme === "dark" ? (
             <Sun className="w-4 h-4 text-warning" />
@@ -293,11 +291,10 @@ export default function Header({
           />
         </Button>
 
-        <Button variant="unstyled"
+        <Button variant="secondary" size="sm"
           type="button"
           onClick={() => setShowDropdown((v) => !v)}
           disabled={signingOut}
-          className="flex items-center gap-1.5 sm:gap-2.5 px-2 sm:px-3 py-1.5 rounded-control bg-canvas hover:bg-soft border border-line transition cursor-pointer text-left group"
           title="Klik untuk membuka menu profil & akun"
         >
           <div className="w-8 h-8 rounded-control bg-accent-strong text-on-accent flex items-center justify-center text-xs font-black shrink-0 uppercase group-hover:bg-accent-strong-hover">
@@ -372,25 +369,25 @@ export default function Header({
 
             {/* Self-service Profile Actions */}
             <div className="space-y-0.5 py-1">
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={() => {
                   setShowDropdown(false);
                   onOpenProfileModal("profile");
                 }}
-                className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-ink-muted hover:bg-accent-soft hover:text-accent-strong font-medium transition cursor-pointer text-left"
+                className="w-full"
               >
                 <UserIcon className="w-4 h-4 text-ink-subtle" />
                 <span>Profil &amp; Rekening Saya</span>
               </Button>
 
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={() => {
                   setShowDropdown(false);
                   onOpenProfileModal("password");
                 }}
-                className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-ink-muted hover:bg-accent-soft hover:text-accent-strong font-medium transition cursor-pointer text-left"
+                className="w-full"
               >
                 <KeyRound className="w-4 h-4 text-ink-subtle" />
                 <span>Ganti Password</span>
@@ -448,11 +445,11 @@ export default function Header({
 
             {/* Sign Out */}
             <div className="pt-1.5 mt-1 border-t border-line">
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={handleSignOut}
                 disabled={signingOut}
-                className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-danger hover:bg-danger-soft font-bold transition cursor-pointer text-left disabled:opacity-50"
+                className="w-full"
               >
                 <LogOut className="w-4 h-4 text-danger" />
                 <span>{signingOut ? "Keluar..." : "Keluar / Logout"}</span>

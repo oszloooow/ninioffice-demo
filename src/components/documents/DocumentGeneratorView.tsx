@@ -1134,18 +1134,16 @@ export default function DocumentGeneratorView({
                     Detail Surat Penawaran (Quotation)
                   </span>
                   <div className="flex items-center gap-2">
-                    <Button variant="unstyled"
+                    <Button variant="ghost" size="sm"
                       type="button"
                       onClick={handleCopyFromQuotation}
-                      className="text-xs font-bold text-accent-strong hover:text-info inline-flex items-center gap-1 cursor-pointer"
                     >
                       <span>Salin ke Faktur</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Button>
-                    <Button variant="unstyled"
+                    <Button variant="ghost" size="sm"
                       type="button"
                       onClick={handleResetQForm}
-                      className="text-xs text-ink-muted hover:text-ink-muted font-semibold inline-flex items-center gap-1 cursor-pointer"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
                       <span>Reset</span>
@@ -1270,10 +1268,9 @@ export default function DocumentGeneratorView({
                   <span className="text-xs font-bold text-ink">
                     Daftar Item Penawaran ({qItems.length} baris)
                   </span>
-                  <Button variant="unstyled"
+                  <Button variant="soft" size="sm"
                     type="button"
                     onClick={handleAddQItem}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-accent-strong bg-accent-soft hover:bg-info-soft px-2.5 py-1 rounded-lg cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Tambah Item</span>
@@ -1410,11 +1407,10 @@ export default function DocumentGeneratorView({
 
               <div className="flex flex-wrap gap-2">
                 {canCreate && (
-                  <Button variant="unstyled"
+                  <Button variant="secondary" size="sm"
                     type="button"
                     disabled={isSaving || isGeneratingPdf}
                     onClick={handleSaveQuotation}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-line-strong bg-surface hover:bg-canvas text-ink text-xs font-bold cursor-pointer disabled:opacity-50"
                   >
                     {isSaving ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1424,11 +1420,10 @@ export default function DocumentGeneratorView({
                     <span>Simpan Draft</span>
                   </Button>
                 )}
-                <Button variant="unstyled"
+                <Button variant="primary" size="sm"
                   type="button"
                   disabled={isGeneratingPdf || isSaving}
                   onClick={handleDownloadQuotation}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-accent-strong hover:bg-accent-strong-hover text-white text-xs font-bold cursor-pointer disabled:opacity-50"
                 >
                   {isGeneratingPdf ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1625,10 +1620,9 @@ export default function DocumentGeneratorView({
                   <span className="text-xs font-bold text-ink">
                     Rincian Barang / Jasa ({fItems.length} baris)
                   </span>
-                  <Button variant="unstyled"
+                  <Button variant="soft" size="sm"
                     type="button"
                     onClick={handleAddFItem}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-accent-strong bg-accent-soft hover:bg-info-soft px-2.5 py-1 rounded-lg cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Tambah Item</span>
@@ -1736,11 +1730,10 @@ export default function DocumentGeneratorView({
 
               <div className="flex flex-wrap gap-2">
                 {canCreate && (
-                  <Button variant="unstyled"
+                  <Button variant="secondary" size="sm"
                     type="button"
                     disabled={isSaving || isGeneratingPdf}
                     onClick={handleSaveFakturKwitansi}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-line-strong bg-surface hover:bg-canvas text-ink text-xs font-bold cursor-pointer disabled:opacity-50"
                   >
                     {isSaving ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1750,11 +1743,10 @@ export default function DocumentGeneratorView({
                     <span>Simpan Draft</span>
                   </Button>
                 )}
-                <Button variant="unstyled"
+                <Button variant="primary" size="sm"
                   type="button"
                   disabled={isGeneratingPdf || isSaving}
                   onClick={handleDownloadFakturKwitansi}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-accent-strong hover:bg-accent-strong-hover text-white text-xs font-bold cursor-pointer disabled:opacity-50"
                 >
                   {isGeneratingPdf ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1860,10 +1852,10 @@ export default function DocumentGeneratorView({
               </select>
             </div>
 
-            <Button variant="unstyled"
+            <Button variant="secondary" size="sm"
               type="button"
               onClick={handleExportHistoryExcel}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-success hover:bg-success text-white text-xs font-bold cursor-pointer self-start md:self-auto"
+              className="self-start md:self-auto"
             >
               <FileSpreadsheet className="w-3.5 h-3.5" />
               <span>Ekspor Excel (.xlsx)</span>
@@ -1917,10 +1909,9 @@ export default function DocumentGeneratorView({
                       </td>
                       <td className="py-2.5 px-3 text-right whitespace-nowrap">
                         <div className="inline-flex items-center gap-1.5">
-                          <Button variant="unstyled"
+                          <Button variant="soft" size="sm"
                             type="button"
                             onClick={() => handleLoadDocToEditor(doc)}
-                            className="px-2 py-1 rounded-lg bg-accent-soft hover:bg-info-soft text-accent-strong font-bold cursor-pointer"
                           >
                             Muat
                           </Button>

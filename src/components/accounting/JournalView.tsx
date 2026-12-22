@@ -621,11 +621,10 @@ export default function JournalView({
         </div>
 
         <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-          <Button variant="unstyled"
+          <Button variant="secondary" size="sm"
             type="button"
             onClick={handleExportCsv}
             disabled={exporting || ledger.total === 0}
-            className="px-3.5 py-2 rounded-xl bg-success hover:bg-success text-white font-semibold text-xs inline-flex items-center gap-2 shadow-2xs cursor-pointer transition disabled:opacity-60"
           >
             {exporting ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -636,10 +635,9 @@ export default function JournalView({
           </Button>
 
           {canCreate && (
-            <Button variant="unstyled"
+            <Button variant="primary" size="sm"
               type="button"
               onClick={openCreateModal}
-              className="px-4 py-2 rounded-xl bg-accent-strong hover:bg-accent-strong-hover text-white font-semibold text-xs inline-flex items-center gap-2 shadow-2xs cursor-pointer transition"
             >
               <PlusCircle className="w-4 h-4" />
               <span>Input Jurnal Baru</span>
@@ -830,10 +828,10 @@ export default function JournalView({
               className="px-2 py-1.5 text-xs border border-line-strong rounded-xl w-full"
             />
             {hasActiveFilters && (
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={resetAllFilters}
-                className="px-2.5 py-1.5 rounded-xl bg-soft hover:bg-soft text-ink-muted font-semibold inline-flex items-center gap-1 shrink-0 cursor-pointer"
+                className="shrink-0"
                 title="Reset semua filter"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -930,7 +928,7 @@ export default function JournalView({
                         </span>
                       )}
                       {safeReceipt && (
-                        <Button variant="unstyled"
+                        <Button variant="ghost" size="sm"
                           type="button"
                           onClick={() =>
                             setPreviewDoc({
@@ -938,7 +936,6 @@ export default function JournalView({
                               name: tx.receiptName || "Lampiran Bukti",
                             })
                           }
-                          className="px-2 py-0.5 rounded bg-soft hover:bg-accent-soft text-accent-strong text-[10px] font-bold inline-flex items-center gap-1 cursor-pointer"
                         >
                           <Eye className="w-3 h-3" />
                           <span>Bukti</span>
@@ -948,19 +945,17 @@ export default function JournalView({
 
                     <div className="flex items-center gap-1">
                       {canUpdate && (
-                        <Button variant="unstyled"
+                        <Button variant="ghost" size="sm"
                           type="button"
                           onClick={() => openEditModal(tx)}
-                          className="px-2.5 py-1 text-ink-muted hover:text-accent-strong rounded-lg bg-soft text-xs font-semibold cursor-pointer"
                         >
                           Edit
                         </Button>
                       )}
                       {canDelete && (
-                        <Button variant="unstyled"
+                        <Button variant="soft" size="sm"
                           type="button"
                           onClick={() => setDeleteTarget(tx)}
-                          className="px-2.5 py-1 text-danger hover:text-danger rounded-lg bg-danger-soft text-xs font-semibold cursor-pointer"
                         >
                           Hapus
                         </Button>
@@ -1019,7 +1014,7 @@ export default function JournalView({
                           </div>
                         )}
                         {safeReceipt && (
-                          <Button variant="unstyled"
+                          <Button variant="soft" size="sm"
                             type="button"
                             onClick={() =>
                               setPreviewDoc({
@@ -1027,7 +1022,7 @@ export default function JournalView({
                                 name: tx.receiptName || "Lampiran Bukti",
                               })
                             }
-                            className="mt-1 px-2 py-0.5 rounded bg-accent-soft hover:bg-info-soft text-accent-strong text-[10px] font-bold inline-flex items-center gap-1 cursor-pointer"
+                            className="mt-1"
                           >
                             <Eye className="w-3 h-3" />
                             <span>{tx.receiptName || "Lihat Bukti"}</span>
@@ -1133,11 +1128,10 @@ export default function JournalView({
           </div>
 
           <div className="flex items-center gap-2">
-            <Button variant="unstyled"
+            <Button variant="secondary" size="sm"
               type="button"
               disabled={loading || ledger.page <= 1}
               onClick={() => fetchJournals(filters, ledger.page - 1)}
-              className="px-3 py-1.5 rounded-lg border border-line-strong bg-surface hover:bg-canvas text-ink-muted font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-40"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
               <span>Sebelumnya</span>
@@ -1145,11 +1139,10 @@ export default function JournalView({
             <span className="font-mono font-semibold text-ink-muted px-2">
               Halaman {ledger.page} / {totalPages}
             </span>
-            <Button variant="unstyled"
+            <Button variant="secondary" size="sm"
               type="button"
               disabled={loading || ledger.page >= totalPages}
               onClick={() => fetchJournals(filters, ledger.page + 1)}
-              className="px-3 py-1.5 rounded-lg border border-line-strong bg-surface hover:bg-canvas text-ink-muted font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-40"
             >
               <span>Berikutnya</span>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -1171,19 +1164,17 @@ export default function JournalView({
           size="lg"
           footer={
             <>
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={() => setModalOpen(false)}
                 disabled={submitting}
-                className="px-4 py-2 border border-line-strong rounded-xl text-xs font-semibold text-ink-muted hover:bg-canvas cursor-pointer"
               >
                 Batal
               </Button>
-              <Button variant="unstyled"
+              <Button variant="primary" size="sm"
                 type="submit"
                 form="journal-entry-form"
                 disabled={submitting}
-                className="px-5 py-2 bg-accent-strong hover:bg-accent-strong-hover text-white font-bold text-xs rounded-xl inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
               >
                 {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 <span>

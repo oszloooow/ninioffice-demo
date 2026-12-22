@@ -374,20 +374,18 @@ export default function AccountsView({ initialAccounts }: AccountsViewProps) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-          <Button variant="unstyled"
+          <Button variant="secondary" size="sm"
             type="button"
             onClick={handleExportCsv}
-            className="px-3.5 py-2 rounded-xl bg-success hover:bg-success text-white font-semibold text-xs inline-flex items-center gap-2 shadow-2xs cursor-pointer transition"
           >
             <Download className="w-4 h-4" />
             <span>Export Excel</span>
           </Button>
 
           {canCreate && (
-            <Button variant="unstyled"
+            <Button variant="primary" size="sm"
               type="button"
               onClick={openCreateModal}
-              className="px-4 py-2 rounded-xl bg-accent-strong hover:bg-accent-strong-hover text-white font-semibold text-xs inline-flex items-center gap-2 shadow-2xs cursor-pointer transition"
             >
               <PlusCircle className="w-4 h-4" />
               <span>Tambah Kode Akun</span>
@@ -683,19 +681,17 @@ export default function AccountsView({ initialAccounts }: AccountsViewProps) {
           size="lg"
           footer={
             <>
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={() => setModalOpen(false)}
                 disabled={submitting}
-                className="px-4 py-2 border border-line-strong rounded-xl text-xs font-semibold text-ink-muted hover:bg-canvas cursor-pointer"
               >
                 Batal
               </Button>
-              <Button variant="unstyled"
+              <Button variant="primary" size="sm"
                 type="submit"
                 form="coa-account-form"
                 disabled={submitting}
-                className="px-5 py-2 bg-accent-strong hover:bg-accent-strong-hover text-white font-bold text-xs rounded-xl inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
               >
                 {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 <span>{isEditing ? "Simpan Perubahan" : "Simpan Akun"}</span>

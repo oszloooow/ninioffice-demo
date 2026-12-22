@@ -233,7 +233,7 @@ export default function PeriodClosingPanel({
 
         <div className="flex flex-wrap items-center gap-2">
           {canClose && (
-            <Button variant="unstyled"
+            <Button variant="secondary" size="sm"
               type="button"
               onClick={() => {
                 setPeriodType("YEARLY");
@@ -241,7 +241,6 @@ export default function PeriodClosingPanel({
                 setModalError(null);
                 setShowCloseModal(true);
               }}
-              className="px-4 py-2.5 rounded-xl bg-success hover:bg-success text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Lock className="w-4 h-4" />
               <span>Lakukan Tutup Buku</span>
@@ -537,17 +536,15 @@ export default function PeriodClosingPanel({
             </div>
 
             <div className="pt-2 flex justify-end gap-2 border-t border-line">
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={() => setShowCloseModal(false)}
-                className="px-4 py-2 rounded-xl border border-line-strong text-ink-muted font-bold hover:bg-canvas cursor-pointer"
               >
                 Batal
               </Button>
-              <Button variant="unstyled"
+              <Button variant="secondary" size="sm"
                 type="submit"
                 disabled={closingSubmitting}
-                className="px-5 py-2 rounded-xl bg-success hover:bg-success text-white font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 {closingSubmitting ? (
                   <>

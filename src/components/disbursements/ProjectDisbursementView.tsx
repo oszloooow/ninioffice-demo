@@ -511,11 +511,10 @@ export default function ProjectDisbursementView({
             </Button>
           </div>
 
-          <Button variant="unstyled"
+          <Button variant="ghost" size="sm"
             type="button"
             onClick={refreshAll}
             disabled={refreshing}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-ink-muted bg-soft hover:bg-soft rounded-xl transition cursor-pointer disabled:opacity-60"
           >
             <RefreshCw
               className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`}
@@ -589,10 +588,9 @@ export default function ProjectDisbursementView({
                     Total Dana Masuk Bank (Rp)
                   </label>
                   {totalReceived > 0 && data.queue.length > 0 && (
-                    <Button variant="unstyled"
+                    <Button variant="ghost" size="sm"
                       type="button"
                       onClick={handleAutoMatch}
-                      className="text-[11px] text-accent-strong font-bold hover:underline inline-flex items-center gap-1 cursor-pointer"
                     >
                       <RefreshCw className="w-3 h-3" />
                       <span>Auto-Cocokkan</span>
@@ -717,13 +715,13 @@ export default function ProjectDisbursementView({
                 </div>
               </div>
 
-              <Button variant="unstyled"
+              <Button variant="primary" size="sm"
                 type="button"
                 disabled={
                   !canExecute || submitting || selectedQueueRows.length === 0
                 }
                 onClick={handleSubmit}
-                className="w-full h-11 bg-accent-strong hover:bg-accent-strong-hover disabled:bg-soft text-white font-bold rounded-xl shadow-xs transition flex items-center justify-center gap-2 text-sm cursor-pointer disabled:cursor-not-allowed"
+                className="w-full"
               >
                 {submitting ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -856,10 +854,10 @@ export default function ProjectDisbursementView({
                     className="w-full h-9 pl-9 pr-3 text-xs border border-line-strong rounded-xl bg-surface focus:outline-hidden focus:ring-2 focus:ring-accent/20 focus:border-accent"
                   />
                 </div>
-                <Button variant="unstyled"
+                <Button variant="secondary" size="sm"
                   type="button"
                   onClick={toggleSelectAll}
-                  className="px-3 h-9 text-xs font-semibold bg-surface border border-line-strong hover:bg-canvas text-ink-muted rounded-xl shrink-0 cursor-pointer"
+                  className="shrink-0"
                 >
                   {filteredQueue.length > 0 &&
                   filteredQueue.every((g) => selectedPoIds.includes(g.po.id))
@@ -964,10 +962,10 @@ export default function ProjectDisbursementView({
                               <span className="text-xs text-ink-muted font-medium truncate">
                                 {group.po.clientName}
                               </span>
-                              <Button variant="unstyled"
+                              <Button variant="ghost" size="sm"
                                 type="button"
                                 onClick={(e) => toggleExpandPo(group.po.id, e)}
-                                className="inline-flex items-center gap-1 text-[11px] font-semibold text-accent-strong hover:text-info hover:underline shrink-0 cursor-pointer"
+                                className="shrink-0"
                               >
                                 <span>{group.items.length} item</span>
                                 {isExpanded ? (
@@ -1143,10 +1141,9 @@ export default function ProjectDisbursementView({
                     {selectedQueueRows.length} PO
                   </span>
                 </div>
-                <Button variant="unstyled"
+                <Button variant="ghost" size="sm"
                   type="button"
                   onClick={() => setShowFloatingList(false)}
-                  className="text-ink-subtle hover:text-white text-xs font-semibold px-2 py-0.5 rounded-md hover:bg-ink cursor-pointer"
                 >
                   Tutup
                 </Button>
@@ -1190,10 +1187,10 @@ export default function ProjectDisbursementView({
                   {formatIDR(totalSelectedNetCair)}
                 </strong>
               </span>
-              <Button variant="unstyled"
+              <Button variant="secondary" size="sm"
                 type="button"
                 onClick={() => setShowFloatingList((v) => !v)}
-                className="ml-1 px-2 py-1 text-[11px] font-bold rounded-lg bg-ink hover:bg-ink text-on-accent hover:text-white inline-flex items-center gap-1 transition cursor-pointer"
+                className="ml-1"
               >
                 <span>{showFloatingList ? "Tutup" : "Lihat"}</span>
                 {showFloatingList ? (
@@ -1204,11 +1201,10 @@ export default function ProjectDisbursementView({
               </Button>
             </div>
 
-            <Button variant="unstyled"
+            <Button variant="secondary" size="sm"
               type="button"
               disabled={!canExecute || submitting}
               onClick={handleSubmit}
-              className="px-3.5 py-1.5 bg-success hover:bg-success disabled:bg-ink text-white rounded-xl text-xs font-bold transition inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Banknote className="w-3.5 h-3.5" />
               <span>Cairkan Sekarang</span>
@@ -1244,10 +1240,9 @@ export default function ProjectDisbursementView({
                   {viewDetailRecord.createdByName || viewDetailRecord.createdBy}
                 </strong>
               </div>
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={() => setViewDetailRecord(null)}
-                className="px-4 py-2 rounded-xl bg-soft hover:bg-soft text-ink text-xs font-bold transition cursor-pointer"
               >
                 Tutup
               </Button>

@@ -354,11 +354,11 @@ export default function ShippingSelect({
 
           {onQuickAdd && query.trim() && !exactMatch && (
             <div className="p-2 border-t border-line bg-info-soft/40">
-              <Button variant="unstyled"
+              <Button variant="secondary" size="sm"
                 type="button"
                 onClick={() => void handleQuickAdd(query)}
                 disabled={isAdding}
-                className="w-full py-1.5 px-3 rounded-lg bg-info hover:bg-info text-white font-medium text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+                className="w-full"
               >
                 {isAdding ? (
                   <>

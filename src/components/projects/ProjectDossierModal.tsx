@@ -541,11 +541,10 @@ export default function ProjectDossierModal({
           <div className="flex flex-wrap items-center justify-between gap-2 w-full">
             <div>
               {canDelete && (
-                <Button variant="unstyled"
+                <Button variant="soft" size="sm"
                   type="button"
                   disabled={saving || deletingProject}
                   onClick={() => setConfirmDeleteOpen(true)}
-                  className="px-3.5 py-2 text-xs font-bold text-danger bg-danger-soft hover:bg-danger-soft rounded-xl inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   <span>Hapus Item</span>
@@ -553,20 +552,18 @@ export default function ProjectDossierModal({
               )}
             </div>
             <div className="flex items-center gap-2">
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 disabled={saving}
                 onClick={onClose}
-                className="px-4 py-2 text-xs font-bold text-ink-muted hover:bg-soft rounded-xl border border-line cursor-pointer"
               >
                 Tutup
               </Button>
               {canUpdate && (
-                <Button variant="unstyled"
+                <Button variant="primary" size="sm"
                   type="button"
                   disabled={saving}
                   onClick={handleSaveChanges}
-                  className="px-5 py-2 text-xs font-bold text-white bg-accent-strong hover:bg-accent-strong-hover rounded-xl shadow-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
                 >
                   {saving ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -650,14 +647,13 @@ export default function ProjectDossierModal({
                         </strong>
                       </span>
                       {activeProj?.internalPoCode && onOpenParentPo && (
-                        <Button variant="unstyled"
+                        <Button variant="soft" size="sm"
                           type="button"
                           onClick={() => {
                             const poId = activeProj.internalPoCode!;
                             onClose();
                             onOpenParentPo(poId);
                           }}
-                          className="px-2 py-0.5 rounded-lg bg-accent-soft hover:bg-info-soft text-accent-strong border border-accent/30 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
                           title="Kembali ke Dossier PO Induk"
                         >
                           <FolderOpen className="w-3 h-3" />
@@ -1187,11 +1183,11 @@ export default function ProjectDossierModal({
                         onChange={handleUploadDocument}
                         className="hidden"
                       />
-                      <Button variant="unstyled"
+                      <Button variant="soft" size="sm"
                         type="button"
                         disabled={uploading}
                         onClick={() => fileInputRef.current?.click()}
-                        className="w-full py-2.5 px-3 rounded-xl bg-accent-soft hover:bg-info-soft border border-accent/30 text-accent-strong text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
+                        className="w-full"
                       >
                         {uploading ? (
                           <Loader2 className="w-4 h-4 animate-spin" />

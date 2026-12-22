@@ -394,10 +394,9 @@ export default function LoginForm({ company }: LoginFormProps) {
                 >
                   Password
                 </label>
-                <Button variant="unstyled"
+                <Button variant="ghost" size="sm"
                   type="button"
                   onClick={openForgotModal}
-                  className="text-[11px] font-bold text-info hover:text-info cursor-pointer transition"
                 >
                   Lupa Password?
                 </Button>
@@ -412,10 +411,10 @@ export default function LoginForm({ company }: LoginFormProps) {
               />
             </div>
 
-            <Button variant="unstyled"
+            <Button variant="primary" size="sm"
               type="submit"
               disabled={loading}
-              className="w-full min-h-11 py-2.5 px-4 bg-accent-strong hover:bg-accent-strong-hover disabled:opacity-50 text-on-accent font-bold text-sm rounded-control border-[1.5px] border-line-strong flex items-center justify-center gap-2 transition cursor-pointer"
+              className="w-full"
             >
               <span>{loading ? "Memverifikasi..." : "Masuk Portal"}</span>
               <ArrowRight className="w-4 h-4" />
@@ -503,7 +502,7 @@ export default function LoginForm({ company }: LoginFormProps) {
                       className="w-full pl-9 pr-3 h-10 border border-line-strong rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-accent text-ink"
                     />
                   </div>
-                  <Button variant="unstyled"
+                  <Button variant="secondary" size="sm"
                     type="button"
                     onClick={handleSendResetOtp}
                     disabled={
@@ -511,7 +510,7 @@ export default function LoginForm({ company }: LoginFormProps) {
                       !forgotEmail.trim() ||
                       !forgotUsername.trim()
                     }
-                    className="px-3 min-h-10 bg-ink hover:bg-ink/90 text-on-accent font-semibold rounded-control text-xs whitespace-nowrap cursor-pointer disabled:opacity-50 transition"
+                    className="whitespace-nowrap"
                   >
                     {forgotSendingOtp
                       ? "Mengirim..."
@@ -542,11 +541,11 @@ export default function LoginForm({ company }: LoginFormProps) {
                     placeholder="Masukkan 6 digit angka dari email"
                     className="flex-1 px-3.5 h-10 border border-line-strong rounded-xl text-sm font-mono tracking-widest focus:outline-none focus:ring-2 focus:ring-accent text-ink"
                   />
-                  <Button variant="unstyled"
+                  <Button variant="ghost" size="sm"
                     type="button"
                     onClick={handleVerifyOtp}
                     disabled={forgotVerifyingOtp || forgotOtp.trim().length !== 6}
-                    className="px-3 h-10 border border-line-strong hover:bg-canvas text-ink-muted font-semibold rounded-xl text-xs whitespace-nowrap cursor-pointer disabled:opacity-50 transition"
+                    className="whitespace-nowrap"
                   >
                     {forgotVerifyingOtp ? "Cek..." : "Verifikasi"}
                   </Button>
@@ -581,17 +580,15 @@ export default function LoginForm({ company }: LoginFormProps) {
               </div>
 
               <div className="pt-2 flex items-center justify-end gap-2 border-t border-line">
-                <Button variant="unstyled"
+                <Button variant="ghost" size="sm"
                   type="button"
                   onClick={() => setShowForgotModal(false)}
-                  className="px-4 py-2 border border-line-strong text-ink-muted rounded-xl font-semibold text-xs cursor-pointer hover:bg-canvas transition"
                 >
                   Batal
                 </Button>
-                <Button variant="unstyled"
+                <Button variant="primary" size="sm"
                   type="submit"
                   disabled={forgotSubmitting}
-                  className="px-5 min-h-10 bg-accent-strong hover:bg-accent-strong-hover text-on-accent font-bold text-xs rounded-control border-[1.5px] border-line-strong cursor-pointer disabled:opacity-50 transition"
                 >
                   {forgotSubmitting ? "Memverifikasi..." : "Reset Password"}
                 </Button>

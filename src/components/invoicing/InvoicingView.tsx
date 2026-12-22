@@ -554,21 +554,19 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <Button variant="unstyled"
+          <Button variant="ghost" size="sm"
             type="button"
             onClick={refreshQueue}
             disabled={refreshing}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-ink-muted bg-soft hover:bg-soft rounded-xl transition cursor-pointer disabled:opacity-60"
           >
             <RefreshCw
               className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`}
             />
             <span>Refresh</span>
           </Button>
-          <Button variant="unstyled"
+          <Button variant="ghost" size="sm"
             type="button"
             onClick={handleExportCsv}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-ink-muted bg-soft hover:bg-soft rounded-xl transition cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export Excel</span>
@@ -902,19 +900,17 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
           size="lg"
           footer={
             <div className="flex items-center justify-end gap-2 w-full">
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={() => setSelectedGroup(null)}
-                className="px-4 py-2 border border-line-strong rounded-xl text-xs font-bold text-ink-muted hover:bg-canvas cursor-pointer"
               >
                 Batal
               </Button>
               {previewDocumentData && (
-                <Button variant="unstyled"
+                <Button variant="secondary" size="sm"
                   type="button"
                   disabled={generatingPdf}
                   onClick={handleDownloadPreviewPdf}
-                  className="px-3.5 py-2 bg-success hover:bg-success disabled:opacity-50 text-white text-xs font-bold rounded-xl cursor-pointer inline-flex items-center gap-1.5"
                 >
                   {generatingPdf ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -924,11 +920,10 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
                   <span>Download PDF</span>
                 </Button>
               )}
-              <Button variant="unstyled"
+              <Button variant="primary" size="sm"
                 type="submit"
                 form="po-invoice-form"
                 disabled={submitting || generatingPdf}
-                className="px-5 py-2 bg-accent-strong hover:bg-accent-strong-hover disabled:opacity-50 text-white text-xs font-bold rounded-xl cursor-pointer shadow-xs inline-flex items-center gap-1.5"
               >
                 {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 <span>

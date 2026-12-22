@@ -442,20 +442,18 @@ export default function ShippingLabelGeneratorPanel({
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <Button variant="unstyled"
+              <Button variant="secondary" size="sm"
                 type="button"
                 onClick={handleSaveToHistory}
                 disabled={isSaving}
-                className="px-3 py-1.5 rounded-xl border border-line-strong bg-surface text-xs font-bold text-ink-muted hover:bg-canvas flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>{isSaving ? "Menyimpan..." : "Simpan Riwayat"}</span>
               </Button>
-              <Button variant="unstyled"
+              <Button variant="secondary" size="sm"
                 type="button"
                 onClick={handleDownloadPdf}
                 disabled={isDownloading}
-                className="px-3.5 py-1.5 rounded-xl bg-info hover:bg-info text-xs font-bold text-white flex items-center gap-1.5 cursor-pointer disabled:opacity-50 shadow-sm"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>{isDownloading ? "Membuat PDF..." : "Download PDF"}</span>
@@ -1114,12 +1112,11 @@ export default function ShippingLabelGeneratorPanel({
                                   <div className="text-xs font-bold font-mono text-ink">
                                     PO NO {group.poNumber}
                                   </div>
-                                  <Button variant="unstyled"
+                                  <Button variant="ghost" size="sm"
                                     type="button"
                                     onClick={() =>
                                       handleRemovePoFromCard(card.id, group.poNumber)
                                     }
-                                    className="text-[11px] text-danger hover:underline font-semibold cursor-pointer"
                                   >
                                     Hapus PO
                                   </Button>
@@ -1216,18 +1213,18 @@ export default function ShippingLabelGeneratorPanel({
 
           {/* Tombol Tambah Label Baru */}
           <div className="flex flex-wrap gap-2">
-            <Button variant="unstyled"
+            <Button variant="ghost" size="sm"
               type="button"
               onClick={() => handleAddCard("PO")}
-              className="flex-1 min-w-[180px] py-2.5 px-3 rounded-xl border-2 border-dashed border-info/30 hover:bg-info-soft text-xs font-bold text-info flex items-center justify-center gap-1.5 cursor-pointer transition"
+              className="flex-1 min-w-[180px]"
             >
               <Plus className="w-4 h-4" />
               <span>Tambah Label PO</span>
             </Button>
-            <Button variant="unstyled"
+            <Button variant="ghost" size="sm"
               type="button"
               onClick={() => handleAddCard("CUSTOM")}
-              className="flex-1 min-w-[180px] py-2.5 px-3 rounded-xl border-2 border-dashed border-line-strong hover:bg-canvas text-xs font-bold text-ink-muted flex items-center justify-center gap-1.5 cursor-pointer transition"
+              className="flex-1 min-w-[180px]"
             >
               <FilePlus2 className="w-4 h-4" />
               <span>Tambah Label Custom</span>

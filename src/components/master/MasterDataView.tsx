@@ -684,20 +684,18 @@ export default function MasterDataView({
             </label>
           )}
 
-          <Button variant="unstyled"
+          <Button variant="secondary" size="sm"
             type="button"
             onClick={handleExportCsv}
-            className="px-3 py-2 rounded-xl border border-line-strong bg-surface hover:bg-canvas text-ink-muted text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Ekspor CSV</span>
           </Button>
 
           {canCreate && (
-            <Button variant="unstyled"
+            <Button variant="primary" size="sm"
               type="button"
               onClick={openCreateModal}
-              className="px-3.5 py-2 rounded-xl bg-accent-strong hover:bg-accent-strong-hover text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition shadow-2xs"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Tambah</span>
@@ -1026,21 +1024,19 @@ export default function MasterDataView({
           }}
           footer={
             <>
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={() => {
                   setModalError(null);
                   setMasterForm(null);
                 }}
-                className="px-4 py-2 rounded-xl border border-line-strong text-ink-muted text-xs font-semibold cursor-pointer"
               >
                 Batal
               </Button>
-              <Button variant="unstyled"
+              <Button variant="primary" size="sm"
                 type="submit"
                 form="master-form"
                 disabled={saving}
-                className="px-5 py-2 rounded-xl bg-accent-strong hover:bg-accent-strong-hover text-white text-xs font-bold cursor-pointer disabled:opacity-50 inline-flex items-center gap-1.5"
               >
                 {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 <span>Simpan</span>
@@ -1195,21 +1191,19 @@ export default function MasterDataView({
           }}
           footer={
             <>
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={() => {
                   setModalError(null);
                   setPicForm(null);
                 }}
-                className="px-4 py-2 rounded-xl border border-line-strong text-ink-muted text-xs font-semibold cursor-pointer"
               >
                 Batal
               </Button>
-              <Button variant="unstyled"
+              <Button variant="primary" size="sm"
                 type="submit"
                 form="pic-form"
                 disabled={saving}
-                className="px-5 py-2 rounded-xl bg-accent-strong hover:bg-accent-strong-hover text-white text-xs font-bold cursor-pointer disabled:opacity-50 inline-flex items-center gap-1.5"
               >
                 {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 <span>Simpan</span>
@@ -1334,21 +1328,19 @@ export default function MasterDataView({
           }}
           footer={
             <>
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={() => {
                   setModalError(null);
                   setDebtForm(null);
                 }}
-                className="px-4 py-2 rounded-xl border border-line-strong text-ink-muted text-xs font-semibold cursor-pointer"
               >
                 Batal
               </Button>
-              <Button variant="unstyled"
+              <Button variant="primary" size="sm"
                 type="submit"
                 form="debt-code-form"
                 disabled={saving}
-                className="px-5 py-2 rounded-xl bg-accent-strong hover:bg-accent-strong-hover text-white text-xs font-bold cursor-pointer disabled:opacity-50 inline-flex items-center gap-1.5"
               >
                 {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 <span>Simpan</span>

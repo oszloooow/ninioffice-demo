@@ -835,10 +835,9 @@ export default function BastSjGeneratorPanel({
                 </span>
               </div>
               {!lockedPo && (
-                <Button variant="unstyled"
+                <Button variant="ghost" size="sm"
                   type="button"
                   onClick={handleResetForm}
-                  className="text-xs text-ink-muted hover:text-ink-muted font-semibold flex items-center gap-1 cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Reset</span>
@@ -987,10 +986,9 @@ export default function BastSjGeneratorPanel({
               </div>
             </div>
 
-            <Button variant="unstyled"
+            <Button variant="ghost" size="sm"
               type="button"
               onClick={() => setShowOptionalMeta((prev) => !prev)}
-              className="text-[11px] font-bold text-ink-muted hover:text-ink inline-flex items-center gap-1 cursor-pointer"
             >
               {showOptionalMeta ? (
                 <ChevronUp className="w-3.5 h-3.5" />
@@ -1105,17 +1103,15 @@ export default function BastSjGeneratorPanel({
                 dipilih)
               </div>
               <div className="flex items-center gap-2">
-                <Button variant="unstyled"
+                <Button variant="ghost" size="sm"
                   type="button"
                   onClick={handleSelectAll}
-                  className="text-[11px] font-bold text-ink-muted hover:text-ink px-2 py-1 rounded-lg border border-line cursor-pointer"
                 >
                   Pilih Semua
                 </Button>
-                <Button variant="unstyled"
+                <Button variant="soft" size="sm"
                   type="button"
                   onClick={handleAddItem}
-                  className="inline-flex items-center gap-1 text-[11px] font-bold text-accent-strong bg-accent-soft hover:bg-info-soft px-2.5 py-1 rounded-lg cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Tambah Baris</span>
@@ -1134,10 +1130,9 @@ export default function BastSjGeneratorPanel({
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <Button variant="unstyled"
+                    <Button variant="ghost" size="sm"
                       type="button"
                       onClick={() => handleToggleItem(idx)}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-ink-muted cursor-pointer"
                     >
                       {item.selected ? (
                         <CheckSquare className="w-4 h-4 text-accent-strong" />
@@ -1222,11 +1217,10 @@ export default function BastSjGeneratorPanel({
 
           <div className="flex flex-wrap items-center gap-2">
             {canCreate && (
-              <Button variant="unstyled"
+              <Button variant="secondary" size="sm"
                 type="button"
                 disabled={isSaving || isGenerating}
                 onClick={handleSaveOnly}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-line-strong bg-surface hover:bg-canvas text-ink text-xs font-bold cursor-pointer disabled:opacity-50"
               >
                 {isSaving ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1236,11 +1230,10 @@ export default function BastSjGeneratorPanel({
                 <span>Simpan Draft</span>
               </Button>
             )}
-            <Button variant="unstyled"
+            <Button variant="primary" size="sm"
               type="button"
               disabled={isGenerating || isSaving}
               onClick={() => handleDownloadAndSave("COMBINED")}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-accent-strong hover:bg-accent-strong-hover text-white text-xs font-bold cursor-pointer disabled:opacity-50"
             >
               {isGenerating ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1249,20 +1242,18 @@ export default function BastSjGeneratorPanel({
               )}
               <span>Unduh PDF Gabungan (BAST + SJ)</span>
             </Button>
-            <Button variant="unstyled"
+            <Button variant="secondary" size="sm"
               type="button"
               disabled={isGenerating || isSaving}
               onClick={() => handleDownloadAndSave("BAST_ONLY")}
-              className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-ink hover:bg-ink text-white text-xs font-bold cursor-pointer disabled:opacity-50"
             >
               <FileCheck2 className="w-3.5 h-3.5" />
               <span>BAST Saja</span>
             </Button>
-            <Button variant="unstyled"
+            <Button variant="secondary" size="sm"
               type="button"
               disabled={isGenerating || isSaving}
               onClick={() => handleDownloadAndSave("SJ_ONLY")}
-              className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-ink hover:bg-ink text-white text-xs font-bold cursor-pointer disabled:opacity-50"
             >
               <Truck className="w-3.5 h-3.5" />
               <span>SJ Saja</span>

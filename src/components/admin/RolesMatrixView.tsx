@@ -358,13 +358,13 @@ export default function RolesMatrixView({
         </div>
 
         {canManage && (
-          <Button variant="unstyled"
+          <Button variant="primary" size="sm"
             type="button"
             onClick={() => {
               setCreateModalError(null);
               setShowCreateModal(true);
             }}
-            className="px-4 py-2 rounded-xl bg-accent-strong hover:bg-accent-strong-hover text-white font-semibold text-xs inline-flex items-center gap-2 cursor-pointer self-start sm:self-auto shadow-xs transition"
+            className="self-start sm:self-auto"
           >
             <Plus className="w-4 h-4" />
             <span>Buat Role Kustom</span>
@@ -551,24 +551,22 @@ export default function RolesMatrixView({
                     {canManage &&
                       !selectedRole.isSystem &&
                       !selectedRole.isLocked && (
-                        <Button variant="unstyled"
+                        <Button variant="ghost" size="sm"
                           type="button"
                           onClick={() => {
                             setDeleteModalError(null);
                             setDeleteTarget(selectedRole);
                           }}
-                          className="px-3 py-2 rounded-xl border border-danger/30 text-danger hover:bg-danger-soft text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                           <span>Hapus Role</span>
                         </Button>
                       )}
                     {!isReadOnlySelected && (
-                      <Button variant="unstyled"
+                      <Button variant="primary" size="sm"
                         type="button"
                         onClick={handleSaveRole}
                         disabled={saving}
-                        className="px-4 py-2 rounded-xl bg-accent-strong hover:bg-accent-strong-hover disabled:opacity-60 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-xs transition"
                       >
                         {saving ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -653,10 +651,9 @@ export default function RolesMatrixView({
                             </span>
                           </div>
                           {!isReadOnlySelected && (
-                            <Button variant="unstyled"
+                            <Button variant="ghost" size="sm"
                               type="button"
                               onClick={() => toggleModulePermissions(items)}
-                              className="text-[11px] font-semibold text-accent-strong hover:underline cursor-pointer"
                             >
                               {allChecked ? "Batal Semua" : "Pilih Semua"}
                             </Button>
@@ -855,20 +852,18 @@ export default function RolesMatrixView({
               </div>
 
               <div className="pt-2 border-t border-line flex justify-end gap-2">
-                <Button variant="unstyled"
+                <Button variant="ghost" size="sm"
                   type="button"
                   onClick={() => {
                     setShowCreateModal(false);
                     setCreateModalError(null);
                   }}
-                  className="px-4 py-2 rounded-xl border border-line-strong text-ink-muted font-semibold cursor-pointer"
                 >
                   Batal
                 </Button>
-                <Button variant="unstyled"
+                <Button variant="primary" size="sm"
                   type="submit"
                   disabled={creating}
-                  className="px-4 py-2 rounded-xl bg-accent-strong hover:bg-accent-strong-hover text-white font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
                 >
                   {creating && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>Buat Role</span>
@@ -912,22 +907,20 @@ export default function RolesMatrixView({
               </div>
             </div>
             <div className="px-5 py-3 bg-canvas border-t border-line flex justify-end gap-2 text-xs">
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 disabled={deleting}
                 onClick={() => {
                   setDeleteTarget(null);
                   setDeleteModalError(null);
                 }}
-                className="px-4 py-2 rounded-xl border border-line-strong text-ink-muted font-semibold cursor-pointer"
               >
                 Batal
               </Button>
-              <Button variant="unstyled"
+              <Button variant="danger" size="sm"
                 type="button"
                 disabled={deleting}
                 onClick={handleDeleteRole}
-                className="px-4 py-2 rounded-xl bg-danger hover:bg-danger text-white font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
               >
                 {deleting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 <span>Ya, Hapus Role</span>

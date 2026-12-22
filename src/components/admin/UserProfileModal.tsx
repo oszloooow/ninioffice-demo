@@ -493,10 +493,9 @@ export default function UserProfileModal({
                 </div>
 
                 <div className="pt-1 flex justify-end">
-                  <Button variant="unstyled"
+                  <Button variant="primary" size="sm"
                     type="submit"
                     disabled={profileSaving}
-                    className="px-5 py-2.5 bg-accent-strong hover:bg-accent-strong-hover text-white font-bold rounded-xl shadow-xs cursor-pointer disabled:opacity-50 inline-flex items-center gap-1.5 transition"
                   >
                     {profileSaving && (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -567,10 +566,9 @@ export default function UserProfileModal({
                 </div>
 
                 <div className="pt-1 flex justify-end">
-                  <Button variant="unstyled"
+                  <Button variant="primary" size="sm"
                     type="submit"
                     disabled={passwordSaving}
-                    className="px-5 py-2.5 bg-accent-strong hover:bg-accent-strong-hover text-white font-bold rounded-xl shadow-xs cursor-pointer disabled:opacity-50 inline-flex items-center gap-1.5 transition"
                   >
                     {passwordSaving && (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -585,10 +583,9 @@ export default function UserProfileModal({
 
         {/* Footer */}
         <div className="px-5 py-3 bg-canvas border-t border-line flex justify-end">
-          <Button variant="unstyled"
+          <Button variant="ghost" size="sm"
             type="button"
             onClick={onClose}
-            className="px-4 py-2 border border-line-strong text-ink-muted rounded-xl font-bold text-xs cursor-pointer hover:bg-surface transition"
           >
             Tutup
           </Button>

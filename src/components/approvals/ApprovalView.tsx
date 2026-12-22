@@ -1151,11 +1151,10 @@ export default function ApprovalView({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <Button variant="unstyled"
+          <Button variant="secondary" size="sm"
             type="button"
             onClick={() => void refreshData()}
             disabled={refreshing}
-            className="px-3 py-2 rounded-xl border border-line-strong bg-surface hover:bg-canvas text-ink-muted font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             <RefreshCw
               className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`}
@@ -1163,23 +1162,21 @@ export default function ApprovalView({
             <span>Refresh</span>
           </Button>
 
-          <Button variant="unstyled"
+          <Button variant="secondary" size="sm"
             type="button"
             onClick={handleExportCsv}
-            className="px-3.5 py-2 rounded-xl bg-success hover:bg-success text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer shadow-xs transition"
           >
             <Download className="w-4 h-4" />
             <span>Export Excel</span>
           </Button>
 
           {canCreate && (
-            <Button variant="unstyled"
+            <Button variant="primary" size="sm"
               type="button"
               onClick={() => {
                 setFormError(null);
                 setShowNewForm((v) => !v);
               }}
-              className="px-4 py-2 rounded-xl bg-accent-strong hover:bg-accent-strong-hover text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer shadow-xs"
             >
               <FilePlus2 className="w-4 h-4" />
               <span>{showNewForm ? "Tutup Form" : "+ Buat Pengajuan"}</span>
@@ -1941,17 +1938,15 @@ export default function ApprovalView({
             </div>
 
             <div className="flex justify-end gap-2">
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={() => setShowNewForm(false)}
-                className="px-4 py-2 border border-line-strong rounded-xl text-ink-muted font-semibold cursor-pointer"
               >
                 Batal
               </Button>
-              <Button variant="unstyled"
+              <Button variant="primary" size="sm"
                 type="submit"
                 disabled={submitting}
-                className="px-5 py-2 bg-accent-strong hover:bg-accent-strong-hover text-white font-bold rounded-xl inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 {submitting ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -2101,7 +2096,7 @@ export default function ApprovalView({
                         isSafeAssetUrl(req.requestAttachmentUrl, {
                           allowPdfDataUri: true,
                         }) && (
-                          <Button variant="unstyled"
+                          <Button variant="soft" size="sm"
                             type="button"
                             onClick={() =>
                               setActivePreviewDoc({
@@ -2109,7 +2104,6 @@ export default function ApprovalView({
                                 name: req.requestAttachmentName || "Bukti-Nota",
                               })
                             }
-                            className="px-2 py-0.5 rounded bg-accent-soft border border-accent/30 text-accent-strong text-[10px] font-bold inline-flex items-center gap-1 cursor-pointer hover:bg-info-soft"
                           >
                             <Paperclip className="w-3 h-3" />
                             <span>
@@ -2121,7 +2115,7 @@ export default function ApprovalView({
                         isSafeAssetUrl(req.transferProofUrl, {
                           allowPdfDataUri: true,
                         }) && (
-                          <Button variant="unstyled"
+                          <Button variant="soft" size="sm"
                             type="button"
                             onClick={() =>
                               setActivePreviewDoc({
@@ -2130,7 +2124,6 @@ export default function ApprovalView({
                                   req.transferProofName || "Bukti-Transfer",
                               })
                             }
-                            className="px-2 py-0.5 rounded bg-success-soft border border-success/30 text-success text-[10px] font-bold inline-flex items-center gap-1 cursor-pointer hover:bg-success-soft"
                           >
                             <Eye className="w-3 h-3" />
                             <span>
@@ -2146,10 +2139,9 @@ export default function ApprovalView({
                   <div className="text-base font-extrabold text-ink font-mono">
                     {formatIDR(req.amount)}
                   </div>
-                  <Button variant="unstyled"
+                  <Button variant="ghost" size="sm"
                     type="button"
                     onClick={() => openDetailModal(req)}
-                    className="px-3 py-1.5 rounded-xl bg-soft hover:bg-soft text-ink-muted font-bold text-xs inline-flex items-center gap-1 cursor-pointer"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     <span>
@@ -2188,34 +2180,31 @@ export default function ApprovalView({
           }}
           footer={
             <div className="flex flex-wrap items-center justify-between w-full gap-2">
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={() => {
                   setModalError(null);
                   setSelectedDetailItem(null);
                 }}
-                className="px-4 py-2 rounded-xl border border-line-strong text-ink-muted font-bold text-xs hover:bg-canvas cursor-pointer"
               >
                 Tutup
               </Button>
               {selectedDetailItem.status === "pending" && canDecide && (
                 <div className="flex items-center gap-2">
-                  <Button variant="unstyled"
+                  <Button variant="ghost" size="sm"
                     type="button"
                     disabled={submitting}
                     onClick={() => void submitDecision("rejected")}
-                    className="px-4 py-2 rounded-xl border border-danger/30 text-danger font-bold text-xs cursor-pointer hover:bg-danger-soft disabled:opacity-50 inline-flex items-center gap-1.5"
                   >
                     {decisionAction === "rejected" && (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
                     )}
                     <span>Tolak Pengajuan</span>
                   </Button>
-                  <Button variant="unstyled"
+                  <Button variant="secondary" size="sm"
                     type="button"
                     disabled={submitting || isSelfReviewBlocked}
                     onClick={() => void submitDecision("approved")}
-                    className="px-5 py-2 rounded-xl bg-success hover:bg-success text-white font-bold text-xs cursor-pointer shadow-xs inline-flex items-center gap-1.5 disabled:opacity-50"
                   >
                     {decisionAction === "approved" ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -2385,7 +2374,7 @@ export default function ApprovalView({
                       Lampiran Nota Pengajuan:
                     </span>
                     <div className="flex items-center gap-2">
-                      <Button variant="unstyled"
+                      <Button variant="soft" size="sm"
                         type="button"
                         onClick={() =>
                           setActivePreviewDoc({
@@ -2395,7 +2384,6 @@ export default function ApprovalView({
                               "Nota-Pengajuan",
                           })
                         }
-                        className="px-2.5 py-1 rounded-lg bg-accent-soft border border-accent/30 text-accent-strong text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>Lihat Nota</span>
@@ -2462,10 +2450,9 @@ export default function ApprovalView({
                         </strong>
                       </span>
                       {(isSuperOrDev || hasPermission("journal.create")) && (
-                        <Button variant="unstyled"
+                        <Button variant="ghost" size="sm"
                           type="button"
                           onClick={() => setShowAdvancedCoa((prev) => !prev)}
-                          className="text-[11px] font-bold text-accent-strong hover:underline cursor-pointer"
                         >
                           {showAdvancedCoa
                             ? "Sembunyikan Override COA"

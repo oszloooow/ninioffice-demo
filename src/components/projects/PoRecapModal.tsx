@@ -358,18 +358,16 @@ export default function PoRecapModal({
         footer={
           viewMode === "BAST_SJ" ? (
             <div className="flex flex-wrap items-center justify-between gap-2 w-full">
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={() => setViewMode("DOSSIER")}
-                className="px-3.5 py-2 text-xs font-bold text-ink-muted bg-soft hover:bg-soft rounded-xl inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Kembali ke Dossier PO</span>
               </Button>
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 text-xs font-bold text-ink-muted hover:bg-soft rounded-xl border border-line cursor-pointer"
               >
                 Tutup
               </Button>
@@ -378,24 +376,22 @@ export default function PoRecapModal({
             <div className="flex flex-wrap items-center justify-between gap-2 w-full">
               <div className="flex items-center gap-2">
                 {canDelete && (
-                  <Button variant="unstyled"
+                  <Button variant="soft" size="sm"
                     type="button"
                     disabled={saving || deletingPo}
                     onClick={() => setConfirmDeleteOpen(true)}
-                    className="px-3.5 py-2 text-xs font-bold text-danger bg-danger-soft hover:bg-danger-soft rounded-xl inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>Hapus PO</span>
                   </Button>
                 )}
                 {onEditPo && aggregate.status === "PO_BARU" && canUpdate && (
-                  <Button variant="unstyled"
+                  <Button variant="soft" size="sm"
                     type="button"
                     onClick={() => {
                       onClose();
                       onEditPo(poData);
                     }}
-                    className="px-3.5 py-2 text-xs font-bold text-accent-strong bg-accent-soft hover:bg-info-soft rounded-xl inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Edit3 className="w-3.5 h-3.5" />
                     <span>Edit Item &amp; Harga PO</span>
@@ -444,20 +440,18 @@ export default function PoRecapModal({
                   )}
               </div>
               <div className="flex items-center gap-2">
-                <Button variant="unstyled"
+                <Button variant="ghost" size="sm"
                   type="button"
                   disabled={saving}
                   onClick={onClose}
-                  className="px-4 py-2 text-xs font-bold text-ink-muted hover:bg-soft rounded-xl border border-line cursor-pointer"
                 >
                   Tutup
                 </Button>
                 {canUpdate && (
-                  <Button variant="unstyled"
+                  <Button variant="primary" size="sm"
                     type="button"
                     disabled={saving}
                     onClick={handleSave}
-                    className="px-5 py-2 text-xs font-bold text-white bg-accent-strong hover:bg-accent-strong-hover rounded-xl shadow-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
                   >
                     {saving ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -758,10 +752,10 @@ export default function PoRecapModal({
                     onChange={handleFileUpload}
                     className="hidden"
                   />
-                  <Button variant="unstyled"
+                  <Button variant="soft" size="sm"
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="w-full py-2 px-3 rounded-xl bg-accent-soft hover:bg-info-soft border border-accent/30 text-accent-strong text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="w-full"
                   >
                     <Upload className="w-3.5 h-3.5" />
                     <span>Pilih File PDF / Gambar</span>

@@ -287,11 +287,11 @@ export default function SupplierSelect({
               <div className="min-w-0 flex-1 text-[11px] text-warning truncate">
                 Belum terdaftar di Master
               </div>
-              <Button variant="unstyled"
+              <Button variant="secondary" size="sm"
                 type="button"
                 disabled={isAdding}
                 onClick={() => void handleQuickAdd(query)}
-                className="px-2.5 py-1 text-[11px] font-bold bg-warning hover:bg-warning text-white rounded-lg transition inline-flex items-center gap-1 shrink-0 shadow-2xs cursor-pointer disabled:opacity-50"
+                className="shrink-0"
               >
                 {isAdding ? (
                   <Loader2 className="w-3 h-3 animate-spin" />

@@ -923,22 +923,20 @@ export default function PoRecapView({
           </select>
         </div>
         <div className="flex items-center gap-1.5">
-          <Button variant="unstyled"
+          <Button variant="secondary" size="sm"
             type="button"
             disabled={safeCurrentPage <= 1}
             onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-            className="px-3 py-1 rounded-lg border border-line-strong bg-surface disabled:opacity-40 cursor-pointer"
           >
             Sebelumnya
           </Button>
           <span className="px-2 font-bold">
             {safeCurrentPage} / {totalPages}
           </span>
-          <Button variant="unstyled"
+          <Button variant="secondary" size="sm"
             type="button"
             disabled={safeCurrentPage >= totalPages}
             onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-            className="px-3 py-1 rounded-lg border border-line-strong bg-surface disabled:opacity-40 cursor-pointer"
           >
             Selanjutnya
           </Button>

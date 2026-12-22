@@ -630,10 +630,9 @@ export default function CompanyProfileView({
                   />
                 </label>
                 {logoUrl && (
-                  <Button variant="unstyled"
+                  <Button variant="ghost" size="sm"
                     type="button"
                     onClick={() => setLogoUrl("")}
-                    className="px-2.5 py-1.5 rounded-lg text-xs text-danger hover:bg-danger-soft font-semibold cursor-pointer transition"
                   >
                     Hapus Logo
                   </Button>
@@ -1079,10 +1078,10 @@ export default function CompanyProfileView({
                 <div className="text-[10px] font-extrabold uppercase tracking-wider text-ink-subtle">
                   Tombol Utama (Action)
                 </div>
-                <Button variant="unstyled"
+                <Button variant="ghost" size="sm"
                   type="button"
                   tabIndex={-1}
-                  className="w-full py-2 px-3 rounded-lg text-xs font-bold shadow-xs cursor-default"
+                  className="w-full"
                   style={{
                     backgroundColor: previewTheme.primary,
                     color: previewTheme.primaryText,
@@ -1190,12 +1189,12 @@ export default function CompanyProfileView({
                         {item.tag}
                       </Button>
                     ))}
-                    <Button variant="unstyled"
+                    <Button variant="ghost" size="sm"
                       type="button"
                       onClick={() =>
                         setInvoiceNumberFormat(DEFAULT_INVOICE_FORMAT)
                       }
-                      className="px-2 py-0.5 rounded text-[10px] font-semibold text-ink-muted hover:text-ink cursor-pointer transition flex items-center gap-1 ml-auto"
+                      className="ml-auto"
                     >
                       <RotateCcw className="w-3 h-3" /> Reset
                     </Button>
@@ -1424,19 +1423,17 @@ export default function CompanyProfileView({
                         />
                       </label>
                       <div className="flex items-center gap-2">
-                        <Button variant="unstyled"
+                        <Button variant="ghost" size="sm"
                           type="button"
                           onClick={() => asset.setter(asset.defaultUrl)}
-                          className="text-[11px] font-semibold text-ink-muted hover:text-ink cursor-pointer"
                           title="Kembalikan ke path template bawaan"
                         >
                           Default
                         </Button>
                         {asset.url && (
-                          <Button variant="unstyled"
+                          <Button variant="ghost" size="sm"
                             type="button"
                             onClick={() => asset.setter("")}
-                            className="text-[11px] font-semibold text-danger hover:text-danger cursor-pointer"
                             title="Hapus gambar"
                           >
                             Hapus
@@ -1668,10 +1665,9 @@ export default function CompanyProfileView({
 
         {canUpdate && (
           <div className="sticky-actions flex justify-end">
-            <Button variant="unstyled"
+            <Button variant="ghost" size="sm"
               type="submit"
               disabled={saving}
-              className="px-5 py-2.5 rounded-xl font-bold text-xs cursor-pointer shadow-xs transition inline-flex items-center gap-2 disabled:opacity-60"
               style={{
 // nini-ignore: swatch preview pemilih warna tema perusahaan
                 backgroundColor: "var(--brand-primary, #2563eb)",
@@ -1704,10 +1700,10 @@ export default function CompanyProfileView({
             </h3>
           </div>
           {canUpdate && (
-            <Button variant="unstyled"
+            <Button variant="secondary" size="sm"
               type="button"
               onClick={showDocForm ? () => setShowDocForm(false) : openNewDocForm}
-              className="px-3 py-1.5 rounded-lg bg-ink hover:bg-ink text-white font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
+              className="self-start sm:self-auto"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>{showDocForm ? "Tutup Form" : "Tambah Dokumen"}</span>
@@ -1827,17 +1823,15 @@ export default function CompanyProfileView({
               />
             </div>
             <div className="flex items-end justify-end gap-2">
-              <Button variant="unstyled"
+              <Button variant="secondary" size="sm"
                 type="button"
                 onClick={() => setShowDocForm(false)}
-                className="px-3 py-2 border border-line-strong rounded-lg text-ink-muted bg-surface cursor-pointer"
               >
                 Batal
               </Button>
-              <Button variant="unstyled"
+              <Button variant="primary" size="sm"
                 type="submit"
                 disabled={docSubmitting}
-                className="px-4 py-2 bg-accent-strong hover:bg-accent-strong-hover text-white font-semibold rounded-lg cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-60"
               >
                 {docSubmitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 <span>{docId ? "Update Dokumen" : "Simpan Dokumen"}</span>

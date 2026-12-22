@@ -372,10 +372,9 @@ export default function DocumentsView({
 
         <div className="flex flex-wrap items-center gap-2">
           {canCreate && (
-            <Button variant="unstyled"
+            <Button variant="primary" size="sm"
               type="button"
               onClick={openUploadModal}
-              className="px-3.5 py-2 rounded-xl bg-accent-strong hover:bg-accent-strong-hover text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-2xs transition"
             >
               <Plus className="w-4 h-4" />
               <span>Unggah Dokumen</span>
@@ -483,19 +482,17 @@ export default function DocumentsView({
           size="md"
           footer={
             <>
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 disabled={saving}
                 onClick={() => setUploadOpen(false)}
-                className="px-4 py-2 rounded-xl border border-line-strong text-ink-muted text-xs font-semibold hover:bg-canvas cursor-pointer disabled:opacity-50"
               >
                 Batal
               </Button>
-              <Button variant="unstyled"
+              <Button variant="primary" size="sm"
                 type="submit"
                 form="upload-document-form"
                 disabled={saving || !formFileUrl}
-                className="px-5 py-2 rounded-xl bg-accent-strong hover:bg-accent-strong-hover text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition"
               >
                 {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 <span>Simpan Dokumen</span>

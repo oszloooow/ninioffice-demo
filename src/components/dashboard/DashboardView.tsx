@@ -341,11 +341,10 @@ export default function DashboardView({
             </select>
           </div>
 
-          <Button variant="unstyled"
+          <Button variant="secondary" size="sm"
             type="button"
             onClick={() => void fetchSummary(selectedYear, selectedMonth)}
             disabled={loading}
-            className="px-3 py-2 rounded-xl bg-surface border border-line hover:bg-canvas text-ink-muted font-semibold text-xs flex items-center gap-1.5 shadow-2xs cursor-pointer transition disabled:opacity-60"
           >
             <RefreshCw
               className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`}
@@ -436,10 +435,9 @@ export default function DashboardView({
                       </span>
                     </Link>
                   )}
-                <Button variant="unstyled"
+                <Button variant="secondary" size="sm"
                   type="button"
                   onClick={() => setShowShippingDetails((prev) => !prev)}
-                  className="px-3 py-1.5 rounded-xl bg-surface hover:bg-warning-soft/70 text-warning border border-warning/30 font-bold text-xs inline-flex items-center gap-1 cursor-pointer transition"
                 >
                   <span>{showShippingDetails ? "Sembunyikan" : "Lihat Item"}</span>
                   {showShippingDetails ? (
@@ -493,11 +491,10 @@ export default function DashboardView({
                     </div>
 
                     {canUpdateProjects && (
-                      <Button variant="unstyled"
+                      <Button variant="ghost" size="sm"
                         type="button"
                         disabled={markingFreeCode !== null}
                         onClick={() => handleMarkFreeShipping([item.code])}
-                        className="px-2.5 py-1 rounded-lg bg-soft hover:bg-success-soft text-ink-muted hover:text-success text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
                       >
                         {markingFreeCode === item.code ? (
                           <Loader2 className="w-3 h-3 animate-spin" />

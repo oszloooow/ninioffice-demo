@@ -417,32 +417,29 @@ export default function PettyCashView({
             </select>
           </div>
 
-          <Button variant="unstyled"
+          <Button variant="secondary" size="sm"
             type="button"
             onClick={handleExportExcel}
-            className="px-3 py-2 rounded-xl border border-line-strong bg-surface hover:bg-canvas text-ink-muted font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export Excel</span>
           </Button>
 
-          <Button variant="unstyled"
+          <Button variant="secondary" size="sm"
             type="button"
             onClick={() => window.print()}
-            className="px-3 py-2 rounded-xl border border-line-strong bg-surface hover:bg-canvas text-ink-muted font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Cetak</span>
           </Button>
 
           {canRequestTopup && (
-            <Button variant="unstyled"
+            <Button variant="secondary" size="sm"
               type="button"
               onClick={() => {
                 setTopupError(null);
                 setShowTopupModal(true);
               }}
-              className="px-3.5 py-2 rounded-xl bg-success hover:bg-success text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer shadow-xs"
             >
               <Wallet className="w-3.5 h-3.5" />
               <span>Ajukan Top-Up Kas Kecil</span>
@@ -450,10 +447,9 @@ export default function PettyCashView({
           )}
 
           {canCreate && (
-            <Button variant="unstyled"
+            <Button variant="primary" size="sm"
               type="button"
               onClick={openCreateModal}
-              className="px-4 py-2 rounded-xl bg-accent-strong hover:bg-accent-strong-hover text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer shadow-xs"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Catat Pengeluaran Nota</span>
@@ -686,10 +682,9 @@ export default function PettyCashView({
                 className="pl-8 pr-3 py-1.5 text-xs border border-line-strong rounded-xl bg-surface w-52 focus:outline-hidden focus:ring-2 focus:ring-accent"
               />
             </div>
-            <Button variant="unstyled"
+            <Button variant="secondary" size="sm"
               type="submit"
               disabled={loading}
-              className="px-3 py-1.5 rounded-xl bg-ink hover:bg-ink text-white text-xs font-bold cursor-pointer"
             >
               {loading ? "..." : "Cari"}
             </Button>
@@ -744,7 +739,7 @@ export default function PettyCashView({
                       </span>
                       <div className="flex items-center gap-2">
                         {safeReceipt && (
-                          <Button variant="unstyled"
+                          <Button variant="soft" size="sm"
                             type="button"
                             onClick={() =>
                               setPreviewDoc({
@@ -752,7 +747,6 @@ export default function PettyCashView({
                                 name: exp.receiptName || `Nota-${exp.id}`,
                               })
                             }
-                            className="px-2 py-1 rounded bg-accent-soft text-accent-strong text-[10px] font-bold inline-flex items-center gap-1 cursor-pointer"
                           >
                             <Eye className="w-3 h-3" />
                             <span>Nota</span>
@@ -983,17 +977,15 @@ export default function PettyCashView({
             />
 
             <div className="pt-2 flex items-center justify-end gap-2">
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={() => setShowCreateModal(false)}
-                className="px-4 py-2 rounded-xl border border-line-strong text-ink-muted font-bold hover:bg-canvas cursor-pointer"
               >
                 Batal
               </Button>
-              <Button variant="unstyled"
+              <Button variant="primary" size="sm"
                 type="submit"
                 disabled={submitting}
-                className="px-5 py-2 rounded-xl bg-accent-strong hover:bg-accent-strong-hover text-white font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 {submitting ? (
                   <>
@@ -1127,18 +1119,16 @@ export default function PettyCashView({
               </div>
             </div>
             <div className="flex justify-end gap-2 pt-2 border-t border-line">
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 disabled={submittingTopup}
                 onClick={() => setShowTopupModal(false)}
-                className="px-4 py-2 text-xs font-bold text-ink-muted hover:bg-soft rounded-xl border border-line cursor-pointer"
               >
                 Batal
               </Button>
-              <Button variant="unstyled"
+              <Button variant="secondary" size="sm"
                 type="submit"
                 disabled={submittingTopup}
-                className="px-4 py-2 text-xs font-bold text-white bg-success hover:bg-success rounded-xl inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
               >
                 {submittingTopup && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 <span>Kirim Pengajuan Top-Up</span>

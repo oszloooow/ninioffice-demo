@@ -660,10 +660,9 @@ export default function ReportsView({
   ) {
     if (options?.isAutoLr) {
       return (
-        <Button variant="unstyled"
+        <Button variant="ghost" size="sm"
           type="button"
           onClick={() => setActiveTab("labarugi")}
-          className="inline-flex items-center gap-1.5 text-left font-medium text-ink hover:text-accent-strong cursor-pointer transition"
           title="Klik untuk lihat rincian Laporan Laba Rugi"
         >
           <span>{account.name}</span>
@@ -676,10 +675,9 @@ export default function ReportsView({
     }
 
     return (
-      <Button variant="unstyled"
+      <Button variant="ghost" size="sm"
         type="button"
         onClick={() => handleDrillDownLedger(account.code)}
-        className="inline-flex items-center gap-1.5 text-left font-medium text-ink hover:text-accent-strong cursor-pointer transition"
         title={`Klik untuk lihat mutasi buku besar akun ${account.code}`}
       >
         <span>{account.name}</span>
@@ -767,20 +765,18 @@ export default function ReportsView({
           </div>
 
           {activeTab !== "pajak" && (
-            <Button variant="unstyled"
+            <Button variant="secondary" size="sm"
               type="button"
               onClick={handleExportActiveTab}
-              className="px-3.5 py-2 rounded-xl bg-success hover:bg-success text-white font-semibold text-xs flex items-center gap-1.5 cursor-pointer shadow-xs transition"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export Excel</span>
             </Button>
           )}
 
-          <Button variant="unstyled"
+          <Button variant="secondary" size="sm"
             type="button"
             onClick={() => window.print()}
-            className="px-3.5 py-2 rounded-xl bg-ink hover:bg-ink text-white font-semibold text-xs flex items-center gap-1.5 cursor-pointer"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Cetak / PDF</span>
@@ -853,10 +849,9 @@ export default function ReportsView({
           )}
 
           {company.legacyCutoffDate && (
-            <Button variant="unstyled"
+            <Button variant="soft" size="sm"
               type="button"
               onClick={handleApplyCutoffPreset}
-              className="px-3 py-1.5 rounded-xl border border-accent/30 bg-accent-soft hover:bg-info-soft text-info font-bold text-[11px] cursor-pointer transition"
               title={`Lihat posisi laporan tepat pada cut-off historis ${company.legacyCutoffDate}`}
             >
               Cut-off {company.legacyCutoffDate}
@@ -864,10 +859,9 @@ export default function ReportsView({
           )}
 
           {isFilterModified && (
-            <Button variant="unstyled"
+            <Button variant="secondary" size="sm"
               type="button"
               onClick={handleResetFilters}
-              className="px-2.5 py-1.5 rounded-xl border border-line bg-canvas hover:bg-soft text-ink-muted font-semibold text-[11px] inline-flex items-center gap-1 cursor-pointer"
             >
               <RotateCcw className="w-3 h-3" />
               <span>Reset</span>
@@ -1207,12 +1201,11 @@ export default function ReportsView({
                     </span>
                   </div>
 
-                  <Button variant="unstyled"
+                  <Button variant="secondary" size="sm"
                     type="button"
                     onClick={() =>
                       setShowDiagnosticDetails(!showDiagnosticDetails)
                     }
-                    className="px-3 py-1.5 rounded-xl border border-line-strong bg-surface hover:bg-canvas text-ink-muted text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-2xs no-print"
                   >
                     <Calculator className="w-3.5 h-3.5 text-accent-strong" />
                     <span>

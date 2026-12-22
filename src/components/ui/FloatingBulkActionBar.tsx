@@ -129,10 +129,9 @@ export default function FloatingBulkActionBar({
                 {selectedCodes.length} Item
               </span>
             </div>
-            <Button variant="unstyled"
+            <Button variant="ghost" size="sm"
               type="button"
               onClick={() => setShowList(false)}
-              className="text-ink-subtle hover:text-white text-xs font-semibold px-2 py-0.5 rounded-md hover:bg-ink cursor-pointer"
             >
               Tutup
             </Button>
@@ -179,10 +178,10 @@ export default function FloatingBulkActionBar({
           <span className="text-xs font-semibold text-on-accent whitespace-nowrap">
             Proyek Dipilih
           </span>
-          <Button variant="unstyled"
+          <Button variant="secondary" size="sm"
             type="button"
             onClick={() => setShowList((v) => !v)}
-            className="ml-1 px-2 py-1 text-[11px] font-bold rounded-lg bg-ink hover:bg-ink text-on-accent hover:text-white flex items-center gap-1 transition cursor-pointer"
+            className="ml-1"
             title={
               showList
                 ? "Sembunyikan daftar proyek terpilih"
@@ -199,28 +198,25 @@ export default function FloatingBulkActionBar({
         </div>
 
         <div className="flex items-center gap-2">
-          <Button variant="unstyled"
+          <Button variant="secondary" size="sm"
             type="button"
             onClick={() => setActiveModal("SHIPPING")}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-ink hover:bg-ink text-on-accent rounded-xl text-xs font-medium transition cursor-pointer"
           >
             <Truck className="w-3.5 h-3.5 text-info" />
             <span className="hidden sm:inline">Set Resi &amp;</span> Kirim
           </Button>
 
-          <Button variant="unstyled"
+          <Button variant="secondary" size="sm"
             type="button"
             onClick={() => setActiveModal("INVOICE")}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-ink hover:bg-ink text-on-accent rounded-xl text-xs font-medium transition cursor-pointer"
           >
             <FileText className="w-3.5 h-3.5 text-warning" />
             <span className="hidden sm:inline">Set No</span> Invoice
           </Button>
 
-          <Button variant="unstyled"
+          <Button variant="secondary" size="sm"
             type="button"
             onClick={onOpenBatchDisbursement}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-success hover:bg-success text-white rounded-xl text-xs font-bold transition shadow-xs cursor-pointer"
           >
             <Banknote className="w-3.5 h-3.5" />
             <span>Pencairan Project</span>
@@ -305,18 +301,16 @@ export default function FloatingBulkActionBar({
             </div>
 
             <div className="pt-3 flex justify-end gap-2 border-t border-line">
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={() => setActiveModal(null)}
-                className="px-4 py-2 text-xs font-bold text-ink-muted hover:bg-soft rounded-xl cursor-pointer"
               >
                 Batal
               </Button>
-              <Button variant="unstyled"
+              <Button variant="primary" size="sm"
                 type="button"
                 disabled={submitting}
                 onClick={handleSaveShipping}
-                className="px-5 py-2 text-xs font-bold bg-accent-strong hover:bg-accent-strong-hover text-white rounded-xl shadow-xs transition flex items-center gap-2 cursor-pointer disabled:opacity-60"
               >
                 {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 <span>Terapkan ke {selectedCodes.length} Proyek</span>
@@ -373,18 +367,16 @@ export default function FloatingBulkActionBar({
             </div>
 
             <div className="pt-3 flex justify-end gap-2 border-t border-line">
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={() => setActiveModal(null)}
-                className="px-4 py-2 text-xs font-bold text-ink-muted hover:bg-soft rounded-xl cursor-pointer"
               >
                 Batal
               </Button>
-              <Button variant="unstyled"
+              <Button variant="primary" size="sm"
                 type="button"
                 disabled={submitting}
                 onClick={handleSaveInvoice}
-                className="px-5 py-2 text-xs font-bold bg-accent-strong hover:bg-accent-strong-hover text-white rounded-xl shadow-xs transition flex items-center gap-2 cursor-pointer disabled:opacity-60"
               >
                 {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 <span>Terapkan ke {selectedCodes.length} Proyek</span>

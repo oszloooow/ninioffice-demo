@@ -339,11 +339,10 @@ export default function GoogleDriveBackupView({
         </div>
 
         <div className="flex items-center gap-2">
-          <Button variant="unstyled"
+          <Button variant="ghost" size="sm"
             type="button"
             onClick={() => void fetchStatus()}
             disabled={loading}
-            className="px-3 py-2 rounded-xl bg-surface/10 hover:bg-surface/20 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
             <span>Refresh</span>
@@ -412,10 +411,9 @@ export default function GoogleDriveBackupView({
 
             {canManageBackup ? (
               <div className="pt-2">
-                <Button variant="unstyled"
+                <Button variant="secondary" size="sm"
                   type="button"
                   onClick={handleOpenGoogleOAuth}
-                  className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-surface hover:bg-canvas text-ink font-bold text-xs border border-line-strong shadow-xs transition cursor-pointer"
                 >
                   <GoogleIcon className="w-4 h-4" />
                   <span>Hubungkan Google Drive</span>
@@ -464,11 +462,10 @@ export default function GoogleDriveBackupView({
 
               {canManageBackup && (
                 <div className="flex flex-wrap items-center gap-2">
-                  <Button variant="unstyled"
+                  <Button variant="primary" size="sm"
                     type="button"
                     onClick={() => void handleRunBackupNow()}
                     disabled={backupRunning}
-                    className="px-4 py-2 rounded-xl bg-accent-strong hover:bg-accent-strong-hover disabled:opacity-50 text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     {backupRunning ? (
                       <>
@@ -483,10 +480,9 @@ export default function GoogleDriveBackupView({
                     )}
                   </Button>
 
-                  <Button variant="unstyled"
+                  <Button variant="ghost" size="sm"
                     type="button"
                     onClick={() => setShowDisconnectConfirm(true)}
-                    className="px-3.5 py-2 rounded-xl border border-danger/30 text-danger hover:bg-danger-soft font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Unlink className="w-3.5 h-3.5" />
                     <span>Putuskan</span>
@@ -543,10 +539,9 @@ export default function GoogleDriveBackupView({
 
                 {canManageBackup && (
                   <div className="flex justify-end">
-                    <Button variant="unstyled"
+                    <Button variant="secondary" size="sm"
                       type="submit"
                       disabled={savingSettings}
-                      className="px-4 py-2 rounded-lg bg-ink hover:bg-ink text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                     >
                       {savingSettings ? (
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />

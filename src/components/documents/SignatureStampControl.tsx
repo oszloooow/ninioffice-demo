@@ -140,10 +140,9 @@ export default function SignatureStampControl({
                       </Button>
                     ))}
                     {!slot.presets && slot.defaultUrl && (
-                      <Button variant="unstyled"
+                      <Button variant="ghost" size="sm"
                         type="button"
                         onClick={() => slot.onChange(slot.defaultUrl)}
-                        className="text-ink-muted hover:text-ink inline-flex items-center gap-0.5 font-semibold cursor-pointer"
                         title="Kembalikan gambar default"
                       >
                         <RotateCcw className="w-2.5 h-2.5" />

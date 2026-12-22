@@ -235,10 +235,10 @@ export default function ProjectCombobox({
 
   return (
     <div className={`relative ${className}`} ref={containerRef}>
-      <Button variant="unstyled"
+      <Button variant="secondary" size="sm"
         type="button"
         onClick={() => setIsOpen((v) => !v)}
-        className="w-full min-h-[38px] px-3 py-2 text-left text-xs bg-surface border border-line-strong rounded-xl hover:border-line-strong focus:outline-hidden focus:ring-2 focus:ring-accent/20 focus:border-accent transition flex items-center justify-between gap-2 cursor-pointer shadow-2xs"
+        className="w-full justify-between"
       >
         <div className="flex items-center gap-2 min-w-0 flex-1">
           {multiPo && selectedPoKeys.length > 0 ? (
@@ -511,13 +511,13 @@ export default function ProjectCombobox({
             )}
 
             {onCustomCodeChange && !multiPo && (
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={() => {
                   onChange("__CUSTOM__");
                   setIsOpen(false);
                 }}
-                className="w-full px-3 py-2 text-left text-accent-strong font-semibold hover:bg-accent-soft flex items-center gap-1.5 cursor-pointer"
+                className="w-full"
               >
                 <PlusCircle className="w-3.5 h-3.5" />
                 <span>Ketik Kode Manual</span>

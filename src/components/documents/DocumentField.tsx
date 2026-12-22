@@ -103,10 +103,9 @@ export function FilePreviewModal({
       zIndex={70}
       footer={
         isSafe ? (
-          <Button variant="unstyled"
+          <Button variant="primary" size="sm"
             type="button"
             onClick={() => downloadFile(url, name)}
-            className="px-4 py-2 rounded-xl bg-accent-strong hover:bg-accent-strong-hover text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Unduh</span>
@@ -291,11 +290,11 @@ export default function DocumentField({
           )}
         </div>
       ) : (
-        <Button variant="unstyled"
+        <Button variant="secondary" size="sm"
           type="button"
           disabled={disabled || uploading}
           onClick={() => inputRef.current?.click()}
-          className="w-full flex items-center justify-center gap-1.5 rounded-xl border border-dashed border-line-strong bg-surface px-3 py-2.5 text-xs font-semibold text-ink-muted hover:border-info hover:text-accent-strong cursor-pointer disabled:opacity-50 transition"
+          className="w-full"
         >
           {uploading ? (
             <Loader2 className="w-3.5 h-3.5 animate-spin" />

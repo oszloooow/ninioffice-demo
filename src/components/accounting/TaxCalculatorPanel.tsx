@@ -270,10 +270,9 @@ export default function TaxCalculatorPanel({
             </select>
           </div>
 
-          <Button variant="unstyled"
+          <Button variant="secondary" size="sm"
             type="button"
             onClick={handleExportCsv}
-            className="px-3 py-2 rounded-xl border border-line-strong bg-surface hover:bg-canvas text-ink-muted font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export Excel</span>
@@ -649,17 +648,15 @@ export default function TaxCalculatorPanel({
             </div>
 
             <div className="pt-2 flex justify-end gap-2 border-t border-line">
-              <Button variant="unstyled"
+              <Button variant="ghost" size="sm"
                 type="button"
                 onClick={() => setEditingRow(null)}
-                className="px-4 py-2 rounded-xl border border-line-strong text-ink-muted font-bold hover:bg-canvas cursor-pointer"
               >
                 Batal
               </Button>
-              <Button variant="unstyled"
+              <Button variant="primary" size="sm"
                 type="submit"
                 disabled={saving}
-                className="px-5 py-2 rounded-xl bg-accent-strong hover:bg-accent-strong-hover text-white font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 {saving ? (
                   <>

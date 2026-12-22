@@ -403,11 +403,10 @@ export default function ProjectsView({
             </Button>
           </div>
 
-          <Button variant="unstyled"
+          <Button variant="secondary" size="sm"
             type="button"
             disabled={exportingExcel}
             onClick={handleExportExcel}
-            className="px-3.5 py-2 rounded-xl bg-ink hover:bg-ink text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
           >
             {exportingExcel ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -418,13 +417,12 @@ export default function ProjectsView({
           </Button>
 
           {canCreate && (
-            <Button variant="unstyled"
+            <Button variant="primary" size="sm"
               type="button"
               onClick={() => {
                 setEditingPoData(null);
                 setShowQuickPoModal(true);
               }}
-              className="px-4 py-2 rounded-xl bg-accent-strong hover:bg-accent-strong-hover text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer shadow-xs"
             >
               <FolderPlus className="w-3.5 h-3.5" />
               <span>Input PO Baru</span>
@@ -778,24 +776,22 @@ export default function ProjectsView({
                   item
                 </span>
                 <div className="flex items-center gap-1.5">
-                  <Button variant="unstyled"
+                  <Button variant="ghost" size="sm"
                     type="button"
                     disabled={safeItemPage <= 1}
                     onClick={() => setItemPage((p) => Math.max(1, p - 1))}
-                    className="px-3 py-1 rounded-lg border border-line-strong disabled:opacity-40 cursor-pointer"
                   >
                     Sebelumnya
                   </Button>
                   <span className="px-2 font-bold">
                     {safeItemPage} / {itemTotalPages}
                   </span>
-                  <Button variant="unstyled"
+                  <Button variant="ghost" size="sm"
                     type="button"
                     disabled={safeItemPage >= itemTotalPages}
                     onClick={() =>
                       setItemPage((p) => Math.min(itemTotalPages, p + 1))
                     }
-                    className="px-3 py-1 rounded-lg border border-line-strong disabled:opacity-40 cursor-pointer"
                   >
                     Selanjutnya
                   </Button>
@@ -847,7 +843,7 @@ export default function ProjectsView({
                 placeholder="Masukkan Nomor Resi / AWB..."
                 className="flex-1 px-3 py-2 text-xs font-mono rounded-xl bg-surface text-ink"
               />
-              <Button variant="unstyled"
+              <Button variant="primary" size="sm"
                 type="button"
                 onClick={() =>
                   handleOpenTracking(
@@ -855,7 +851,6 @@ export default function ProjectsView({
                     trackingResi
                   )
                 }
-                className="px-4 py-2 rounded-xl bg-accent-strong hover:bg-info text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <span>Lacak Resi</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -896,7 +891,7 @@ export default function ProjectsView({
                       </td>
                       <td className="py-2.5 px-3 text-center">
                         {it.trackingNumber && (
-                          <Button variant="unstyled"
+                          <Button variant="soft" size="sm"
                             type="button"
                             onClick={() =>
                               handleOpenTracking(
@@ -904,7 +899,6 @@ export default function ProjectsView({
                                 it.trackingNumber || ""
                               )
                             }
-                            className="px-2.5 py-1 rounded-lg bg-accent-soft hover:bg-info-soft text-accent-strong font-bold text-[11px] inline-flex items-center gap-1 cursor-pointer"
                           >
                             <span>Lacak</span>
                             <ExternalLink className="w-3 h-3" />

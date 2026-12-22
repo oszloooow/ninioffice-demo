@@ -286,11 +286,11 @@ export default function SettingsView({
               </p>
             </div>
 
-            <Button variant="unstyled"
+            <Button variant="ghost" size="sm"
               type="button"
               onClick={() => void fetchAuditLogs(auditPage)}
               disabled={auditLoading}
-              className="px-3.5 py-2 rounded-xl bg-surface/10 hover:bg-surface/20 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50 self-start md:self-auto"
+              className="self-start md:self-auto"
             >
               <RefreshCw
                 className={`w-3.5 h-3.5 ${auditLoading ? "animate-spin" : ""}`}
@@ -331,17 +331,17 @@ export default function SettingsView({
                 placeholder="Entity Type"
                 className="w-full h-9 px-3 border border-line-strong rounded-lg bg-surface font-mono text-[11px]"
               />
-              <Button variant="unstyled"
+              <Button variant="primary" size="sm"
                 type="submit"
-                className="h-9 px-3.5 rounded-lg bg-accent-strong hover:bg-accent-strong-hover text-white font-bold shrink-0 cursor-pointer"
+                className="shrink-0"
               >
                 Cari
               </Button>
               {(auditSearch || auditActionFilter || auditEntityFilter) && (
-                <Button variant="unstyled"
+                <Button variant="ghost" size="sm"
                   type="button"
                   onClick={handleResetAuditFilters}
-                  className="h-9 px-2.5 rounded-lg border border-line-strong text-ink-muted hover:bg-canvas font-bold shrink-0 cursor-pointer"
+                  className="shrink-0"
                 >
                   Reset
                 </Button>
@@ -428,20 +428,18 @@ export default function SettingsView({
                 catatan (Halaman {auditPage} / {totalPages})
               </span>
               <div className="flex items-center gap-1.5">
-                <Button variant="unstyled"
+                <Button variant="secondary" size="sm"
                   type="button"
                   disabled={auditPage <= 1 || auditLoading}
                   onClick={() => void fetchAuditLogs(auditPage - 1)}
-                  className="px-2.5 py-1.5 rounded-lg border border-line-strong bg-surface hover:bg-canvas disabled:opacity-40 inline-flex items-center gap-1 font-bold cursor-pointer"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
                   <span>Sebelumnya</span>
                 </Button>
-                <Button variant="unstyled"
+                <Button variant="secondary" size="sm"
                   type="button"
                   disabled={auditPage >= totalPages || auditLoading}
                   onClick={() => void fetchAuditLogs(auditPage + 1)}
-                  className="px-2.5 py-1.5 rounded-lg border border-line-strong bg-surface hover:bg-canvas disabled:opacity-40 inline-flex items-center gap-1 font-bold cursor-pointer"
                 >
                   <span>Berikutnya</span>
                   <ChevronRight className="w-3.5 h-3.5" />

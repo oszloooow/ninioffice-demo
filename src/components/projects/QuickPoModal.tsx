@@ -646,19 +646,17 @@ export default function QuickPoModal({
             </span>
           </div>
           <div className="flex items-center gap-2 justify-end">
-            <Button variant="unstyled"
+            <Button variant="ghost" size="sm"
               type="button"
               disabled={saving}
               onClick={onClose}
-              className="px-4 py-2 text-xs font-bold text-ink-muted hover:bg-soft rounded-xl border border-line cursor-pointer disabled:opacity-50"
             >
               Batal
             </Button>
-            <Button variant="unstyled"
+            <Button variant="primary" size="sm"
               type="button"
               disabled={saving}
               onClick={handleSubmit}
-              className="px-5 py-2 text-xs font-bold text-white bg-accent-strong hover:bg-accent-strong-hover rounded-xl shadow-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
             >
               {saving ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -689,10 +687,9 @@ export default function QuickPoModal({
                   Salin klien, {locationLabel.toLowerCase()}, dan daftar item dari PO sebelumnya.
                 </span>
               </div>
-              <Button variant="unstyled"
+              <Button variant="secondary" size="sm"
                 type="button"
                 onClick={() => setShowCopyPoPicker((v) => !v)}
-                className="px-3 py-1.5 rounded-xl bg-surface hover:bg-info-soft text-info border border-info/30 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Copy className="w-3.5 h-3.5" />
                 <span>
@@ -736,11 +733,11 @@ export default function QuickPoModal({
                     </div>
                   ) : (
                     filteredCopyPos.map((entry) => (
-                      <Button variant="unstyled"
+                      <Button variant="ghost" size="sm"
                         key={entry.po.id}
                         type="button"
                         onClick={() => handleCopyFromPo(entry)}
-                        className="w-full py-2 px-2.5 text-left hover:bg-accent-soft/70 rounded-lg flex items-center justify-between gap-2 cursor-pointer"
+                        className="w-full justify-between"
                       >
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5">
@@ -932,10 +929,9 @@ export default function QuickPoModal({
               onChange={handleFilePick}
               className="hidden"
             />
-            <Button variant="unstyled"
+            <Button variant="soft" size="sm"
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="px-3 py-1.5 text-xs font-bold text-accent-strong bg-accent-soft hover:bg-info-soft border border-accent/30 rounded-xl inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Upload className="w-3.5 h-3.5" />
               <span>{poFileName ? poFileName : "Lampirkan PDF/Foto PO"}</span>
@@ -989,10 +985,9 @@ export default function QuickPoModal({
                   <span>Paste dari Excel</span>
                 </Button>
               )}
-              <Button variant="unstyled"
+              <Button variant="soft" size="sm"
                 type="button"
                 onClick={handleAddRow}
-                className="px-3 py-1.5 text-xs font-bold text-accent-strong bg-accent-soft hover:bg-info-soft border border-accent/30 rounded-xl inline-flex items-center gap-1 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Tambah Baris Item</span>
@@ -1103,19 +1098,17 @@ export default function QuickPoModal({
                     </table>
                   </div>
                   <div className="flex flex-wrap items-center justify-end gap-2">
-                    <Button variant="unstyled"
+                    <Button variant="primary" size="sm"
                       type="button"
                       disabled={validPasteRows.length === 0}
                       onClick={() => handleApplyPastedRows(true)}
-                      className="px-3 py-1.5 rounded-xl bg-accent-strong hover:bg-accent-strong-hover text-white text-xs font-bold disabled:opacity-40 cursor-pointer"
                     >
                       Ganti Baris Kosong ({validPasteRows.length} Item)
                     </Button>
-                    <Button variant="unstyled"
+                    <Button variant="secondary" size="sm"
                       type="button"
                       disabled={validPasteRows.length === 0}
                       onClick={() => handleApplyPastedRows(false)}
-                      className="px-3 py-1.5 rounded-xl bg-surface hover:bg-accent-soft text-info border border-info/30 text-xs font-bold disabled:opacity-40 cursor-pointer"
                     >
                       Tambahkan ke Daftar Item
                     </Button>
