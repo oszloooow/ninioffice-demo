@@ -1,5 +1,6 @@
 "use client";
 
+import { Badge, Card } from "@/ui/niniworks";
 import { Select } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useCallback, useMemo, useState } from "react";
@@ -387,9 +388,9 @@ export default function DashboardView({
                     <h2 className="text-xs font-extrabold text-warning">
                       Antrean Ongkir Belum Diajukan
                     </h2>
-                    <span className="px-2 py-0.5 rounded-full bg-warning-soft/80 text-warning text-[10px] font-bold">
+                    <Badge tone="warning" dot={false}>
                       {summary.pendingShipping.total} Item Menunggu
-                    </span>
+                    </Badge>
                   </div>
                   <p className="text-[11px] text-warning/90 mt-0.5">
                     Barang sudah tercatat masuk logistik/pengiriman, tetapi
@@ -512,7 +513,7 @@ export default function DashboardView({
 
       {/* Quick Navigation Bar */}
       {quickNavCards.length > 0 && (
-        <div className="bg-surface border border-line/80 rounded-2xl p-3 shadow-xs">
+        <Card>
           <div className="flex items-center justify-between mb-2 px-1">
             <span className="text-[10px] font-extrabold uppercase tracking-wider text-ink-subtle">
               Navigasi Cepat ({companyConfig.name})
@@ -543,14 +544,14 @@ export default function DashboardView({
               );
             })}
           </div>
-        </div>
+        </Card>
       )}
 
       {/* Executive KPI Cards (RBAC Adaptive) */}
       {canViewFinance ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           {/* Card 1: Total Kas & Bank */}
-          <div className="bg-surface border border-line rounded-2xl p-4 shadow-xs">
+          <Card>
             <div className="flex items-center justify-between text-[11px] font-bold text-ink-muted uppercase">
               <span>Total Kas &amp; Bank</span>
               <Wallet className="w-4 h-4 text-accent-strong" />
@@ -573,10 +574,10 @@ export default function DashboardView({
                 {summary.financial.isBalanced ? "BALANCE" : "SELISIH"}
               </span>
             </div>
-          </div>
+          </Card>
 
           {/* Card 2: Pendapatan */}
-          <div className="bg-surface border border-line rounded-2xl p-4 shadow-xs">
+          <Card>
             <div className="flex items-center justify-between text-[11px] font-bold text-ink-muted uppercase">
               <span>Pendapatan (4100)</span>
               <TrendingUp className="w-4 h-4 text-accent-strong" />
@@ -590,10 +591,10 @@ export default function DashboardView({
                 {formatIDR(summary.financial.grossProfit)}
               </strong>
             </div>
-          </div>
+          </Card>
 
           {/* Card 3: Laba Bersih */}
-          <div className="bg-surface border border-line rounded-2xl p-4 shadow-xs">
+          <Card>
             <div className="flex items-center justify-between text-[11px] font-bold text-ink-muted uppercase">
               <span>Laba Bersih (3400)</span>
               <TrendingDown className="w-4 h-4 text-success" />
@@ -613,10 +614,10 @@ export default function DashboardView({
                 {formatIDR(summary.financial.totalOperationalExpense)}
               </span>
             </div>
-          </div>
+          </Card>
 
           {/* Card 4: Modal 1114/1115 & Piutang PO */}
-          <div className="bg-surface border border-line rounded-2xl p-4 shadow-xs">
+          <Card>
             <div className="flex items-center justify-between text-[11px] font-bold text-ink-muted uppercase">
               <span>Modal 1114 / 1115</span>
               <Activity className="w-4 h-4 text-info" />
@@ -632,11 +633,11 @@ export default function DashboardView({
                 1115: {formatIDR(summary.financial.totalReceivables1115)}
               </span>
             </div>
-          </div>
+          </Card>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <div className="bg-surface border border-line rounded-2xl p-4 shadow-xs">
+          <Card>
             <div className="flex items-center justify-between text-[11px] font-bold text-ink-muted uppercase">
               <span>Total PO Aktif</span>
               <FolderKanban className="w-4 h-4 text-accent-strong" />
@@ -649,9 +650,9 @@ export default function DashboardView({
               {summary.operations.selesaiCount} Selesai ·{" "}
               {summary.operations.cancelledPoCount} Dibatalkan
             </div>
-          </div>
+          </Card>
 
-          <div className="bg-surface border border-line rounded-2xl p-4 shadow-xs">
+          <Card>
             <div className="flex items-center justify-between text-[11px] font-bold text-ink-muted uppercase">
               <span>Pengadaan &amp; Logistik</span>
               <Truck className="w-4 h-4 text-warning" />
@@ -665,9 +666,9 @@ export default function DashboardView({
             <div className="text-[11px] text-ink-muted mt-1">
               PO Baru, Dibeli, dan Kirim {locationLabel}
             </div>
-          </div>
+          </Card>
 
-          <div className="bg-surface border border-line rounded-2xl p-4 shadow-xs">
+          <Card>
             <div className="flex items-center justify-between text-[11px] font-bold text-ink-muted uppercase">
               <span>Penagihan &amp; Pencairan</span>
               <ReceiptText className="w-4 h-4 text-accent-strong" />
@@ -681,9 +682,9 @@ export default function DashboardView({
               {summary.operations.siapTagihCount} Siap Tagih ·{" "}
               {summary.operations.menungguCairCount} Menunggu Cair
             </div>
-          </div>
+          </Card>
 
-          <div className="bg-surface border border-line rounded-2xl p-4 shadow-xs">
+          <Card>
             <div className="flex items-center justify-between text-[11px] font-bold text-ink-muted uppercase">
               <span>Pengajuan Menunggu</span>
               <Clock className="w-4 h-4 text-danger" />
@@ -697,12 +698,12 @@ export default function DashboardView({
             <div className="text-[11px] text-ink-muted mt-1">
               Memerlukan verifikasi &amp; persetujuan
             </div>
-          </div>
+          </Card>
         </div>
       )}
 
       {/* PO-Level Operational Status Strip */}
-      <div className="bg-surface border border-line rounded-2xl p-4 sm:p-5 shadow-xs space-y-4">
+      <Card className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h2 className="text-xs font-extrabold uppercase tracking-wider text-ink-muted">
@@ -715,9 +716,9 @@ export default function DashboardView({
             </p>
           </div>
           <div className="flex items-center gap-2 text-xs">
-            <span className="px-2.5 py-1 rounded-full bg-success-soft text-success font-bold border border-success/70">
+            <Badge tone="success" dot={false}>
               {summary.operations.selesaiCount} Lunas (Cair)
-            </span>
+            </Badge>
             {summary.operations.cancelledPoCount > 0 && (
               <span className="px-2.5 py-1 rounded-full bg-soft text-ink-muted font-semibold border border-line">
                 {summary.operations.cancelledPoCount} Dibatalkan
@@ -785,11 +786,11 @@ export default function DashboardView({
             </div>
           </div>
         )}
-      </div>
+      </Card>
 
       {/* Cash Breakdown (Finance only) */}
       {canViewFinance && summary.financial.cashBreakdown.length > 0 && (
-        <div className="bg-surface border border-line rounded-2xl p-4 sm:p-5 shadow-xs">
+        <Card>
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-xs font-extrabold uppercase tracking-wider text-ink-muted">
               Rincian Saldo Kas &amp; Bank (COA 1111 - 1113)
@@ -824,13 +825,13 @@ export default function DashboardView({
               </div>
             ))}
           </div>
-        </div>
+        </Card>
       )}
 
       {/* Compact Top-5 Operational & Financial Queues */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Panel 1: Due Soon POs */}
-        <div className="bg-surface border border-line rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col">
+        <Card className="flex flex-col">
           <div className="flex items-center justify-between mb-3">
             <h3 className="text-sm font-bold text-ink">
               PO Mendekati Jatuh Tempo
@@ -900,10 +901,10 @@ export default function DashboardView({
               ))}
             </div>
           )}
-        </div>
+        </Card>
 
         {/* Panel 2: Recent Pending Approvals */}
-        <div className="bg-surface border border-line rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col">
+        <Card className="flex flex-col">
           <div className="flex items-center justify-between mb-3">
             <div>
               <h3 className="text-sm font-bold text-ink">
@@ -970,10 +971,10 @@ export default function DashboardView({
               ))}
             </div>
           )}
-        </div>
+        </Card>
 
         {/* Panel 3: Recent Disbursements */}
-        <div className="bg-surface border border-line rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col">
+        <Card className="flex flex-col">
           <div className="flex items-center justify-between mb-3">
             <h3 className="text-sm font-bold text-ink">
               Pencairan Terbaru
@@ -1032,7 +1033,7 @@ export default function DashboardView({
               ))}
             </div>
           )}
-        </div>
+        </Card>
       </div>
     </div>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import { Badge, Card } from "@/ui/niniworks";
 import { Select, Textarea } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
@@ -412,7 +413,7 @@ export default function RolesMatrixView({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Left Role Selector */}
         <div className="lg:col-span-4 space-y-2.5">
-          <div className="bg-surface border border-line rounded-2xl p-3 shadow-xs space-y-1.5">
+          <Card className="space-y-1.5">
             <div className="px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-ink-subtle">
               Daftar Role ({roles.length})
             </div>
@@ -450,9 +451,9 @@ export default function RolesMatrixView({
                           Sistem
                         </span>
                       ) : (
-                        <span className="px-1.5 py-0.5 rounded bg-info-soft text-accent-strong text-[10px] font-semibold">
+                        <Badge tone="info" dot={false}>
                           Kustom
-                        </span>
+                        </Badge>
                       )}
                     </div>
                     <span className="text-[11px] font-mono font-bold text-ink-muted shrink-0">
@@ -475,7 +476,7 @@ export default function RolesMatrixView({
                 </Button>
               );
             })}
-          </div>
+          </Card>
         </div>
 
         {/* Right Permission Matrix */}
@@ -719,10 +720,10 @@ export default function RolesMatrixView({
               </div>
             </div>
           ) : (
-            <div className="bg-surface border border-line rounded-2xl p-8 text-center text-xs text-ink-muted">
+            <Card className="text-center text-xs text-ink-muted">
               Pilih salah satu role di sebelah kiri untuk melihat atau mengatur
               matriks izin.
-            </div>
+            </Card>
           )}
         </div>
       </div>

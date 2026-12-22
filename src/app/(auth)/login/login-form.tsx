@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionButton } from "@/ui/niniworks";
+import { ActionButton, Card } from "@/ui/niniworks";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useState } from "react";
@@ -427,7 +427,7 @@ export default function LoginForm({ company }: LoginFormProps) {
       {/* Modal Lupa / Reset Password dengan Email OTP */}
       {showForgotModal && (
         <div className="fixed inset-0 z-50 bg-ink/45 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-surface rounded-2xl shadow-2xl w-full max-w-md p-6 space-y-4 border border-line">
+          <Card className="shadow-2xl w-full max-w-md space-y-4">
             <div className="flex items-center justify-between border-b border-line pb-3">
               <div className="flex items-center gap-2.5">
                 <div className="p-2 bg-info-soft text-info rounded-xl">
@@ -588,7 +588,7 @@ export default function LoginForm({ company }: LoginFormProps) {
                 </Button>
               </div>
             </form>
-          </div>
+          </Card>
         </div>
       )}
       <BrandFooter />

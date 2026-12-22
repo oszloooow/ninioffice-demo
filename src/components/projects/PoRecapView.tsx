@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionButton } from "@/ui/niniworks";
+import { ActionButton, Badge } from "@/ui/niniworks";
 import { Select } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useEffect, useMemo, useState } from "react";
@@ -476,9 +476,9 @@ export default function PoRecapView({
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-1.5">
-                      <span className="font-mono font-bold text-xs text-accent-strong bg-accent-soft px-1.5 py-0.5 rounded border border-accent/30">
+                      <Badge tone="accent" dot={false} className="font-mono">
                         {po.id}
-                      </span>
+                      </Badge>
                       <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-soft text-ink-muted">
                         {po.orderCategory}
                       </span>
@@ -665,9 +665,9 @@ export default function PoRecapView({
                       </td>
                       <td className="py-3 px-3">
                         <div className="flex items-center gap-1.5">
-                          <span className="font-mono font-bold text-accent-strong bg-accent-soft px-1.5 py-0.5 rounded border border-accent/30 text-[11px]">
+                          <Badge tone="accent" dot={false} className="font-mono">
                             {po.id}
-                          </span>
+                          </Badge>
                           <span
                             className={`text-[9px] px-1.5 py-0.5 rounded font-bold uppercase ${
                               po.orderCategory === "JASA"

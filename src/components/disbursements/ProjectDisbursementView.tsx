@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionButton } from "@/ui/niniworks";
+import { ActionButton, Badge, Card } from "@/ui/niniworks";
 import { Select, Textarea } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
@@ -424,7 +424,7 @@ export default function ProjectDisbursementView({
     <div className="space-y-5 pb-20">
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-surface border border-line rounded-2xl p-4 shadow-xs">
+        <Card>
           <div className="text-[11px] font-bold text-ink-muted uppercase tracking-wider mb-1 flex items-center justify-between">
             <span>PO Menunggu Pencairan</span>
             <span className="w-2 h-2 rounded-full bg-warning" />
@@ -435,9 +435,9 @@ export default function ProjectDisbursementView({
           <div className="text-xs text-ink-muted mt-1">
             {data.totals.unpaidPoCount} PO siap dicairkan
           </div>
-        </div>
+        </Card>
 
-        <div className="bg-surface border border-line rounded-2xl p-4 shadow-xs">
+        <Card>
           <div className="text-[11px] font-bold text-ink-muted uppercase tracking-wider mb-1 flex items-center justify-between">
             <span>Total Dana Project Dicairkan</span>
             <span className="w-2 h-2 rounded-full bg-success" />
@@ -448,9 +448,9 @@ export default function ProjectDisbursementView({
           <div className="text-xs text-ink-muted mt-1">
             {data.totals.disbursementCount} batch pencairan bank tercatat
           </div>
-        </div>
+        </Card>
 
-        <div className="bg-surface border border-line rounded-2xl p-4 shadow-xs">
+        <Card>
           <div className="text-[11px] font-bold text-ink-muted uppercase tracking-wider mb-1 flex items-center justify-between">
             <span>Net Masuk Bank Dipilih</span>
             <span className="w-2 h-2 rounded-full bg-info" />
@@ -462,11 +462,11 @@ export default function ProjectDisbursementView({
             {selectedQueueRows.length} PO dipilih (Bruto:{" "}
             {formatIDR(totalSelectedGrossContract)})
           </div>
-        </div>
+        </Card>
       </div>
 
       {/* Main Panel */}
-      <div className="bg-surface border border-line rounded-2xl p-5 sm:p-6 shadow-xs space-y-5">
+      <Card className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
           <div className="flex flex-wrap gap-1 sm:gap-2">
             <Button variant="unstyled"
@@ -898,9 +898,9 @@ export default function ProjectDisbursementView({
                           />
                           <div className="flex-1 min-w-0">
                             <div className="flex flex-wrap items-center gap-1.5 mb-1">
-                              <span className="text-[10px] px-1.5 py-0.5 rounded-md font-bold bg-info-soft text-info">
+                              <Badge tone="info" dot={false}>
                                 {group.po.id}
-                              </span>
+                              </Badge>
                               <span className="font-bold text-xs text-ink font-mono">
                                 PO: {group.po.poNumber}
                               </span>
@@ -1106,7 +1106,7 @@ export default function ProjectDisbursementView({
             )}
           </div>
         )}
-      </div>
+      </Card>
 
       {/* Collapsible Floating Selection Bar */}
       {activeTab === "NEW" && selectedQueueRows.length > 0 && (

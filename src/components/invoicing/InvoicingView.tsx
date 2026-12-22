@@ -1,5 +1,6 @@
 "use client";
 
+import { Badge, Card } from "@/ui/niniworks";
 import { Select } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
@@ -537,11 +538,11 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
   return (
     <div className="space-y-5">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-surface p-5 rounded-2xl border border-line shadow-xs">
+      <Card className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-start gap-3">
-          <span className="p-2.5 rounded-xl bg-accent-soft text-accent-strong shrink-0">
+          <Badge tone="accent" dot={false} className="shrink-0">
             <ReceiptText className="w-5 h-5" />
-          </span>
+          </Badge>
           <div>
             <h1 className="text-lg font-extrabold tracking-tight text-ink">
               Invoicing PO &amp; Faktur Pajak Coretax
@@ -573,7 +574,7 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
             <span>Export Excel</span>
           </Button>
         </div>
-      </div>
+      </Card>
 
       {pageError && (
         <div className="p-3.5 rounded-xl bg-danger-soft border border-danger/30 text-danger text-xs font-semibold flex items-center gap-2">
@@ -597,9 +598,9 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
             <span className="text-xs font-bold text-ink-muted uppercase tracking-wider">
               Siap Tagih (Belum Invoice)
             </span>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-warning-soft text-warning">
+            <Badge tone="warning" dot={false}>
               {readyList.length} PO
-            </span>
+            </Badge>
           </div>
           <div className="mt-2 text-lg font-black text-ink font-mono">
             {formatIDR(
@@ -625,9 +626,9 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
             <span className="text-xs font-bold text-ink-muted uppercase tracking-wider">
               Sudah Terbit Invoice (Menunggu Cair)
             </span>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-info-soft text-info">
+            <Badge tone="info" dot={false}>
               {data.alreadyInvoiced.length} PO
-            </span>
+            </Badge>
           </div>
           <div className="mt-2 text-lg font-black text-ink font-mono">
             {formatIDR(data.totals.invoicedContractTotal)}
@@ -640,7 +641,7 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
       </div>
 
       {/* Filter Bar */}
-      <div className="bg-surface p-3.5 rounded-2xl border border-line shadow-xs flex flex-wrap items-center gap-3">
+      <Card className="flex flex-wrap items-center gap-3">
         <div className="flex-1 min-w-[220px] relative">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-ink-subtle" />
           <Input unstyled
@@ -724,7 +725,7 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
             </Button>
           </div>
         )}
-      </div>
+      </Card>
 
       {/* PO Queue Table */}
       <div className="bg-surface border border-line rounded-2xl overflow-hidden shadow-xs">
@@ -757,9 +758,9 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
                           {g.po.poNumber}
                         </span>
                         {g.isLegacyInvoice && (
-                          <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-warning-soft text-warning">
+                          <Badge tone="warning" dot={false}>
                             Legacy Cut-Off
-                          </span>
+                          </Badge>
                         )}
                       </div>
                       <div className="text-xs text-ink-muted font-semibold mt-0.5">
@@ -769,9 +770,9 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
                         <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-soft text-ink-muted">
                           {g.po.plant || "-"}
                         </span>
-                        <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-accent-soft text-accent-strong">
+                        <Badge tone="accent" dot={false}>
                           {g.po.orderCategory}
-                        </span>
+                        </Badge>
                       </div>
                     </td>
 
@@ -839,9 +840,9 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
                         </div>
                       ) : (
                         <div className="space-y-0.5">
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-warning-soft text-warning">
+                          <Badge tone="warning" dot={false}>
                             {g.aggregate.statusLabel}
-                          </span>
+                          </Badge>
                           <div className="text-[10px] text-ink-muted font-medium">
                             {g.aggregate.statusSubLabel}
                           </div>

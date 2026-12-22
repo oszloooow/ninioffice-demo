@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionButton } from "@/ui/niniworks";
+import { ActionButton, Badge, Card } from "@/ui/niniworks";
 import { Select, Textarea } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
@@ -430,7 +430,7 @@ export default function ShippingLabelGeneratorPanel({
           )}
 
           {/* Action Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-2 bg-surface p-3.5 rounded-2xl border border-line">
+          <Card className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
               <Package className="w-4 h-4 text-info shrink-0" />
               <div className="min-w-0">
@@ -461,10 +461,10 @@ export default function ShippingLabelGeneratorPanel({
                 <span>{isDownloading ? "Membuat PDF..." : "Download PDF"}</span>
               </Button>
             </div>
-          </div>
+          </Card>
 
           {/* Card 1: Pengaturan Kertas & Ukuran Label */}
-          <div className="bg-surface p-4 rounded-2xl border border-line space-y-3">
+          <Card className="space-y-3">
             <div className="flex items-center gap-2 text-xs font-bold text-ink uppercase tracking-wide">
               <Settings2 className="w-4 h-4 text-info" />
               <span>Ukuran Kertas &amp; Tata Letak Cetak</span>
@@ -735,10 +735,10 @@ export default function ShippingLabelGeneratorPanel({
                 <span>No. HP Pengirim</span>
               </label>
             </div>
-          </div>
+          </Card>
 
           {/* Card 2: Pengirim Default & Judul Sesi */}
-          <div className="bg-surface p-4 rounded-2xl border border-line space-y-2.5">
+          <Card className="space-y-2.5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
                 <label className="block text-[11px] font-semibold text-ink-muted mb-1">
@@ -781,7 +781,7 @@ export default function ShippingLabelGeneratorPanel({
                 className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-line-strong bg-surface text-ink"
               />
             </div>
-          </div>
+          </Card>
 
           {/* Daftar Kartu Label */}
           <div className="space-y-3">
@@ -811,9 +811,9 @@ export default function ShippingLabelGeneratorPanel({
                   {/* Header Kartu */}
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-line">
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded-md bg-info-soft text-info text-[11px] font-bold">
+                      <Badge tone="info" dot={false}>
                         Label #{cardIdx + 1}
-                      </span>
+                      </Badge>
                       <div className="flex items-center gap-1 text-[11px] text-ink-muted">
                         <span>Rangkap:</span>
                         <Input unstyled

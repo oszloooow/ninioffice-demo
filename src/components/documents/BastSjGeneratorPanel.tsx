@@ -1,5 +1,6 @@
 "use client";
 
+import { Card } from "@/ui/niniworks";
 import { Select } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
@@ -825,7 +826,7 @@ export default function BastSjGeneratorPanel({
             </div>
           )}
 
-          <div className="bg-surface p-4 sm:p-5 rounded-2xl border border-line space-y-4">
+          <Card className="space-y-4">
             <div className="flex items-center justify-between pb-2.5 border-b border-line">
               <div className="font-bold text-sm text-ink flex items-center gap-2">
                 <FileCheck2 className="w-4 h-4 text-accent-strong" />
@@ -1094,9 +1095,9 @@ export default function BastSjGeneratorPanel({
                 },
               ]}
             />
-          </div>
+          </Card>
 
-          <div className="bg-surface p-4 sm:p-5 rounded-2xl border border-line space-y-3">
+          <Card className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="text-xs font-bold text-ink">
                 Daftar Item Barang ({selectedItems.length}/{items.length}{" "}
@@ -1213,7 +1214,7 @@ export default function BastSjGeneratorPanel({
                 {formatIDR(partialTotal)}
               </span>
             </div>
-          </div>
+          </Card>
 
           <div className="flex flex-wrap items-center gap-2">
             {canCreate && (

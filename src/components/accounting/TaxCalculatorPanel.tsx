@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionButton } from "@/ui/niniworks";
+import { ActionButton, Card } from "@/ui/niniworks";
 import { Select } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
@@ -234,7 +234,7 @@ export default function TaxCalculatorPanel({
     : 0;
 
   return (
-    <div className="bg-surface border border-line rounded-2xl p-5 sm:p-6 shadow-xs space-y-5">
+    <Card className="space-y-5">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line pb-4">
         <div className="flex items-start gap-3">
@@ -662,6 +662,6 @@ export default function TaxCalculatorPanel({
           </form>
         </ModalShell>
       )}
-    </div>
+    </Card>
   );
 }

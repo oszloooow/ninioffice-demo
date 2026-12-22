@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionButton } from "@/ui/niniworks";
+import { ActionButton, Badge, Card } from "@/ui/niniworks";
 import { Select } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
@@ -439,7 +439,7 @@ export default function UsersView({
       )}
 
       {/* Role Legend + Search */}
-      <div className="bg-surface border border-line rounded-2xl p-4 shadow-xs space-y-3">
+      <Card className="space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="text-[11px] font-bold text-ink-subtle uppercase flex items-center gap-1.5">
             <Shield className="w-3.5 h-3.5 text-accent-strong" />
@@ -471,7 +471,7 @@ export default function UsersView({
             </div>
           ))}
         </div>
-      </div>
+      </Card>
 
       {/* Create / Edit User Form */}
       {showForm && canManage && (
@@ -746,9 +746,9 @@ export default function UsersView({
                       @{u.username}
                     </span>
                     {!u.active && (
-                      <span className="px-2 py-0.5 rounded bg-danger-soft text-danger text-[10px] font-bold">
+                      <Badge tone="danger" dot={false}>
                         NONAKTIF
-                      </span>
+                      </Badge>
                     )}
                     {isProtected && (
                       <span className="px-2 py-0.5 rounded bg-ink text-white text-[10px] font-bold">
@@ -771,14 +771,14 @@ export default function UsersView({
                           {u.email}
                         </span>
                         {u.emailVerified ? (
-                          <span className="px-1.5 py-0.5 rounded text-[9px] font-black bg-success-soft text-success border border-success/30 inline-flex items-center gap-0.5">
+                          <Badge tone="success" dot={false}>
                             <ShieldCheck className="w-2.5 h-2.5" />
                             Verified
-                          </span>
+                          </Badge>
                         ) : (
-                          <span className="px-1.5 py-0.5 rounded text-[9px] font-black bg-warning-soft text-warning border border-warning/30">
+                          <Badge tone="warning" dot={false}>
                             Not Verified
-                          </span>
+                          </Badge>
                         )}
                       </div>
                     ) : (

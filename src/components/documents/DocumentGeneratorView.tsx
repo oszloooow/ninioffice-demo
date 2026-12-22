@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionButton } from "@/ui/niniworks";
+import { ActionButton, Card } from "@/ui/niniworks";
 import { Select, Textarea } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
@@ -993,7 +993,7 @@ export default function DocumentGeneratorView({
   return (
     <div className="space-y-5">
       {/* Header & Tabs */}
-      <div className="bg-surface rounded-2xl border border-line p-4 sm:p-5 space-y-4">
+      <Card className="space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <h1 className="text-lg font-extrabold text-ink tracking-tight">
@@ -1105,7 +1105,7 @@ export default function DocumentGeneratorView({
             <span>Riwayat Dokumen ({savedDocuments.length})</span>
           </Button>
         </div>
-      </div>
+      </Card>
 
       {pageError && (
         <div className="p-3 rounded-xl bg-danger-soft border border-danger/30 text-danger text-xs font-semibold flex items-center gap-2">
@@ -1130,7 +1130,7 @@ export default function DocumentGeneratorView({
             <div
               className={`${viewMode === "SPLIT" ? "lg:col-span-6 min-w-0" : "w-full min-w-0"} space-y-4`}
             >
-              <div className="bg-surface p-4 sm:p-5 rounded-2xl border border-line space-y-4">
+              <Card className="space-y-4">
                 <div className="flex items-center justify-between pb-2 border-b border-line">
                   <span className="text-sm font-bold text-ink">
                     Detail Surat Penawaran (Quotation)
@@ -1261,9 +1261,9 @@ export default function DocumentGeneratorView({
                     },
                   ]}
                 />
-              </div>
+              </Card>
 
-              <div className="bg-surface p-4 sm:p-5 rounded-2xl border border-line space-y-3">
+              <Card className="space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-ink">
                     Daftar Item Penawaran ({qItems.length} baris)
@@ -1389,7 +1389,7 @@ export default function DocumentGeneratorView({
                     </span>
                   </div>
                 </div>
-              </div>
+              </Card>
 
               <div className="flex flex-wrap gap-2">
                 {canCreate && (
@@ -1441,7 +1441,7 @@ export default function DocumentGeneratorView({
             <div
               className={`${viewMode === "SPLIT" ? "lg:col-span-6 min-w-0" : "w-full min-w-0"} space-y-4`}
             >
-              <div className="bg-surface p-4 sm:p-5 rounded-2xl border border-line space-y-4">
+              <Card className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-line">
                   <span className="text-sm font-bold text-ink">
                     Detail Faktur &amp; Kwitansi
@@ -1599,9 +1599,9 @@ export default function DocumentGeneratorView({
                     },
                   ]}
                 />
-              </div>
+              </Card>
 
-              <div className="bg-surface p-4 sm:p-5 rounded-2xl border border-line space-y-3">
+              <Card className="space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-ink">
                     Rincian Barang / Jasa ({fItems.length} baris)
@@ -1705,7 +1705,7 @@ export default function DocumentGeneratorView({
                     </span>
                   </div>
                 </div>
-              </div>
+              </Card>
 
               <div className="flex flex-wrap gap-2">
                 {canCreate && (
@@ -1783,7 +1783,7 @@ export default function DocumentGeneratorView({
 
       {/* TAB 4: HISTORY & EXCEL EXPORT */}
       {activeTab === "HISTORY" && (
-        <div className="bg-surface rounded-2xl border border-line p-4 sm:p-5 space-y-4">
+        <Card className="space-y-4">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2 flex-1">
               <div className="relative flex-1 min-w-[200px]">
@@ -1904,7 +1904,7 @@ export default function DocumentGeneratorView({
               </tbody>
             </table>
           </div>
-        </div>
+        </Card>
       )}
 
       <ConfirmModal

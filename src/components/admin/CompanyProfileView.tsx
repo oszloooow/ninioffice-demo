@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionButton } from "@/ui/niniworks";
+import { ActionButton, Badge, Card } from "@/ui/niniworks";
 import { Select } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
@@ -1692,7 +1692,7 @@ export default function CompanyProfileView({
       </form>
 
       {/* Arsip Dokumen Legalitas & Lampiran File */}
-      <div className="bg-surface border border-line rounded-2xl p-4 sm:p-6 shadow-xs space-y-4">
+      <Card className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <FileBadge2 className="w-4 h-4 text-accent-strong" />
@@ -1853,9 +1853,9 @@ export default function CompanyProfileView({
               >
                 <div className="space-y-0.5 text-xs min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="px-2 py-0.5 rounded bg-accent-soft text-accent-strong font-extrabold text-[10px]">
+                    <Badge tone="accent" dot={false}>
                       {d.docType}
-                    </span>
+                    </Badge>
                     <span className="font-mono font-bold text-ink break-all">
                       {d.docNumber}
                     </span>
@@ -1901,7 +1901,7 @@ export default function CompanyProfileView({
             ))}
           </div>
         )}
-      </div>
+      </Card>
 
       <ConfirmModal
         isOpen={Boolean(deleteTarget)}

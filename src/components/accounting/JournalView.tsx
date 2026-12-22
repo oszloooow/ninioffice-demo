@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionButton, StatCard } from "@/ui/niniworks";
+import { ActionButton, Badge, Card, StatCard } from "@/ui/niniworks";
 import { Select, Textarea } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
@@ -688,7 +688,7 @@ export default function JournalView({
       </div>
 
       {/* Server Filter Controls */}
-      <div className="bg-surface border border-line rounded-2xl p-4 shadow-2xs space-y-3">
+      <Card className="space-y-3">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
           <div className="relative lg:col-span-2">
             <Search className="w-3.5 h-3.5 text-ink-subtle absolute left-3 top-2.5" />
@@ -805,7 +805,7 @@ export default function JournalView({
             )}
           </div>
         </div>
-      </div>
+      </Card>
 
       {/* Ledger Data Table + Mobile Cards */}
       <div className="bg-surface border border-line rounded-2xl shadow-2xs overflow-hidden">
@@ -883,14 +883,14 @@ export default function JournalView({
                   <div className="flex items-center justify-between gap-2 pt-1">
                     <div className="flex flex-wrap items-center gap-1.5">
                       {tx.projectCode && (
-                        <span className="px-2 py-0.5 rounded bg-accent-soft text-accent-strong font-mono font-bold text-[10px]">
+                        <Badge tone="accent" dot={false} className="font-mono">
                           {tx.projectCode}
-                        </span>
+                        </Badge>
                       )}
                       {tx.debtCode && (
-                        <span className="px-2 py-0.5 rounded bg-info-soft text-info font-mono font-bold text-[10px]">
+                        <Badge tone="info" dot={false} className="font-mono">
                           {tx.debtCode}
-                        </span>
+                        </Badge>
                       )}
                       {safeReceipt && (
                         <Button variant="ghost" size="sm"
@@ -1019,14 +1019,14 @@ export default function JournalView({
                       <td className="py-2.5 px-3 text-center whitespace-nowrap">
                         <div className="inline-flex flex-col items-center gap-1">
                           {tx.projectCode && (
-                            <span className="px-2 py-0.5 rounded bg-accent-soft text-accent-strong font-mono font-bold text-[10px]">
+                            <Badge tone="accent" dot={false} className="font-mono">
                               {tx.projectCode}
-                            </span>
+                            </Badge>
                           )}
                           {tx.debtCode && (
-                            <span className="px-2 py-0.5 rounded bg-info-soft text-info font-mono font-bold text-[10px]">
+                            <Badge tone="info" dot={false} className="font-mono">
                               {tx.debtCode}
-                            </span>
+                            </Badge>
                           )}
                           {!tx.projectCode && !tx.debtCode && (
                             <span className="text-ink-subtle">-</span>

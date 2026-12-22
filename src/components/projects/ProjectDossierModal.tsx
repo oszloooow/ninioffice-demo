@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionButton } from "@/ui/niniworks";
+import { ActionButton, Badge } from "@/ui/niniworks";
 import { Select } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
@@ -936,9 +936,9 @@ export default function ProjectDossierModal({
                         </Button>
                       </div>
                       {purchaseOrigin === "IMPOR" && (
-                        <span className="text-[10px] font-semibold text-accent-strong bg-accent-soft border border-accent/30 px-2 py-0.5 rounded-full">
+                        <Badge tone="accent" dot={false}>
                           Wajib Origin Tracking &amp; Marking Code sebelum Kirim
-                        </span>
+                        </Badge>
                       )}
                     </div>
 

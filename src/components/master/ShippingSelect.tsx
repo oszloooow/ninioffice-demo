@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionButton } from "@/ui/niniworks";
+import { ActionButton, Badge } from "@/ui/niniworks";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -321,9 +321,9 @@ export default function ShippingSelect({
                       />
                       <span className="truncate">{item.name}</span>
                       {safeUrl && (
-                        <span className="text-[10px] text-info bg-info-soft border border-info/30 px-1.5 py-0.5 rounded font-medium shrink-0">
+                        <Badge tone="info" dot={false} className="shrink-0">
                           Tracking Web
-                        </span>
+                        </Badge>
                       )}
                     </div>
                     {isSelected && (

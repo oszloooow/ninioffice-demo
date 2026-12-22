@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionButton } from "@/ui/niniworks";
+import { ActionButton, Badge, Card } from "@/ui/niniworks";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useMemo, useState } from "react";
@@ -274,9 +274,9 @@ export default function DocumentsView({
       label: "Kategori",
       sortable: true,
       render: (doc) => (
-        <span className="inline-flex px-2.5 py-0.5 rounded-full bg-accent-soft text-accent-strong text-[11px] font-bold whitespace-nowrap">
+        <Badge tone="accent" dot={false}>
           {doc.category}
-        </span>
+        </Badge>
       ),
     },
     {
@@ -374,7 +374,7 @@ export default function DocumentsView({
       )}
 
       {/* Filter Bar */}
-      <div className="bg-surface border border-line rounded-2xl p-3.5 space-y-3 shadow-2xs">
+      <Card className="space-y-3">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-2.5">
           <div className="relative md:col-span-2">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-ink-subtle" />
@@ -432,7 +432,7 @@ export default function DocumentsView({
             </Button>
           ))}
         </div>
-      </div>
+      </Card>
 
       {/* Document Table */}
       <DataTable

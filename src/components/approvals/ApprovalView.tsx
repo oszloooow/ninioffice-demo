@@ -1,8 +1,8 @@
 "use client";
 
-import { ActionButton, StatCard } from "@/ui/niniworks";
+import { ActionButton, Badge, Card, FilterChips, StatCard } from "@/ui/niniworks";
 import { Select } from "@/ui/niniworks/form";
-import { Input } from "@/ui/niniworks/form";
+import { Input, SearchInput } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -1517,24 +1517,24 @@ export default function ApprovalView({
                                 </div>
                                 <div className="flex items-center gap-1.5 mt-0.5 flex-wrap">
                                   {b.poNumber && (
-                                    <span className="px-1.5 py-0.5 rounded bg-accent-soft text-info text-[10px] font-mono font-bold border border-accent/30">
+                                    <Badge tone="accent" dot={false} className="font-mono">
                                       PO {b.poNumber}
-                                    </span>
+                                    </Badge>
                                   )}
                                   {locked && (
-                                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-warning bg-warning-soft border border-warning/30 px-2 py-0.5 rounded-md">
+                                    <Badge tone="warning" dot={false}>
                                       <Lock className="w-2.5 h-2.5 text-warning" />
                                       Terkunci ({b.lockReason || "Diproses"})
-                                    </span>
+                                    </Badge>
                                   )}
                                   {!locked && b.canSettleDpBalance && (
-                                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-info bg-info-soft border border-info/30 px-2 py-0.5 rounded-md">
+                                    <Badge tone="info" dot={false}>
                                       Pelunasan DP (Terbayar{" "}
                                       {formatIDR(
                                         b.remainingDpInfo?.dpPaidAmount ?? 0
                                       )}
                                       )
-                                    </span>
+                                    </Badge>
                                   )}
                                 </div>
                               </td>
@@ -1925,42 +1925,26 @@ export default function ApprovalView({
       )}
 
       {/* Tabs & Search */}
-      <div className="bg-surface border border-line rounded-2xl p-4 shadow-xs space-y-4">
+      <Card className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line pb-3">
-          <div className="inline-flex flex-wrap gap-1.5 bg-soft p-1 rounded-xl">
-            {(
-              [
-                { key: "pending", label: `Menunggu (${counts.pending})` },
-                { key: "approved", label: `Disetujui (${counts.approved})` },
-                { key: "rejected", label: `Ditolak (${counts.rejected})` },
-                { key: "ALL", label: `Semua (${counts.all})` },
-              ] as const
-            ).map((t) => (
-              <Button variant="unstyled"
-                key={t.key}
-                type="button"
-                onClick={() => setActiveTab(t.key)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                  activeTab === t.key
-                    ? "bg-surface text-ink shadow-xs"
-                    : "text-ink-muted hover:text-ink"
-                }`}
-              >
-                {t.label}
-              </Button>
-            ))}
-          </div>
+          <FilterChips
+            label="Status pengajuan"
+            value={activeTab}
+            onChange={setActiveTab}
+            options={[
+              { value: "pending", label: `Menunggu (${counts.pending})` },
+              { value: "approved", label: `Disetujui (${counts.approved})` },
+              { value: "rejected", label: `Ditolak (${counts.rejected})` },
+              { value: "ALL", label: `Semua (${counts.all})` },
+            ]}
+          />
 
-          <div className="relative">
-            <Search className="w-3.5 h-3.5 text-ink-subtle absolute left-3 top-2.5" />
-            <Input unstyled
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Cari ID, judul, PO, kode proyek..."
-              className="h-9 pl-8 pr-3 text-xs border border-line-strong rounded-xl bg-surface w-full sm:w-64"
-            />
-          </div>
+          <SearchInput
+            value={searchQuery}
+            onChange={setSearchQuery}
+            placeholder="Cari ID, judul, PO, kode proyek..."
+            className="w-full sm:w-72"
+          />
         </div>
 
         {filteredApprovals.length === 0 ? (
@@ -1996,9 +1980,9 @@ export default function ApprovalView({
                           : "MENUNGGU"}
                     </span>
                     {req.isDp && (
-                      <span className="px-1.5 py-0.5 rounded bg-info-soft text-info font-mono font-bold text-[10px]">
+                      <Badge tone="info" dot={false} className="font-mono">
                         DP
-                      </span>
+                      </Badge>
                     )}
                     {req.projectCode && (
                       <span className="px-2 py-0.5 rounded bg-accent-strong text-white font-mono font-bold text-[10px]">
@@ -2122,7 +2106,7 @@ export default function ApprovalView({
             ))}
           </div>
         )}
-      </div>
+      </Card>
 
       {/* Unified Detail & Review Modal */}
       {selectedDetailItem && (
@@ -2204,9 +2188,9 @@ export default function ApprovalView({
                     {selectedDetailItem.id}
                   </span>
                   {selectedDetailItem.isDp && (
-                    <span className="px-2 py-0.5 rounded bg-info-soft text-info font-bold text-[10px]">
+                    <Badge tone="info" dot={false}>
                       DP / UANG MUKA
-                    </span>
+                    </Badge>
                   )}
                 </div>
                 <div className="text-[11px] text-ink-muted mt-1">
@@ -2234,9 +2218,9 @@ export default function ApprovalView({
                   Proyek Terkait: [{selectedDetailItem.projectCode}]
                 </span>
                 {selectedDetailItem.poNumber && (
-                  <span className="px-2 py-0.5 rounded bg-info-soft text-info font-mono font-bold text-[10px]">
+                  <Badge tone="info" dot={false} className="font-mono">
                     PO {selectedDetailItem.poNumber}
-                  </span>
+                  </Badge>
                 )}
               </div>
             )}

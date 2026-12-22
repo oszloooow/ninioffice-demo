@@ -1,5 +1,6 @@
 "use client";
 
+import { Badge } from "@/ui/niniworks";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -243,9 +244,9 @@ export default function ProjectCombobox({
         <div className="flex items-center gap-2 min-w-0 flex-1">
           {multiPo && selectedPoKeys.length > 0 ? (
             <div className="flex items-center gap-1.5 min-w-0 flex-1">
-              <span className="px-1.5 py-0.5 rounded font-mono font-bold text-[10px] bg-info-soft text-info border border-accent/30 shrink-0">
+              <Badge tone="info" dot={false} className="font-mono shrink-0">
                 {selectedPoKeys.length} PO Terpilih
-              </span>
+              </Badge>
               <span className="text-ink-muted truncate font-medium">
                 Klik untuk menambah atau mengubah PO
               </span>
@@ -264,9 +265,9 @@ export default function ProjectCombobox({
                 {selectedDisplay.code}
               </span>
               {"hasDp" in selectedDisplay && selectedDisplay.hasDp && (
-                <span className="px-1.5 py-0.5 rounded font-mono font-bold text-[9px] bg-warning-soft text-warning border border-warning/30 shrink-0">
+                <Badge tone="warning" dot={false} className="font-mono shrink-0">
                   [DP]
-                </span>
+                </Badge>
               )}
               <span className="truncate text-ink font-medium">
                 {selectedDisplay.type === "project" && selectedDisplay.po && (

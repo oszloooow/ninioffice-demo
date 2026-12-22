@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionButton } from "@/ui/niniworks";
+import { ActionButton, Card } from "@/ui/niniworks";
 import { Select, Textarea } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
@@ -382,7 +382,7 @@ export default function PettyCashView({
   return (
     <div className="space-y-5 pb-12">
       {/* Header Bar */}
-      <div className="bg-surface border border-line rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <Card className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex items-start gap-3">
           <div className="w-10 h-10 rounded-xl bg-accent-soft text-accent-strong flex items-center justify-center shrink-0">
             <Wallet className="w-5 h-5" />
@@ -457,7 +457,7 @@ export default function PettyCashView({
             </Button>
           )}
         </div>
-      </div>
+      </Card>
 
       {banner && (
         <div
@@ -479,7 +479,7 @@ export default function PettyCashView({
 
       {/* 4 Carry-Over KPI Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div className="p-4 rounded-2xl bg-surface border border-line shadow-xs">
+        <Card>
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-extrabold uppercase tracking-wider text-ink-muted">
               Saldo Awal (Carry-Over)
@@ -492,9 +492,9 @@ export default function PettyCashView({
           <div className="mt-1 text-[11px] text-ink-muted">
             Sisa bulan sebelumnya ({formatMonthLabel(selectedMonth)})
           </div>
-        </div>
+        </Card>
 
-        <div className="p-4 rounded-2xl bg-surface border border-line shadow-xs">
+        <Card>
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-extrabold uppercase tracking-wider text-ink-muted">
               Top-Up Uang Muka Disetujui
@@ -507,9 +507,9 @@ export default function PettyCashView({
           <div className="mt-1 text-[11px] text-ink-muted">
             {filteredTopups.length} pencairan kas kecil
           </div>
-        </div>
+        </Card>
 
-        <div className="p-4 rounded-2xl bg-surface border border-line shadow-xs">
+        <Card>
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-extrabold uppercase tracking-wider text-ink-muted">
               Realisasi Pengeluaran Nota
@@ -522,7 +522,7 @@ export default function PettyCashView({
           <div className="mt-1 text-[11px] text-ink-muted">
             {summary.expenseCount} nota pada {formatMonthLabel(selectedMonth)}
           </div>
-        </div>
+        </Card>
 
         <div
           className={`p-4 rounded-2xl border shadow-xs ${

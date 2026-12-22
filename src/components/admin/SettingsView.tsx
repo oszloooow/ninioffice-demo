@@ -1,5 +1,6 @@
 "use client";
 
+import { Card } from "@/ui/niniworks";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useCallback, useEffect, useState } from "react";
@@ -190,7 +191,7 @@ export default function SettingsView({
   return (
     <div className="space-y-6">
       {/* Top Tab Bar */}
-      <div className="bg-surface rounded-2xl border border-line p-2 shadow-xs flex flex-wrap items-center justify-between gap-2">
+      <Card className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5 p-1 bg-soft rounded-xl w-full sm:w-auto">
           {canReadBackup && (
             <Button variant="unstyled"
@@ -248,7 +249,7 @@ export default function SettingsView({
           <Settings className="w-4 h-4" />
           <span>Pengaturan Sistem &amp; Kepatuhan</span>
         </div>
-      </div>
+      </Card>
 
       {/* Tab 1: Google Drive Backup */}
       {activeTab === "backup" && canReadBackup && (

@@ -1,5 +1,6 @@
 "use client";
 
+import { Card } from "@/ui/niniworks";
 import { Select } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
@@ -786,7 +787,7 @@ export default function ReportsView({
       </div>
 
       {/* Period Filter Bar + Precision Toggle */}
-      <div className="bg-surface border border-line rounded-2xl p-4 shadow-2xs flex flex-col xl:flex-row xl:items-center justify-between gap-3 no-print">
+      <Card className="flex flex-col xl:flex-row xl:items-center justify-between gap-3 no-print">
         <div className="flex flex-wrap items-center gap-2.5">
           <div className="flex items-center gap-1.5 text-xs font-bold text-ink-muted">
             <Calendar className="w-4 h-4 text-accent-strong" />
@@ -907,7 +908,7 @@ export default function ReportsView({
             </Button>
           </div>
         </div>
-      </div>
+      </Card>
 
       {errorBanner && (
         <div className="bg-danger-soft border border-danger/30 text-danger rounded-2xl px-4 py-3 text-xs flex items-center gap-2 no-print">
@@ -920,7 +921,7 @@ export default function ReportsView({
       {activeTab === "neraca" && (
         <div className="space-y-5">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 no-print">
-            <div className="bg-surface border border-accent/30 rounded-2xl p-4 shadow-2xs">
+            <Card className="border-accent/30">
               <div className="text-[11px] font-bold uppercase text-accent-strong flex items-center">
                 <span>1. Modal Barang Tertahan (1114)</span>
                 <InfoTip text="Modal pengadaan barang proyek berjalan yang belum diterbitkan invoice atau dicairkan." />
@@ -931,9 +932,9 @@ export default function ReportsView({
               <div className="text-[11px] text-ink-muted mt-0.5">
                 Piutang dalam Barang pada Neraca
               </div>
-            </div>
+            </Card>
 
-            <div className="bg-surface border border-accent/30 rounded-2xl p-4 shadow-2xs">
+            <Card className="border-accent/30">
               <div className="text-[11px] font-bold uppercase text-accent-strong flex items-center">
                 <span>2. Modal Piutang Invoice (1115)</span>
                 <InfoTip text="Akumulasi modal HPP proyek yang sudah ditagihkan (Invoice Terbit) dan menunggu pencairan rekening." />
@@ -944,9 +945,9 @@ export default function ReportsView({
               <div className="text-[11px] text-ink-muted mt-0.5">
                 Estafet modal HPP siap realisasi saat cair
               </div>
-            </div>
+            </Card>
 
-            <div className="bg-surface border border-line rounded-2xl p-4 shadow-2xs">
+            <Card>
               <div className="text-[11px] font-bold uppercase text-ink-muted flex items-center">
                 <span>3. Nilai Buku Inventaris (1220 - 1230)</span>
                 <InfoTip text="Harga perolehan Inventory / Aset Tetap dikurangi Akumulasi Penyusutan." />
@@ -958,10 +959,10 @@ export default function ReportsView({
                 Perolehan: {formatMoney(inventarisBalance)} · Penyusutan:{" "}
                 {formatMoney(akumPenyusutanBalance)}
               </div>
-            </div>
+            </Card>
           </div>
 
-          <div className="bg-surface border border-line rounded-2xl p-5 sm:p-8 shadow-xs print-panel">
+          <Card className="print-panel">
             <ReportKop title="Laporan Neraca" />
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -1401,13 +1402,13 @@ export default function ReportsView({
                 </div>
               )}
             </div>
-          </div>
+          </Card>
         </div>
       )}
 
       {/* TAB 2: LABA RUGI (INCOME STATEMENT) */}
       {activeTab === "labarugi" && (
-        <div className="bg-surface border border-line rounded-2xl p-5 sm:p-8 shadow-xs max-w-4xl mx-auto print-panel">
+        <Card className="max-w-4xl mx-auto print-panel">
           <ReportKop title="Laporan Laba Rugi" />
 
           <div className="overflow-x-auto">
@@ -1573,13 +1574,13 @@ export default function ReportsView({
           <div className="mt-6 flex justify-end">
             <SignatureBlock />
           </div>
-        </div>
+        </Card>
       )}
 
       {/* TAB 3: BUKU BESAR (GENERAL LEDGER) */}
       {activeTab === "bukubesar" && (
         <div className="space-y-4">
-          <div className="bg-surface border border-line rounded-2xl p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+          <Card className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
             <div className="flex items-center gap-1.5">
               <h3 className="text-sm font-bold text-ink">
                 Filter Akun Buku Besar
@@ -1601,12 +1602,12 @@ export default function ReportsView({
                 </option>
               ))}
             </Select>
-          </div>
+          </Card>
 
           {ledgers.length === 0 ? (
-            <div className="bg-surface border border-line rounded-2xl p-10 text-center text-xs text-ink-muted">
+            <Card className="text-center text-xs text-ink-muted">
               Tidak ada mutasi akun pada filter periode yang dipilih.
-            </div>
+            </Card>
           ) : (
             ledgers.map((ledger) => (
               <div
@@ -1740,7 +1741,7 @@ export default function ReportsView({
       {activeTab === "hutang_piutang" && (
         <div className="space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 no-print">
-            <div className="p-4 rounded-2xl bg-surface border border-line shadow-xs">
+            <Card>
               <span className="text-[11px] font-bold text-ink-muted uppercase tracking-wider block mb-1">
                 Total Sisa Hutang
               </span>
@@ -1750,9 +1751,9 @@ export default function ReportsView({
               <p className="text-[10px] text-ink-subtle mt-1">
                 Kewajiban berjalan kepada pihak ketiga / rekanan
               </p>
-            </div>
+            </Card>
 
-            <div className="p-4 rounded-2xl bg-surface border border-line shadow-xs">
+            <Card>
               <span className="text-[11px] font-bold text-ink-muted uppercase tracking-wider block mb-1">
                 Total Sisa Piutang
               </span>
@@ -1762,9 +1763,9 @@ export default function ReportsView({
               <p className="text-[10px] text-ink-subtle mt-1">
                 Hak tagih berjalan kepada klien / pihak ketiga
               </p>
-            </div>
+            </Card>
 
-            <div className="p-4 rounded-2xl bg-surface border border-line shadow-xs">
+            <Card>
               <span className="text-[11px] font-bold text-ink-muted uppercase tracking-wider block mb-1">
                 Total Rekening Terdaftar
               </span>
@@ -1774,10 +1775,10 @@ export default function ReportsView({
               <p className="text-[10px] text-ink-subtle mt-1">
                 Kode buku bantu (U001, U002, P001, dll)
               </p>
-            </div>
+            </Card>
           </div>
 
-          <div className="bg-surface border border-line rounded-2xl p-5 sm:p-6 shadow-xs space-y-5 print-panel">
+          <Card className="space-y-5 print-panel">
             <ReportKop title="Rekapitulasi Hutang & Piutang" />
 
             {debtSummary.accountReconciliation.length > 0 && (
@@ -1965,7 +1966,7 @@ export default function ReportsView({
             <div className="mt-4 flex justify-end">
               <SignatureBlock />
             </div>
-          </div>
+          </Card>
         </div>
       )}
 
@@ -1973,7 +1974,7 @@ export default function ReportsView({
       {activeTab === "pajak" && (
         <div>
           {taxPanelSlot || (
-            <div className="bg-surface border border-line rounded-2xl p-8 text-center space-y-2 shadow-xs">
+            <Card className="text-center space-y-2">
               <div className="w-11 h-11 rounded-2xl bg-accent-soft text-accent-strong flex items-center justify-center mx-auto">
                 <ReceiptText className="w-5 h-5" />
               </div>
@@ -1985,7 +1986,7 @@ export default function ReportsView({
                 (Coretax 11/12 DPP &amp; 12% PPN), Input NTPN, dan Tutup Buku
                 Periode pada tahap berikutnya.
               </p>
-            </div>
+            </Card>
           )}
         </div>
       )}

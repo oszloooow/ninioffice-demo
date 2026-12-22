@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionButton } from "@/ui/niniworks";
+import { ActionButton, Card } from "@/ui/niniworks";
 import { Select } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
@@ -418,7 +418,7 @@ export default function AccountsView({ initialAccounts }: AccountsViewProps) {
       )}
 
       {/* Filter & Search Bar */}
-      <div className="bg-surface border border-line rounded-2xl p-4 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <Card className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2">
           <Button variant="unstyled"
             type="button"
@@ -468,7 +468,7 @@ export default function AccountsView({ initialAccounts }: AccountsViewProps) {
             <Button variant="ghost" aria-label="Hapus pencarian" onClick={() => setSearch("")} className="absolute right-0 top-0 px-3"><X className="h-4 w-4" /></Button>
           )}
         </div>
-      </div>
+      </Card>
 
       {/* Grouped COA Tables */}
       <div className="space-y-5">

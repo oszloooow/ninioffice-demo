@@ -72,9 +72,9 @@ export default function DemoHubPage() {
           return (
             <Card key={u.username} className="flex flex-col gap-3 p-5">
               <div className="flex items-center gap-3">
-                <span className="grid h-10 w-10 place-items-center rounded-control bg-accent-soft text-accent-strong">
+                <Badge tone="accent" dot={false} className="w-10">
                   {c.icon}
-                </span>
+                </Badge>
                 <div>
                   <h3 className="font-bold text-ink">{c.judul}</h3>
                   <p className="text-xs text-ink-muted">{u.title}</p>

@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionButton, StatCard } from "@/ui/niniworks";
+import { ActionButton, Badge, Card, StatCard } from "@/ui/niniworks";
 import { Select } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
@@ -464,7 +464,7 @@ export default function ProjectsView({
           </div>
 
           {/* Filter & Mode Toggle Bar */}
-          <div className="bg-surface border border-line rounded-2xl p-3 shadow-2xs flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
+          <Card className="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
             <div className="flex flex-wrap items-center gap-2">
               <div className="inline-flex rounded-xl bg-soft p-0.5 border border-line">
                 <Button variant="unstyled"
@@ -477,9 +477,9 @@ export default function ProjectsView({
                   }`}
                 >
                   <span>Daftar PO</span>
-                  <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-info-soft text-info">
+                  <Badge tone="info" dot={false}>
                     {recap.pos.length}
-                  </span>
+                  </Badge>
                 </Button>
                 <Button variant="unstyled"
                   type="button"
@@ -554,7 +554,7 @@ export default function ProjectsView({
                 </Button>
               )}
             </div>
-          </div>
+          </Card>
 
           {trackerMode === "PO" ? (
             <PoRecapView

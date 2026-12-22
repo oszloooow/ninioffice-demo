@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionButton } from "@/ui/niniworks";
+import { ActionButton, Badge, Card } from "@/ui/niniworks";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useCallback, useEffect, useState } from "react";
@@ -381,7 +381,7 @@ export default function GoogleDriveBackupView({
       )}
 
       {/* Main Card */}
-      <div className="bg-surface rounded-2xl border border-line p-6 shadow-xs space-y-6">
+      <Card className="space-y-6">
         {loading && !status ? (
           <div className="py-12 text-center text-xs text-ink-muted flex items-center justify-center gap-2">
             <Loader2 className="w-4 h-4 animate-spin" />
@@ -556,13 +556,13 @@ export default function GoogleDriveBackupView({
                     <span>Riwayat Backup Terakhir</span>
                   </div>
                   {status.lastBackupStatus === "SUCCESS" ? (
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-success-soft text-success font-bold">
+                    <Badge tone="success" dot={false}>
                       BERHASIL
-                    </span>
+                    </Badge>
                   ) : status.lastBackupStatus === "FAILED" ? (
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-danger-soft text-danger font-bold">
+                    <Badge tone="danger" dot={false}>
                       GAGAL
-                    </span>
+                    </Badge>
                   ) : (
                     <span className="text-[10px] px-2 py-0.5 rounded bg-soft text-ink-muted font-bold">
                       BELUM PERNAH
@@ -610,7 +610,7 @@ export default function GoogleDriveBackupView({
             </div>
           </div>
         )}
-      </div>
+      </Card>
 
       {/* CLI Recovery Guidance Note */}
       <div className="p-4 rounded-2xl bg-canvas border border-line text-xs text-ink-muted space-y-2">

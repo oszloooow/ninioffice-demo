@@ -1,5 +1,6 @@
 "use client";
 
+import { Badge, Card } from "@/ui/niniworks";
 import { Button } from "@/ui/niniworks/button";
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -322,7 +323,7 @@ export default function Header({
         </Button>
 
         {showDropdown && (
-          <div className="absolute right-0 top-full mt-2 w-72 sm:w-76 bg-surface rounded-2xl shadow-xl border border-line/80 p-2 z-50 text-xs animate-in fade-in slide-in-from-top-2 duration-150">
+          <Card className="absolute right-0 top-full mt-2 w-72 sm:w-76 shadow-xl z-50 text-xs animate-in fade-in slide-in-from-top-2 duration-150">
             {/* User Summary */}
             <div className="p-3 rounded-xl bg-canvas border border-line mb-1 space-y-2">
               <div className="flex items-center gap-2.5">
@@ -351,18 +352,18 @@ export default function Header({
                     </span>
                   ))
                 ) : (
-                  <span className="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-warning-soft text-warning border border-warning/30 leading-tight">
+                  <Badge tone="warning" dot={false}>
                     Belum Ada Role
-                  </span>
+                  </Badge>
                 )}
                 {user.emailVerified ? (
-                  <span className="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-success-soft text-success border border-success/30 leading-tight">
+                  <Badge tone="success" dot={false}>
                     Email Verified
-                  </span>
+                  </Badge>
                 ) : (
-                  <span className="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-warning-soft text-warning border border-warning/30 leading-tight">
+                  <Badge tone="warning" dot={false}>
                     Belum Verifikasi Email
-                  </span>
+                  </Badge>
                 )}
               </div>
             </div>
@@ -455,7 +456,7 @@ export default function Header({
                 <span>{signingOut ? "Keluar..." : "Keluar / Logout"}</span>
               </Button>
             </div>
-          </div>
+          </Card>
         )}
       </div>
     </header>
