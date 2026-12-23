@@ -556,7 +556,7 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <Button variant="ghost" size="sm"
+          <Button variant="secondary" size="sm"
             type="button"
             onClick={refreshQueue}
             disabled={refreshing}
@@ -566,7 +566,7 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
             />
             <span>Refresh</span>
           </Button>
-          <Button variant="ghost" size="sm"
+          <Button variant="secondary" size="sm"
             type="button"
             onClick={handleExportCsv}
           >
@@ -695,30 +695,22 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
 
         {activeTab === "INVOICED" && (
           <div className="flex flex-wrap items-center gap-1.5">
-            <Button variant="unstyled"
+            <Button variant={agingFilter === "GTE_15" ? "primary" : "secondary"} size="sm"
               type="button"
               onClick={() =>
                 setAgingFilter((prev) => (prev === "GTE_15" ? "ALL" : "GTE_15"))
               }
-              className={`px-3 py-2 text-xs font-bold rounded-xl border transition inline-flex items-center gap-1.5 cursor-pointer ${
-                agingFilter === "GTE_15"
-                  ? "bg-warning text-white border-warning"
-                  : "bg-warning-soft text-warning border-warning/30 hover:bg-warning-soft"
-              }`}
+              
             >
               <Clock className="w-3.5 h-3.5" />
               <span>Tagihan &gt;= 15 Hari ({agingCounts.gte15})</span>
             </Button>
-            <Button variant="unstyled"
+            <Button variant={agingFilter === "GT_30" ? "danger" : "secondary"} size="sm"
               type="button"
               onClick={() =>
                 setAgingFilter((prev) => (prev === "GT_30" ? "ALL" : "GT_30"))
               }
-              className={`px-3 py-2 text-xs font-bold rounded-xl border transition inline-flex items-center gap-1.5 cursor-pointer ${
-                agingFilter === "GT_30"
-                  ? "bg-danger text-white border-danger"
-                  : "bg-danger-soft text-danger border-danger/30 hover:bg-danger-soft"
-              }`}
+              
             >
               <Clock className="w-3.5 h-3.5" />
               <span>&gt; 30 Hari ({agingCounts.gt30})</span>
@@ -937,25 +929,17 @@ export default function InvoicingView({ initialData }: InvoicingViewProps) {
         >
           <div className="mb-4 flex items-center justify-between gap-2 pb-2 border-b border-line">
             <div className="inline-flex bg-soft p-1 rounded-xl gap-1">
-              <Button variant="unstyled"
+              <Button variant={modalViewMode === "FORM" ? "soft" : "ghost"} size="sm"
                 type="button"
                 onClick={() => setModalViewMode("FORM")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
-                  modalViewMode === "FORM"
-                    ? "bg-surface text-ink shadow-2xs"
-                    : "text-ink-muted hover:text-ink"
-                }`}
+                
               >
                 Form Invoice &amp; Faktur Pajak
               </Button>
-              <Button variant="unstyled"
+              <Button variant={modalViewMode === "PREVIEW" ? "primary" : "secondary"} size="sm"
                 type="button"
                 onClick={() => setModalViewMode("PREVIEW")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
-                  modalViewMode === "PREVIEW"
-                    ? "bg-accent-strong text-white shadow-2xs"
-                    : "text-ink-muted hover:text-ink"
-                }`}
+                
               >
                 Pratinjau Kwitansi &amp; Faktur (2 Hal)
               </Button>

@@ -555,25 +555,17 @@ export default function PettyCashView({
 
       {/* Sub-Tabs: Pengeluaran Nota vs Riwayat Top-Up */}
       <div className="flex items-center gap-1.5 bg-soft p-1 rounded-xl w-fit no-print">
-        <Button variant="unstyled"
+        <Button variant={activeTab === "EXPENSES" ? "soft" : "ghost"} size="sm"
           type="button"
           onClick={() => setActiveTab("EXPENSES")}
-          className={`px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${
-            activeTab === "EXPENSES"
-              ? "bg-surface text-ink shadow-2xs"
-              : "text-ink-muted hover:text-ink"
-          }`}
+          
         >
           Pengeluaran Nota ({data.items.length})
         </Button>
-        <Button variant="unstyled"
+        <Button variant={activeTab === "TOPUPS" ? "soft" : "ghost"} size="sm"
           type="button"
           onClick={() => setActiveTab("TOPUPS")}
-          className={`px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${
-            activeTab === "TOPUPS"
-              ? "bg-surface text-ink shadow-2xs"
-              : "text-ink-muted hover:text-ink"
-          }`}
+          
         >
           Riwayat Top-Up Uang Muka ({filteredTopups.length})
         </Button>

@@ -1012,15 +1012,11 @@ export default function DocumentGeneratorView({
           {activeTab !== "HISTORY" && (
             <div className="inline-flex items-center bg-soft p-1 rounded-xl self-start">
               {(["SPLIT", "EDITOR", "PREVIEW"] as const).map((mode) => (
-                <Button variant="unstyled"
+                <Button variant={viewMode === mode ? "soft" : "ghost"} size="sm"
                   key={mode}
                   type="button"
                   onClick={() => setViewMode(mode)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer inline-flex items-center gap-1 ${
-                    viewMode === mode
-                      ? "bg-surface text-accent-strong shadow-xs"
-                      : "text-ink-muted hover:text-ink"
-                  }`}
+                  
                 >
                   {mode === "EDITOR" && <Edit3 className="w-3.5 h-3.5" />}
                   {mode === "PREVIEW" && <Eye className="w-3.5 h-3.5" />}
@@ -1038,40 +1034,28 @@ export default function DocumentGeneratorView({
         </div>
 
         <div className="flex flex-wrap gap-2 border-t border-line pt-3">
-          <Button variant="unstyled"
+          <Button variant={activeTab === "QUOTATION" ? "primary" : "secondary"} size="sm"
             type="button"
             onClick={() => setActiveTab("QUOTATION")}
-            className={`px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
-              activeTab === "QUOTATION"
-                ? "bg-accent-strong text-white shadow-xs"
-                : "bg-soft text-ink-muted hover:bg-soft"
-            }`}
+            
           >
             <FileText className="w-3.5 h-3.5" />
             <span>Surat Penawaran</span>
           </Button>
 
-          <Button variant="unstyled"
+          <Button variant={activeTab === "FAKTUR_KWITANSI" ? "primary" : "secondary"} size="sm"
             type="button"
             onClick={() => setActiveTab("FAKTUR_KWITANSI")}
-            className={`px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
-              activeTab === "FAKTUR_KWITANSI"
-                ? "bg-accent-strong text-white shadow-xs"
-                : "bg-soft text-ink-muted hover:bg-soft"
-            }`}
+            
           >
             <ReceiptText className="w-3.5 h-3.5" />
             <span>Faktur &amp; Kwitansi</span>
           </Button>
 
-          <Button variant="unstyled"
+          <Button variant={activeTab === "BAST_SJ" ? "primary" : "secondary"} size="sm"
             type="button"
             onClick={() => setActiveTab("BAST_SJ")}
-            className={`px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
-              activeTab === "BAST_SJ"
-                ? "bg-accent-strong text-white shadow-xs"
-                : "bg-soft text-ink-muted hover:bg-soft"
-            }`}
+            
           >
             <FileCheck2 className="w-3.5 h-3.5" />
             <span>
@@ -1079,27 +1063,19 @@ export default function DocumentGeneratorView({
             </span>
           </Button>
 
-          <Button variant="unstyled"
+          <Button variant={activeTab === "SHIPPING_LABEL" ? "primary" : "secondary"} size="sm"
             type="button"
             onClick={() => setActiveTab("SHIPPING_LABEL")}
-            className={`px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
-              activeTab === "SHIPPING_LABEL"
-                ? "bg-accent-strong text-white shadow-xs"
-                : "bg-soft text-ink-muted hover:bg-soft"
-            }`}
+            
           >
             <Package className="w-3.5 h-3.5" />
             <span>Label Paket</span>
           </Button>
 
-          <Button variant="unstyled"
+          <Button variant={activeTab === "HISTORY" ? "primary" : "secondary"} size="sm"
             type="button"
             onClick={() => setActiveTab("HISTORY")}
-            className={`px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
-              activeTab === "HISTORY"
-                ? "bg-accent-strong text-white shadow-xs"
-                : "bg-soft text-ink-muted hover:bg-soft"
-            }`}
+            
           >
             <Clock className="w-3.5 h-3.5" />
             <span>Riwayat Dokumen ({savedDocuments.length})</span>

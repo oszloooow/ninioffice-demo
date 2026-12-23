@@ -1,7 +1,7 @@
 "use client";
 
-import { ActionButton, Badge, Card, StatCard } from "@/ui/niniworks";
-import { Select } from "@/ui/niniworks/form";
+import { ActionButton, Badge, Card, FilterChips, StatCard } from "@/ui/niniworks";
+import { Select, SearchInput } from "@/ui/niniworks/form";
 import { Input } from "@/ui/niniworks/form";
 import { Button } from "@/ui/niniworks/button";
 import React, { useEffect, useMemo, useState } from "react";
@@ -380,25 +380,17 @@ export default function ProjectsView({
 
         <div className="flex flex-wrap items-center gap-2">
           <div className="inline-flex rounded-xl bg-soft/80 p-1 gap-1">
-            <Button variant="unstyled"
+            <Button variant={subTab === "tracker" ? "soft" : "ghost"} size="sm"
               type="button"
               onClick={() => setSubTab("tracker")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
-                subTab === "tracker"
-                  ? "bg-surface text-accent-strong shadow-2xs"
-                  : "text-ink-muted"
-              }`}
+              
             >
               Rekap PO &amp; Item
             </Button>
-            <Button variant="unstyled"
+            <Button variant={subTab === "tracking" ? "soft" : "ghost"} size="sm"
               type="button"
               onClick={() => setSubTab("tracking")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer ${
-                subTab === "tracking"
-                  ? "bg-surface text-accent-strong shadow-2xs"
-                  : "text-ink-muted"
-              }`}
+              
             >
               <Truck className="w-3.5 h-3.5" />
               <span>Tracking Resi</span>
@@ -464,95 +456,61 @@ export default function ProjectsView({
           </div>
 
           {/* Filter & Mode Toggle Bar */}
-          <Card className="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex rounded-xl bg-soft p-0.5 border border-line">
-                <Button variant="unstyled"
-                  type="button"
-                  onClick={() => setTrackerMode("PO")}
-                  className={`px-3 py-1 rounded-lg text-xs font-bold cursor-pointer flex items-center gap-1.5 ${
-                    trackerMode === "PO"
-                      ? "bg-surface text-accent-strong shadow-2xs"
-                      : "text-ink-muted"
-                  }`}
-                >
-                  <span>Daftar PO</span>
-                  <Badge tone="info" dot={false}>
-                    {recap.pos.length}
-                  </Badge>
-                </Button>
-                <Button variant="unstyled"
-                  type="button"
-                  onClick={() => setTrackerMode("ITEM")}
-                  className={`px-3 py-1 rounded-lg text-xs font-bold cursor-pointer flex items-center gap-1.5 ${
-                    trackerMode === "ITEM"
-                      ? "bg-surface text-accent-strong shadow-2xs"
-                      : "text-ink-muted"
-                  }`}
-                >
-                  <span>Daftar Item</span>
-                  <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-soft text-ink-muted">
-                    {allItems.length}
-                  </span>
-                </Button>
-              </div>
-
-              <Select
-                value={categoryFilter}
-                onChange={(e) => setCategoryFilter(e.target.value)}
-              >
-                <option value="ALL">Semua Kategori</option>
-                <option value="SBI">Klien SBI</option>
-                <option value="NON_SBI">Non-SBI / Direct</option>
-                <option value="MULTI_ITEM">Multi-Item (1 PO)</option>
-                <option value="BARANG">Order Barang</option>
-                <option value="JASA">Order Jasa</option>
-              </Select>
-
-              <Select
-                value={plantFilter}
-                onChange={(e) => setPlantFilter(e.target.value)}
-              >
-                <option value="ALL">Semua {locationLabel}</option>
-                {availablePlants.map((p) => (
-                  <option key={p} value={p}>
-                    {p}
-                  </option>
-                ))}
-              </Select>
-
-              <Select
-                value={statusFilter}
-                onChange={(e) => setStatusFilter(e.target.value)}
-              >
-                <option value="ALL">Semua Status</option>
-                <option value="PO_BARU">PO Baru (Belum Beli)</option>
-                <option value="SEBAGIAN_BELI">Sudah / Sebagian Beli</option>
-                <option value="SIAP_INVOICE">Kirim {locationLabel} / Siap Invoice</option>
-                <option value="SUDAH_INVOICE">Invoice Terbit</option>
-                <option value="SELESAI">Selesai (Cair)</option>
-                <option value="DIBATALKAN">Dibatalkan</option>
-              </Select>
-            </div>
-
-            <div className="relative w-full xl:w-64">
-              <Search className="w-4 h-4 text-ink-subtle absolute left-3 top-2.5" />
-              <Input unstyled
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Cari kode A.., nomor PO, barang..."
-                className="w-full pl-9 pr-8 py-2 text-xs border border-line-strong rounded-xl bg-surface"
+          <Card className="space-y-3">
+            <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+              <FilterChips
+                label="Mode daftar"
+                value={trackerMode}
+                onChange={setTrackerMode}
+                options={[
+                  { value: "PO", label: "Daftar PO", count: recap.pos.length },
+                  { value: "ITEM", label: "Daftar Item", count: allItems.length },
+                ]}
               />
-              {search && (
-                <Button variant="unstyled"
-                  type="button"
-                  onClick={() => setSearch("")}
-                  className="absolute right-2.5 top-2.5 text-ink-subtle hover:text-ink-muted cursor-pointer"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </Button>
-              )}
+              <SearchInput
+                value={search}
+                onChange={setSearch}
+                placeholder="Cari kode A.., nomor PO, barang..."
+                className="w-full xl:w-80"
+              />
+            </div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <Select
+            value={categoryFilter}
+            onChange={(e) => setCategoryFilter(e.target.value)}
+          >
+            <option value="ALL">Semua Kategori</option>
+            <option value="SBI">Klien SBI</option>
+            <option value="NON_SBI">Non-SBI / Direct</option>
+            <option value="MULTI_ITEM">Multi-Item (1 PO)</option>
+            <option value="BARANG">Order Barang</option>
+            <option value="JASA">Order Jasa</option>
+          </Select>
+
+          <Select
+            value={plantFilter}
+            onChange={(e) => setPlantFilter(e.target.value)}
+          >
+            <option value="ALL">Semua {locationLabel}</option>
+            {availablePlants.map((p) => (
+              <option key={p} value={p}>
+                {p}
+              </option>
+            ))}
+          </Select>
+
+          <Select
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+          >
+            <option value="ALL">Semua Status</option>
+            <option value="PO_BARU">PO Baru (Belum Beli)</option>
+            <option value="SEBAGIAN_BELI">Sudah / Sebagian Beli</option>
+            <option value="SIAP_INVOICE">Kirim {locationLabel} / Siap Invoice</option>
+            <option value="SUDAH_INVOICE">Invoice Terbit</option>
+            <option value="SELESAI">Selesai (Cair)</option>
+            <option value="DIBATALKAN">Dibatalkan</option>
+          </Select>
             </div>
           </Card>
 

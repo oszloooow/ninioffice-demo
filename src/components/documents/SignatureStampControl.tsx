@@ -127,15 +127,11 @@ export default function SignatureStampControl({
 
                   <div className="flex items-center gap-1.5">
                     {slot.presets?.map((preset) => (
-                      <Button variant="unstyled"
+                      <Button variant={slot.url === preset.url ? "soft" : "ghost"} size="sm"
                         key={preset.label}
                         type="button"
                         onClick={() => slot.onChange(preset.url)}
-                        className={`px-1.5 py-0.5 rounded border text-[9px] font-bold cursor-pointer transition ${
-                          slot.url === preset.url
-                            ? "bg-accent-soft border-info/30 text-accent-strong"
-                            : "bg-canvas border-line text-ink-muted hover:bg-soft"
-                        }`}
+                        
                       >
                         {preset.label}
                       </Button>

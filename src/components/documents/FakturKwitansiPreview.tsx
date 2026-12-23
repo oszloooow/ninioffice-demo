@@ -33,27 +33,19 @@ export default function FakturKwitansiPreview({
   return (
     <div className="space-y-3">
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between bg-soft p-1 rounded-xl gap-1">
-        <Button variant="unstyled"
+        <Button variant={activePage === "KWITANSI" ? "soft" : "ghost"} size="sm"
           type="button"
           onClick={() => setActivePage("KWITANSI")}
-          className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
-            activePage === "KWITANSI"
-              ? "bg-surface text-accent-strong shadow-xs"
-              : "text-ink-muted hover:text-ink"
-          }`}
+          className="flex-1 justify-center"
         >
           <ReceiptText className="w-3.5 h-3.5 shrink-0" />
           <span>Halaman 1: Kwitansi (Utama)</span>
         </Button>
 
-        <Button variant="unstyled"
+        <Button variant={activePage === "FAKTUR" ? "soft" : "ghost"} size="sm"
           type="button"
           onClick={() => setActivePage("FAKTUR")}
-          className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
-            activePage === "FAKTUR"
-              ? "bg-surface text-accent-strong shadow-xs"
-              : "text-ink-muted hover:text-ink"
-          }`}
+          className="flex-1 justify-center"
         >
           <FileText className="w-3.5 h-3.5 shrink-0" />
           <span>Halaman 2: Faktur</span>

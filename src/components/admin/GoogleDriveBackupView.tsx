@@ -340,7 +340,7 @@ export default function GoogleDriveBackupView({
         </div>
 
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="sm"
+          <Button variant="secondary" size="sm"
             type="button"
             onClick={() => void fetchStatus()}
             disabled={loading}

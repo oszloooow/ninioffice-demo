@@ -704,62 +704,42 @@ export default function ReportsView({
 
         <div className="flex flex-wrap items-center gap-2">
           <div className="inline-flex flex-wrap rounded-xl bg-soft/80 p-1 gap-1">
-            <Button variant="unstyled"
+            <Button variant={activeTab === "neraca" ? "soft" : "ghost"} size="sm"
               type="button"
               onClick={() => setActiveTab("neraca")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
-                activeTab === "neraca"
-                  ? "bg-surface text-accent-strong shadow-xs"
-                  : "text-ink-muted hover:text-ink"
-              }`}
+              
             >
               <Scale className="w-3.5 h-3.5" />
               <span>Neraca</span>
             </Button>
-            <Button variant="unstyled"
+            <Button variant={activeTab === "labarugi" ? "soft" : "ghost"} size="sm"
               type="button"
               onClick={() => setActiveTab("labarugi")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
-                activeTab === "labarugi"
-                  ? "bg-surface text-accent-strong shadow-xs"
-                  : "text-ink-muted hover:text-ink"
-              }`}
+              
             >
               <FileSpreadsheet className="w-3.5 h-3.5" />
               <span>Laba Rugi</span>
             </Button>
-            <Button variant="unstyled"
+            <Button variant={activeTab === "bukubesar" ? "soft" : "ghost"} size="sm"
               type="button"
               onClick={() => setActiveTab("bukubesar")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
-                activeTab === "bukubesar"
-                  ? "bg-surface text-accent-strong shadow-xs"
-                  : "text-ink-muted hover:text-ink"
-              }`}
+              
             >
               <BookOpen className="w-3.5 h-3.5" />
               <span>Buku Besar</span>
             </Button>
-            <Button variant="unstyled"
+            <Button variant={activeTab === "hutang_piutang" ? "soft" : "ghost"} size="sm"
               type="button"
               onClick={() => setActiveTab("hutang_piutang")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
-                activeTab === "hutang_piutang"
-                  ? "bg-surface text-accent-strong shadow-xs"
-                  : "text-ink-muted hover:text-ink"
-              }`}
+              
             >
               <Landmark className="w-3.5 h-3.5" />
               <span>Rekap Hutang &amp; Piutang</span>
             </Button>
-            <Button variant="unstyled"
+            <Button variant={activeTab === "pajak" ? "soft" : "ghost"} size="sm"
               type="button"
               onClick={() => setActiveTab("pajak")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
-                activeTab === "pajak"
-                  ? "bg-surface text-accent-strong shadow-xs"
-                  : "text-ink-muted hover:text-ink"
-              }`}
+              
             >
               <ReceiptText className="w-3.5 h-3.5" />
               <span>Pajak PPN Bulanan</span>
@@ -882,27 +862,19 @@ export default function ReportsView({
             role="group"
             aria-label="Mode Presisi Desimal Laporan Keuangan"
           >
-            <Button variant="unstyled"
+            <Button variant={decimalDisplayMode === "ROUNDED" ? "soft" : "ghost"} size="sm"
               type="button"
               onClick={() => setDecimalDisplayMode("ROUNDED")}
               aria-pressed={decimalDisplayMode === "ROUNDED"}
-              className={`px-2.5 py-1.5 rounded-lg transition cursor-pointer whitespace-nowrap ${
-                decimalDisplayMode === "ROUNDED"
-                  ? "bg-surface text-accent-strong shadow-2xs"
-                  : "text-ink-muted hover:text-ink"
-              }`}
+              
             >
               Rounded (2 Desimal)
             </Button>
-            <Button variant="unstyled"
+            <Button variant={decimalDisplayMode === "REAL" ? "soft" : "ghost"} size="sm"
               type="button"
               onClick={() => setDecimalDisplayMode("REAL")}
               aria-pressed={decimalDisplayMode === "REAL"}
-              className={`px-2.5 py-1.5 rounded-lg transition cursor-pointer whitespace-nowrap ${
-                decimalDisplayMode === "REAL"
-                  ? "bg-surface text-accent-strong shadow-2xs"
-                  : "text-ink-muted hover:text-ink"
-              }`}
+              
             >
               Real Decimal
             </Button>

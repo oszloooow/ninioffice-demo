@@ -45,14 +45,10 @@ export default function BastSjPreview({
   return (
     <div className="space-y-3">
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between bg-soft p-1 rounded-xl gap-1">
-        <Button variant="unstyled"
+        <Button variant={activePage === "BAST" ? "soft" : "ghost"} size="sm"
           type="button"
           onClick={() => setActivePage("BAST")}
-          className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
-            activePage === "BAST"
-              ? "bg-surface text-accent-strong shadow-xs"
-              : "text-ink-muted hover:text-ink"
-          }`}
+          className="flex-1 justify-center"
         >
           <FileCheck2 className="w-3.5 h-3.5" />
           <span>
@@ -62,14 +58,10 @@ export default function BastSjPreview({
           </span>
         </Button>
 
-        <Button variant="unstyled"
+        <Button variant={activePage === "SJ" ? "soft" : "ghost"} size="sm"
           type="button"
           onClick={() => setActivePage("SJ")}
-          className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
-            activePage === "SJ"
-              ? "bg-surface text-accent-strong shadow-xs"
-              : "text-ink-muted hover:text-ink"
-          }`}
+          className="flex-1 justify-center"
         >
           <Truck className="w-3.5 h-3.5" />
           <span>Halaman 2: Surat Jalan (Kop PT Aktif)</span>

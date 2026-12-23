@@ -735,15 +735,11 @@ export default function MasterDataView({
                 : masterItems.filter((m) => m.kind === t.key).length;
           const isActive = tab === t.key;
           return (
-            <Button variant="unstyled"
+            <Button variant={isActive ? "primary" : "secondary"} size="sm"
               key={t.key}
               type="button"
               onClick={() => setTab(t.key)}
-              className={`px-3 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap cursor-pointer border transition ${
-                isActive
-                  ? "bg-ink text-white border-ink"
-                  : "bg-surface text-ink-muted border-line hover:bg-canvas"
-              }`}
+              
             >
               {t.label}{" "}
               <span className={isActive ? "text-white/75" : "text-ink-subtle"}>

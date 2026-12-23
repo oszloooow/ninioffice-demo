@@ -194,14 +194,10 @@ export default function SettingsView({
       <Card className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5 p-1 bg-soft rounded-xl w-full sm:w-auto">
           {canReadBackup && (
-            <Button variant="unstyled"
+            <Button variant={activeTab === "backup" ? "soft" : "ghost"} size="sm"
               type="button"
               onClick={() => setActiveTab("backup")}
-              className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
-                activeTab === "backup"
-                  ? "bg-surface text-accent-strong shadow-xs"
-                  : "text-ink-muted hover:text-ink"
-              }`}
+              className="flex-1 sm:flex-none justify-center"
             >
               <Cloud className="w-4 h-4 shrink-0" />
               <span>Backup Google Drive</span>
@@ -212,14 +208,10 @@ export default function SettingsView({
           )}
 
           {canReadPeriods && (
-            <Button variant="unstyled"
+            <Button variant={activeTab === "periods" ? "soft" : "ghost"} size="sm"
               type="button"
               onClick={() => setActiveTab("periods")}
-              className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
-                activeTab === "periods"
-                  ? "bg-surface text-accent-strong shadow-xs"
-                  : "text-ink-muted hover:text-ink"
-              }`}
+              className="flex-1 sm:flex-none justify-center"
             >
               <Archive className="w-4 h-4 shrink-0" />
               <span>Tutup Buku / Period Closing</span>
@@ -227,14 +219,10 @@ export default function SettingsView({
           )}
 
           {canReadAudit && (
-            <Button variant="unstyled"
+            <Button variant={activeTab === "audit" ? "soft" : "ghost"} size="sm"
               type="button"
               onClick={() => setActiveTab("audit")}
-              className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
-                activeTab === "audit"
-                  ? "bg-surface text-accent-strong shadow-xs"
-                  : "text-ink-muted hover:text-ink"
-              }`}
+              className="flex-1 sm:flex-none justify-center"
             >
               <FileSearch className="w-4 h-4 shrink-0" />
               <span>Audit Log Aktivitas</span>

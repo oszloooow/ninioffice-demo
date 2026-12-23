@@ -420,36 +420,24 @@ export default function AccountsView({ initialAccounts }: AccountsViewProps) {
       {/* Filter & Search Bar */}
       <Card className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2">
-          <Button variant="unstyled"
+          <Button variant={posFilter === "ALL" ? "primary" : "secondary"} size="sm"
             type="button"
             onClick={() => setPosFilter("ALL")}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-              posFilter === "ALL"
-                ? "bg-accent-strong text-white"
-                : "bg-soft text-ink-muted hover:bg-soft"
-            }`}
+            
           >
             Semua Akun ({counts.total})
           </Button>
-          <Button variant="unstyled"
+          <Button variant={posFilter === "NERACA" ? "primary" : "secondary"} size="sm"
             type="button"
             onClick={() => setPosFilter("NERACA")}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-              posFilter === "NERACA"
-                ? "bg-accent-strong text-white"
-                : "bg-soft text-ink-muted hover:bg-soft"
-            }`}
+            
           >
             NERACA ({counts.neraca})
           </Button>
-          <Button variant="unstyled"
+          <Button variant={posFilter === "LABA RUGI" ? "primary" : "secondary"} size="sm"
             type="button"
             onClick={() => setPosFilter("LABA RUGI")}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-              posFilter === "LABA RUGI"
-                ? "bg-success text-white"
-                : "bg-soft text-ink-muted hover:bg-soft"
-            }`}
+            
           >
             LABA RUGI ({counts.lr})
           </Button>
