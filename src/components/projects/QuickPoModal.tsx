@@ -776,26 +776,18 @@ export default function QuickPoModal({
               Kategori Order
             </label>
             <div className="grid grid-cols-2 gap-1.5">
-              <Button variant="unstyled"
+              <Button variant={orderCategory === "BARANG" ? "primary" : "secondary"} size="sm"
                 type="button"
                 onClick={() => setOrderCategory("BARANG")}
-                className={`py-2 px-3 rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5 cursor-pointer ${
-                  orderCategory === "BARANG"
-                    ? "bg-accent-strong text-white border-info"
-                    : "bg-surface text-ink-muted border-line-strong"
-                }`}
+                className="justify-center"
               >
                 <Package className="w-3.5 h-3.5" />
                 <span>BARANG</span>
               </Button>
-              <Button variant="unstyled"
+              <Button variant={orderCategory === "JASA" ? "primary" : "secondary"} size="sm"
                 type="button"
                 onClick={() => setOrderCategory("JASA")}
-                className={`py-2 px-3 rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5 cursor-pointer ${
-                  orderCategory === "JASA"
-                    ? "bg-info text-white border-info"
-                    : "bg-surface text-ink-muted border-line-strong"
-                }`}
+                className="justify-center"
               >
                 <Briefcase className="w-3.5 h-3.5" />
                 <span>JASA</span>
@@ -974,14 +966,10 @@ export default function QuickPoModal({
             </h4>
             <div className="flex items-center gap-2">
               {!isEditMode && (
-                <Button variant="unstyled"
+                <Button variant={showExcelPaste ? "primary" : "secondary"} size="sm"
                   type="button"
                   onClick={() => setShowExcelPaste((v) => !v)}
-                  className={`px-3 py-1.5 text-xs font-bold border rounded-xl inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
-                    showExcelPaste
-                      ? "bg-accent-strong text-white border-info"
-                      : "text-accent-strong bg-accent-soft hover:bg-info-soft border-accent/30"
-                  }`}
+                  
                 >
                   <ClipboardPaste className="w-3.5 h-3.5" />
                   <span>Paste dari Excel</span>

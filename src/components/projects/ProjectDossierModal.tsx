@@ -596,25 +596,17 @@ export default function ProjectDossierModal({
             <>
               {/* Mobile Tab Switcher */}
               <div className="lg:hidden flex bg-soft p-1 rounded-xl gap-1">
-                <Button variant="unstyled"
+                <Button variant={mobileTab === "data" ? "soft" : "ghost"} size="sm"
                   type="button"
                   onClick={() => setMobileTab("data")}
-                  className={`flex-1 py-1.5 text-xs font-bold rounded-lg cursor-pointer ${
-                    mobileTab === "data"
-                      ? "bg-surface text-ink shadow-2xs"
-                      : "text-ink-muted"
-                  }`}
+                  className="flex-1"
                 >
                   Operasional &amp; Margin
                 </Button>
-                <Button variant="unstyled"
+                <Button variant={mobileTab === "docs" ? "soft" : "ghost"} size="sm"
                   type="button"
                   onClick={() => setMobileTab("docs")}
-                  className={`flex-1 py-1.5 text-xs font-bold rounded-lg cursor-pointer ${
-                    mobileTab === "docs"
-                      ? "bg-surface text-ink shadow-2xs"
-                      : "text-ink-muted"
-                  }`}
+                  className="flex-1"
                 >
                   Map Berkas ({docs.length})
                 </Button>
@@ -664,18 +656,14 @@ export default function ProjectDossierModal({
                       )}
                     </div>
                     {canUpdate && activeProj?.disbursementStatus !== "CAIR" && (
-                      <Button variant="unstyled"
+                      <Button variant={workStatus === "DIBATALKAN" ? "soft" : "ghost"} size="sm"
                         type="button"
                         onClick={() =>
                           setWorkStatus((prev) =>
                             prev === "DIBATALKAN" ? "PO_BARU" : "DIBATALKAN"
                           )
                         }
-                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border inline-flex items-center gap-1 cursor-pointer ${
-                          workStatus === "DIBATALKAN"
-                            ? "bg-surface text-ink-muted border-line-strong"
-                            : "bg-danger-soft text-danger border-danger/30 hover:bg-danger-soft"
-                        }`}
+                        
                       >
                         <Ban className="w-3 h-3" />
                         <span>
@@ -910,27 +898,19 @@ export default function ProjectDossierModal({
 
                     <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
                       <div className="inline-flex bg-soft p-0.5 rounded-lg gap-1">
-                        <Button variant="unstyled"
+                        <Button variant={purchaseOrigin === "LOKAL" ? "soft" : "ghost"} size="sm"
                           type="button"
                           disabled={!canUpdate}
                           onClick={() => setPurchaseOrigin("LOKAL")}
-                          className={`px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer disabled:opacity-60 ${
-                            purchaseOrigin === "LOKAL"
-                              ? "bg-surface text-ink shadow-2xs"
-                              : "text-ink-muted"
-                          }`}
+                          
                         >
                           Pengadaan Lokal
                         </Button>
-                        <Button variant="unstyled"
+                        <Button variant={purchaseOrigin === "IMPOR" ? "primary" : "secondary"} size="sm"
                           type="button"
                           disabled={!canUpdate}
                           onClick={() => setPurchaseOrigin("IMPOR")}
-                          className={`px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer disabled:opacity-60 ${
-                            purchaseOrigin === "IMPOR"
-                              ? "bg-accent-strong text-white shadow-2xs"
-                              : "text-ink-muted"
-                          }`}
+                          
                         >
                           Pengadaan Impor
                         </Button>

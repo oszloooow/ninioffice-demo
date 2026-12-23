@@ -1619,26 +1619,18 @@ export default function ApprovalView({
                     Pengaturan Pengiriman &amp; Ekspedisi Proyek
                   </span>
                   <div className="inline-flex rounded-xl bg-info-soft p-1 gap-1">
-                    <Button variant="unstyled"
+                    <Button variant={shippingStage === "OUTBOUND_PLANT" ? "primary" : "secondary"} size="sm"
                       type="button"
                       onClick={() => setShippingStage("OUTBOUND_PLANT")}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer flex items-center gap-1 ${
-                        shippingStage === "OUTBOUND_PLANT"
-                          ? "bg-info text-white"
-                          : "text-info"
-                      }`}
+                      
                     >
                       <Truck className="w-3.5 h-3.5" />
                       <span>Kirim ke Plant (Outbound)</span>
                     </Button>
-                    <Button variant="unstyled"
+                    <Button variant={shippingStage === "INBOUND_KANTOR" ? "primary" : "secondary"} size="sm"
                       type="button"
                       onClick={() => setShippingStage("INBOUND_KANTOR")}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer flex items-center gap-1 ${
-                        shippingStage === "INBOUND_KANTOR"
-                          ? "bg-info text-white"
-                          : "text-info"
-                      }`}
+                      
                     >
                       <Package className="w-3.5 h-3.5" />
                       <span>Masuk Kantor (Inbound)</span>
@@ -1648,25 +1640,17 @@ export default function ApprovalView({
 
                 {shippingStage === "INBOUND_KANTOR" && (
                   <div className="flex items-center gap-2">
-                    <Button variant="unstyled"
+                    <Button variant={shippingType === "LOKAL" ? "primary" : "secondary"} size="sm"
                       type="button"
                       onClick={() => setShippingType("LOKAL")}
-                      className={`px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer ${
-                        shippingType === "LOKAL"
-                          ? "bg-warning text-white"
-                          : "bg-warning-soft text-warning"
-                      }`}
+                      
                     >
                       Lokal
                     </Button>
-                    <Button variant="unstyled"
+                    <Button variant={shippingType === "IMPOR" ? "primary" : "secondary"} size="sm"
                       type="button"
                       onClick={() => setShippingType("IMPOR")}
-                      className={`px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer ${
-                        shippingType === "IMPOR"
-                          ? "bg-warning text-white"
-                          : "bg-warning-soft text-warning"
-                      }`}
+                      
                     >
                       Kargo Impor
                     </Button>

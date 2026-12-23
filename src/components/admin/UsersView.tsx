@@ -823,15 +823,11 @@ export default function UsersView({
                     <ActionButton label="Edit Detail & Password" icon={<Edit3 />} tone="accent" disabled={isBusy} onClick={() => openEditForm(u)} />
                     {!isSelf && (
                       <>
-                        <Button variant="unstyled"
+                        <Button variant={u.active ? "primary" : "secondary"} size="sm"
                           type="button"
                           disabled={isBusy}
                           onClick={() => toggleUserActive(u)}
-                          className={`p-1.5 rounded-lg cursor-pointer ${
-                            u.active
-                              ? "text-ink-subtle hover:text-warning hover:bg-warning-soft"
-                              : "text-success hover:bg-success-soft"
-                          }`}
+                          
                           title={
                             u.active ? "Nonaktifkan User" : "Aktifkan Kembali"
                           }

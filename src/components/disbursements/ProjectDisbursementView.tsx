@@ -469,14 +469,10 @@ export default function ProjectDisbursementView({
       <Card className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
           <div className="flex flex-wrap gap-1 sm:gap-2">
-            <Button variant="unstyled"
+            <Button variant={activeTab === "NEW" ? "primary" : "secondary"} size="sm"
               type="button"
               onClick={() => setActiveTab("NEW")}
-              className={`flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold rounded-xl transition cursor-pointer ${
-                activeTab === "NEW"
-                  ? "bg-accent-strong text-white shadow-xs"
-                  : "text-ink-muted hover:bg-soft"
-              }`}
+              
             >
               <Banknote className="w-4 h-4 shrink-0" />
               <span>Pencairan Dana Masuk Baru</span>
@@ -490,14 +486,10 @@ export default function ProjectDisbursementView({
                 {data.queue.length} PO
               </span>
             </Button>
-            <Button variant="unstyled"
+            <Button variant={activeTab === "HISTORY" ? "primary" : "secondary"} size="sm"
               type="button"
               onClick={() => setActiveTab("HISTORY")}
-              className={`flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold rounded-xl transition cursor-pointer ${
-                activeTab === "HISTORY"
-                  ? "bg-accent-strong text-white shadow-xs"
-                  : "text-ink-muted hover:bg-soft"
-              }`}
+              
             >
               <History className="w-4 h-4 shrink-0" />
               <span>Riwayat Pencairan Project</span>
@@ -513,7 +505,7 @@ export default function ProjectDisbursementView({
             </Button>
           </div>
 
-          <Button variant="ghost" size="sm"
+          <Button variant="secondary" size="sm"
             type="button"
             onClick={refreshAll}
             disabled={refreshing}
@@ -751,15 +743,11 @@ export default function ProjectDisbursementView({
                 <div className="flex flex-wrap items-center gap-1.5 text-xs">
                   <div className="inline-flex rounded-lg bg-soft p-0.5">
                     {(["ALL", "BARANG", "JASA"] as const).map((cat) => (
-                      <Button variant="unstyled"
+                      <Button variant={categoryFilter === cat ? "primary" : "secondary"} size="sm"
                         key={cat}
                         type="button"
                         onClick={() => setCategoryFilter(cat)}
-                        className={`px-2 py-0.5 rounded-md font-semibold transition cursor-pointer ${
-                          categoryFilter === cat
-                            ? "bg-ink text-white shadow-xs"
-                            : "text-ink-muted hover:text-ink"
-                        }`}
+                        
                       >
                         {cat === "ALL"
                           ? "Semua"
@@ -771,70 +759,50 @@ export default function ProjectDisbursementView({
                   </div>
 
                   <div className="inline-flex rounded-lg bg-soft p-0.5">
-                    <Button variant="unstyled"
+                    <Button variant={invoicePresenceFilter === "ALL" ? "primary" : "secondary"} size="sm"
                       type="button"
                       onClick={() => setInvoicePresenceFilter("ALL")}
-                      className={`px-2 py-0.5 rounded-md font-semibold transition cursor-pointer ${
-                        invoicePresenceFilter === "ALL"
-                          ? "bg-ink text-white shadow-xs"
-                          : "text-ink-muted hover:text-ink"
-                      }`}
+                      
                     >
                       Semua ({data.queue.length})
                     </Button>
-                    <Button variant="unstyled"
+                    <Button variant={invoicePresenceFilter === "HAS_INVOICE" ? "primary" : "secondary"} size="sm"
                       type="button"
                       onClick={() => setInvoicePresenceFilter("HAS_INVOICE")}
-                      className={`px-2 py-0.5 rounded-md font-semibold transition cursor-pointer ${
-                        invoicePresenceFilter === "HAS_INVOICE"
-                          ? "bg-success text-white shadow-xs"
-                          : "text-ink-muted hover:text-ink"
-                      }`}
+                      
                     >
                       Ada Invoice ({hasInvoiceCount})
                     </Button>
-                    <Button variant="unstyled"
+                    <Button variant={invoicePresenceFilter === "NO_INVOICE" ? "primary" : "secondary"} size="sm"
                       type="button"
                       onClick={() => setInvoicePresenceFilter("NO_INVOICE")}
-                      className={`px-2 py-0.5 rounded-md font-semibold transition cursor-pointer ${
-                        invoicePresenceFilter === "NO_INVOICE"
-                          ? "bg-warning text-white shadow-xs"
-                          : "text-ink-muted hover:text-ink"
-                      }`}
+                      
                     >
                       Belum Ada Invoice ({noInvoiceCount})
                     </Button>
                   </div>
 
                   <div className="inline-flex rounded-lg bg-soft p-0.5 gap-0.5">
-                    <Button variant="unstyled"
+                    <Button variant={agingFilter === "GTE_15" ? "primary" : "secondary"} size="sm"
                       type="button"
                       onClick={() =>
                         setAgingFilter((prev) =>
                           prev === "GTE_15" ? "ALL" : "GTE_15"
                         )
                       }
-                      className={`px-2 py-0.5 rounded-md font-semibold transition inline-flex items-center gap-1 cursor-pointer ${
-                        agingFilter === "GTE_15"
-                          ? "bg-warning text-white shadow-xs"
-                          : "text-warning hover:bg-warning-soft"
-                      }`}
+                      
                     >
                       <Clock className="w-3 h-3" />
                       <span>Tagihan &gt;= 15 Hari ({agingCounts.gte15})</span>
                     </Button>
-                    <Button variant="unstyled"
+                    <Button variant={agingFilter === "GT_30" ? "danger" : "secondary"} size="sm"
                       type="button"
                       onClick={() =>
                         setAgingFilter((prev) =>
                           prev === "GT_30" ? "ALL" : "GT_30"
                         )
                       }
-                      className={`px-2 py-0.5 rounded-md font-semibold transition inline-flex items-center gap-1 cursor-pointer ${
-                        agingFilter === "GT_30"
-                          ? "bg-danger text-white shadow-xs"
-                          : "text-danger hover:bg-danger-soft"
-                      }`}
+                      
                     >
                       <Clock className="w-3 h-3" />
                       <span>&gt; 30 Hari ({agingCounts.gt30})</span>

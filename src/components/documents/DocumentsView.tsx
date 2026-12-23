@@ -418,15 +418,11 @@ export default function DocumentsView({
 
         <div className="flex gap-1.5 overflow-x-auto pb-0.5">
           {allCategories.map((cat) => (
-            <Button variant="unstyled"
+            <Button variant={categoryFilter === cat ? "primary" : "secondary"} size="sm"
               key={cat}
               type="button"
               onClick={() => setCategoryFilter(cat)}
-              className={`px-3 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap cursor-pointer border transition ${
-                categoryFilter === cat
-                  ? "bg-ink text-white border-ink"
-                  : "bg-surface text-ink-muted border-line hover:bg-canvas"
-              }`}
+              
             >
               {cat === "ALL" ? "Semua Kategori" : cat}
             </Button>

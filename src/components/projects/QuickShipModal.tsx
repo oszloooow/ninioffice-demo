@@ -202,26 +202,18 @@ export default function QuickShipModal({
             Asal Pengadaan Barang
           </label>
           <div className="grid grid-cols-2 gap-2">
-            <Button variant="unstyled"
+            <Button variant={purchaseOrigin === "LOKAL" ? "primary" : "secondary"} size="sm"
               type="button"
               onClick={() => setPurchaseOrigin("LOKAL")}
-              className={`px-3 py-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
-                purchaseOrigin === "LOKAL"
-                  ? "bg-accent-strong text-white border-info"
-                  : "bg-surface text-ink-muted border-line-strong hover:bg-canvas"
-              }`}
+              className="justify-center"
             >
               <Truck className="w-3.5 h-3.5" />
               <span>Lokal / Domestik</span>
             </Button>
-            <Button variant="unstyled"
+            <Button variant={purchaseOrigin === "IMPOR" ? "primary" : "secondary"} size="sm"
               type="button"
               onClick={() => setPurchaseOrigin("IMPOR")}
-              className={`px-3 py-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
-                purchaseOrigin === "IMPOR"
-                  ? "bg-accent-strong text-white border-info"
-                  : "bg-surface text-ink-muted border-line-strong hover:bg-canvas"
-              }`}
+              className="justify-center"
             >
               <Globe2 className="w-3.5 h-3.5" />
               <span>Impor (Luar Negeri)</span>

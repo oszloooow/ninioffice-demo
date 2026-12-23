@@ -1012,17 +1012,13 @@ export default function ShippingLabelGeneratorPanel({
                           { id: "MIXED", label: "Gabungan (PO + Custom)" },
                         ] as Array<{ id: ShippingLabelContentMode; label: string }>
                       ).map((m) => (
-                        <Button variant="unstyled"
+                        <Button variant={card.contentMode === m.id ? "primary" : "secondary"} size="sm"
                           key={m.id}
                           type="button"
                           onClick={() =>
                             updateCard(card.id, (c) => ({ ...c, contentMode: m.id }))
                           }
-                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer transition ${
-                            card.contentMode === m.id
-                              ? "bg-info text-white border-info"
-                              : "bg-canvas text-ink-muted border-line hover:bg-soft"
-                          }`}
+                          
                         >
                           {m.label}
                         </Button>

@@ -610,14 +610,10 @@ export default function RolesMatrixView({
                       className="w-full pl-8 pr-3 py-1.5 text-xs border border-line-strong rounded-xl bg-surface text-ink"
                     />
                   </div>
-                  <Button variant="unstyled"
+                  <Button variant={onlySensitive ? "danger" : "secondary"} size="sm"
                     type="button"
                     onClick={() => setOnlySensitive((prev) => !prev)}
-                    className={`px-3 py-1.5 rounded-xl border text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition ${
-                      onlySensitive
-                        ? "bg-danger-soft border-danger/30 text-danger"
-                        : "bg-surface border-line-strong text-ink-muted hover:bg-canvas"
-                    }`}
+                    
                   >
                     <ShieldAlert className="w-3.5 h-3.5 text-danger" />
                     <span>Filter Izin Sensitif</span>

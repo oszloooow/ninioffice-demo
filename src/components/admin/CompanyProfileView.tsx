@@ -1539,15 +1539,11 @@ export default function CompanyProfileView({
                     <div className="flex flex-wrap gap-1.5 mt-1.5">
                       {["Plant", "Lokasi Proyek", "Site / Cabang"].map(
                         (preset) => (
-                          <Button variant="unstyled"
+                          <Button variant={clientLocationLabel === preset ? "soft" : "ghost"} size="sm"
                             key={preset}
                             type="button"
                             onClick={() => setClientLocationLabel(preset)}
-                            className={`px-2 py-0.5 rounded text-[10px] font-semibold border cursor-pointer transition ${
-                              clientLocationLabel === preset
-                                ? "bg-accent-soft border-info/30 text-accent-strong"
-                                : "bg-surface border-line text-ink-muted hover:border-line-strong"
-                            }`}
+                            
                           >
                             {preset}
                           </Button>
@@ -1572,15 +1568,11 @@ export default function CompanyProfileView({
                   {canUpdate && (
                     <div className="flex flex-wrap gap-1.5 mt-1.5">
                       {["SBI", "UMUM"].map((cat) => (
-                        <Button variant="unstyled"
+                        <Button variant={defaultClientCategory === cat ? "soft" : "ghost"} size="sm"
                           key={cat}
                           type="button"
                           onClick={() => setDefaultClientCategory(cat)}
-                          className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold border cursor-pointer transition ${
-                            defaultClientCategory === cat
-                              ? "bg-accent-soft border-info/30 text-accent-strong"
-                              : "bg-surface border-line text-ink-muted hover:border-line-strong"
-                          }`}
+                          
                         >
                           {cat}
                         </Button>

@@ -472,26 +472,18 @@ export default function PoRecapModal({
           {canReadDocs && company && aggregate.status !== "DIBATALKAN" && (
             <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-line">
               <div className="inline-flex bg-soft p-1 rounded-xl gap-1">
-                <Button variant="unstyled"
+                <Button variant={viewMode === "DOSSIER" ? "soft" : "ghost"} size="sm"
                   type="button"
                   onClick={() => setViewMode("DOSSIER")}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer ${
-                    viewMode === "DOSSIER"
-                      ? "bg-surface text-ink shadow-2xs"
-                      : "text-ink-muted hover:text-ink"
-                  }`}
+                  
                 >
                   <FolderOpen className="w-3.5 h-3.5" />
                   <span>Dossier PO</span>
                 </Button>
-                <Button variant="unstyled"
+                <Button variant={viewMode === "BAST_SJ" ? "primary" : "secondary"} size="sm"
                   type="button"
                   onClick={() => setViewMode("BAST_SJ")}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer ${
-                    viewMode === "BAST_SJ"
-                      ? "bg-success text-white shadow-2xs"
-                      : "text-ink-muted hover:text-ink"
-                  }`}
+                  
                 >
                   <FileCheck2 className="w-3.5 h-3.5" />
                   <span>Cetak BAST &amp; Surat Jalan</span>
@@ -542,25 +534,17 @@ export default function PoRecapModal({
 
           {/* Mobile Tab Switcher */}
           <div className="lg:hidden flex bg-soft p-1 rounded-xl gap-1">
-            <Button variant="unstyled"
+            <Button variant={mobileTab === "data" ? "soft" : "ghost"} size="sm"
               type="button"
               onClick={() => setMobileTab("data")}
-              className={`flex-1 py-1.5 text-xs font-bold rounded-lg cursor-pointer ${
-                mobileTab === "data"
-                  ? "bg-surface text-ink shadow-2xs"
-                  : "text-ink-muted"
-              }`}
+              className="flex-1"
             >
               Ringkasan &amp; Item ({items.length})
             </Button>
-            <Button variant="unstyled"
+            <Button variant={mobileTab === "docs" ? "soft" : "ghost"} size="sm"
               type="button"
               onClick={() => setMobileTab("docs")}
-              className={`flex-1 py-1.5 text-xs font-bold rounded-lg cursor-pointer ${
-                mobileTab === "docs"
-                  ? "bg-surface text-ink shadow-2xs"
-                  : "text-ink-muted"
-              }`}
+              className="flex-1"
             >
               Berkas PO ({attachedDocs.length})
             </Button>
